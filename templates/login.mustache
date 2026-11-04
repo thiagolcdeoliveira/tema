@@ -1,0 +1,99 @@
+{{!
+    @template theme_minerva/login
+
+    Branded split-screen login layout. Authentication content is still rendered
+    by Moodle core, preserving all configured authentication providers.
+}}
+{{> theme_boost/head }}
+<script>
+try {
+    document.documentElement.dataset.minervaLoginTheme = localStorage.getItem('minerva-login-theme') || 'dark';
+} catch (e) {
+    document.documentElement.dataset.minervaLoginTheme = 'dark';
+}
+</script>
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+{{{ output.standard_top_of_body_html }}}
+<div id="page-wrapper" class="minerva-login-shell">
+    <aside class="minerva-login-visual" aria-label="{{#str}}loginbrand, theme_minerva{{/str}}">
+        <header class="minerva-login-brand">
+            <span class="minerva-brand-symbol" aria-hidden="true"><span></span></span>
+            <span>
+                <strong>{{#str}}loginbrand, theme_minerva{{/str}}</strong>
+                <small>{{#str}}loginsubbrand, theme_minerva{{/str}}</small>
+            </span>
+            <span class="minerva-login-brand-divider" aria-hidden="true"></span>
+            <span class="minerva-login-municipality">{{#str}}municipality, theme_minerva{{/str}}</span>
+        </header>
+
+        <section class="minerva-login-message">
+            <h1>{{#str}}loginheadline, theme_minerva{{/str}}</h1>
+            <p>{{#str}}logindescription, theme_minerva{{/str}}</p>
+        </section>
+
+        <div class="minerva-login-benefits">
+            <div><span class="minerva-icon minerva-icon--users" aria-hidden="true"></span>{{#str}}loginbenefitpeople, theme_minerva{{/str}}</div>
+            <div><span class="minerva-icon minerva-icon--settings" aria-hidden="true"></span>{{#str}}loginbenefitservices, theme_minerva{{/str}}</div>
+            <div><span class="minerva-icon minerva-icon--home" aria-hidden="true"></span>{{#str}}loginbenefitcity, theme_minerva{{/str}}</div>
+        </div>
+    </aside>
+
+    <main id="page" class="minerva-login-main">
+        <div class="minerva-login-tools">
+            <div class="minerva-login-theme-toggle" role="group" aria-label="{{#str}}loginappearance, theme_minerva{{/str}}">
+                <button type="button" data-login-theme="dark" aria-label="{{#str}}logindarkmode, theme_minerva{{/str}}" title="{{#str}}logindarkmode, theme_minerva{{/str}}"><span class="minerva-icon minerva-icon--moon" aria-hidden="true"></span></button>
+                <button type="button" data-login-theme="light" aria-label="{{#str}}loginlightmode, theme_minerva{{/str}}" title="{{#str}}loginlightmode, theme_minerva{{/str}}"><span class="minerva-icon minerva-icon--sun" aria-hidden="true"></span></button>
+            </div>
+            <div class="minerva-login-language"></div>
+        </div>
+        <div id="page-content" class="minerva-login-content">
+            <div id="region-main-box">
+                <div id="region-main" class="minerva-login-card">
+                    <header class="minerva-login-card-heading">
+                        <span>{{#str}}logineyebrow, theme_minerva{{/str}}</span>
+                        <h2>{{#passwordrecovery}}{{#str}}recoveryheading, theme_minerva{{/str}}{{/passwordrecovery}}{{^passwordrecovery}}{{#str}}loginheading, theme_minerva{{/str}}{{/passwordrecovery}}</h2>
+                        <i class="minerva-login-heading-rule" aria-hidden="true"></i>
+                        <p>{{#passwordrecovery}}{{#str}}recoveryhint, theme_minerva{{/str}}{{/passwordrecovery}}{{^passwordrecovery}}{{#str}}loginhint, theme_minerva{{/str}}{{/passwordrecovery}}</p>
+                    </header>
+                    {{{ output.main_content }}}
+                    <p class="minerva-login-support"><a href="{{config.wwwroot}}/user/contactsitesupport.php">{{#str}}loginsupport, theme_minerva{{/str}}</a></p>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{{{ output.standard_after_main_region_html }}}
+{{{ output.standard_end_of_body_html }}}
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+    M.util.js_complete('theme_boost/loader');
+});
+(function() {
+    var mode = document.documentElement.dataset.minervaLoginTheme;
+    var buttons = document.querySelectorAll('[data-login-theme]');
+    function setMode(value) {
+        mode = value === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.minervaLoginTheme = mode;
+        buttons.forEach(function(button) {
+            button.setAttribute('aria-pressed', button.dataset.loginTheme === mode ? 'true' : 'false');
+        });
+        try { localStorage.setItem('minerva-login-theme', mode); } catch (e) { /* Storage may be disabled. */ }
+    }
+    buttons.forEach(function(button) {
+        button.addEventListener('click', function() { setMode(button.dataset.loginTheme); });
+    });
+    setMode(mode);
+
+    var language = document.querySelector('.login-languagemenu');
+    var languageSlot = document.querySelector('.minerva-login-language');
+    if (language && languageSlot) {
+        languageSlot.appendChild(language);
+    }
+
+})();
+{{/js}}

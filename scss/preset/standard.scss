@@ -1,0 +1,1664 @@
+// Shared design system for the screens in the municipal reference set.
+// Keep page-specific rules below these reusable surfaces and controls.
+:root {
+    --minerva-primary: #0759df;
+    --minerva-primary-deep: #061f4c;
+    --minerva-accent: #21c688;
+    --minerva-surface: #fff;
+    --minerva-canvas: #f3f8ff;
+    --minerva-ink: #09214d;
+    --minerva-muted: #587096;
+    --minerva-line: #d8e5f7;
+    --minerva-radius: 14px;
+    --minerva-shadow: 0 8px 25px rgba(13, 49, 105, .055);
+    --minerva-sidebar-width: 228px;
+    --minerva-header-height: 78px;
+    --minerva-course-card-image-height: 145px;
+    --minerva-course-card-radius: 13px;
+}
+
+body.minerva-app { background: var(--minerva-canvas); }
+
+// One navigation tree serves desktop, tablet and mobile. Below the desktop
+// breakpoint it becomes a labelled, keyboard-dismissable drawer.
+@media (max-width: 991.98px) {
+    body.minerva-app .navbar.fixed-top > .container-fluid > .navbar-toggler { display: none !important; }
+    body.minerva-app .navbar .primary-navigation { display: none !important; }
+    body.minerva-app .navbar.fixed-top { padding-left: 72px; }
+    body.minerva-app .minerva-menu-toggle {
+        position: fixed;
+        z-index: 1051;
+        top: 15px;
+        left: 15px;
+        display: grid;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        place-items: center;
+        border: 1px solid var(--minerva-line);
+        border-radius: 9px;
+        color: var(--minerva-ink);
+        background: #fff;
+        font-size: 1.4rem;
+        line-height: 1;
+    }
+    body.minerva-app .minerva-menu-backdrop { display: none !important; }
+    body.minerva-app.minerva-menu-open { overflow: hidden; }
+    body.minerva-app.minerva-menu-open .minerva-sidebar {
+        z-index: 1050;
+        display: flex !important;
+        width: min(var(--minerva-sidebar-width), calc(100vw - 45px));
+        padding-top: 72px;
+        box-shadow: 12px 0 35px rgba(4, 28, 70, .16);
+    }
+    body.minerva-app.minerva-menu-open .minerva-menu-backdrop {
+        position: fixed;
+        z-index: 1049;
+        inset: 0;
+        display: block !important;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        background: rgba(5, 25, 58, .45);
+    }
+    body.minerva-app .minerva-sidebar-nav { overflow-y: auto; }
+}
+
+// The application shell is shared by catalogue, course, quiz and badge pages.
+@media (min-width: 992px) {
+    body.minerva-app #page-wrapper.minerva-app-shell { padding-left: var(--minerva-sidebar-width); }
+    body.minerva-app .minerva-sidebar { width: var(--minerva-sidebar-width); padding: 26px 15px 22px; }
+    body.minerva-app .navbar.fixed-top {
+        left: var(--minerva-sidebar-width);
+        min-height: var(--minerva-header-height);
+        height: var(--minerva-header-height);
+        padding: 0 28px;
+    }
+    body.minerva-app #usernavigation { height: var(--minerva-header-height) !important; }
+    body.minerva-app #page { margin-top: var(--minerva-header-height); }
+    body.minerva-app #page.drawers .main-inner { max-width: none; padding: 14px 18px 42px; }
+    .minerva-top-search {
+        top: 14px;
+        left: calc(var(--minerva-sidebar-width) + 28px);
+        width: min(620px, calc(100vw - var(--minerva-sidebar-width) - 450px));
+        height: 48px;
+        border-color: #d7e5f8;
+        background: #f7faff;
+    }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+    body.minerva-app .navbar .navbar-brand {
+        min-width: 178px;
+        margin-right: 12px !important;
+        color: transparent;
+        font-size: 0;
+    }
+    body.minerva-app .navbar .navbar-brand::before {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        margin-right: 10px;
+        transform: rotate(45deg);
+        border-radius: 7px 3px 7px 3px;
+        content: "";
+        background: linear-gradient(135deg, #43d6a0 0 48%, #fff 49% 66%, #237fe9 67%);
+    }
+    body.minerva-app .navbar .navbar-brand::after {
+        color: var(--minerva-ink);
+        content: "MINERVA CAPACITAÇÃO";
+        font-size: 1rem;
+        font-weight: 850;
+        letter-spacing: -.035em;
+    }
+}
+
+.minerva-sidebar-brand { margin: 0 10px 28px; }
+.minerva-sidebar-brand strong { font-size: 1.3rem; }
+.minerva-sidebar-brand small { letter-spacing: .2em; }
+.minerva-sidebar-nav .nav-link {
+    min-height: 49px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: .88rem;
+}
+.minerva-sidebar-nav .nav-link .icon { width: 20px; height: 20px; font-size: 1.1rem; }
+.minerva-sidebar-nav .nav-link.active,
+.minerva-sidebar-nav .nav-link[aria-current="page"] {
+    color: #fff !important;
+    background: linear-gradient(105deg, #0752ce, #0565ed);
+    box-shadow: 0 6px 15px rgba(4, 79, 193, .14);
+}
+.minerva-sidebar-nav .minerva-sidebar-extra-link { display: flex; align-items: center; gap: 10px; }
+.minerva-sidebar-nav .minerva-sidebar-extra-link::before { display: none; }
+.minerva-sidebar-icon { display: inline-grid; width: 20px; flex: 0 0 20px; place-items: center; font-size: 1.3rem; line-height: 1; }
+.minerva-sidebar-footer a { color: var(--minerva-ink) !important; font-size: .86rem; }
+
+// One banner component supplies the same structure and artwork everywhere.
+.minerva-municipal-hero {
+    position: relative;
+    display: flex;
+    min-height: 255px;
+    overflow: hidden;
+    margin: 0 0 16px;
+    padding: clamp(24px, 3vw, 42px);
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    border: 1px solid #cddff5;
+    border-radius: 14px;
+    color: #fff;
+    background-image: linear-gradient(90deg, rgba(2, 35, 82, .97) 0%, rgba(3, 47, 104, .9) 27%, rgba(3, 45, 100, .48) 52%, rgba(4, 45, 99, .05) 75%), url([[pix:theme|municipal-hero-reference]]);
+    background-position: center 48%;
+    background-size: cover;
+    box-shadow: var(--minerva-shadow);
+}
+.minerva-municipal-hero__content { position: relative; z-index: 1; max-width: 650px; }
+.minerva-municipal-hero__eyebrow {
+    display: block;
+    margin-bottom: 18px;
+    color: #eef6ff;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+.minerva-municipal-hero h1 {
+    max-width: 640px;
+    margin: 0 0 9px;
+    color: #fff;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 850;
+    line-height: 1.07;
+    letter-spacing: -.038em;
+    text-wrap: balance;
+}
+.minerva-municipal-hero p {
+    max-width: 560px;
+    margin: 0;
+    color: #f2f7ff;
+    font-size: clamp(.9rem, 1.1vw, 1.13rem);
+    line-height: 1.35;
+}
+.minerva-municipal-hero__quote {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 285px;
+    min-height: 160px;
+    flex: 0 0 285px;
+    padding: 25px 24px;
+    align-items: center;
+    border-radius: 10px;
+    color: #fff;
+    background: #061f47;
+    font-size: clamp(1.18rem, 1.45vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.2;
+    box-shadow: 0 8px 25px rgba(0, 20, 50, .18);
+}
+.minerva-municipal-hero__quote::before,
+.minerva-municipal-hero__quote::after {
+    position: absolute;
+    left: 24px;
+    width: 31px;
+    height: 5px;
+    border-radius: 999px;
+    content: "";
+    background: #078bff;
+}
+.minerva-municipal-hero__quote::before { top: 18px; }
+.minerva-municipal-hero__quote::after { bottom: 18px; }
+.minerva-municipal-hero--compact { min-height: 185px; }
+.minerva-dashboard { width: 100%; max-width: none; }
+body.minerva-app #page.drawers #region-main-box { max-width: none; }
+.minerva-dashboard-section h2,
+.minerva-catalog-section-heading h2 { font-size: 1.4rem; }
+.minerva-learning-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.minerva-learning-card { display: flex; min-width: 0; flex-direction: column; }
+.minerva-learning-image { height: 145px; flex: none; }
+.minerva-learning-body { display: flex; min-height: 205px; flex: 1; flex-direction: column; padding: 12px 14px 14px; }
+.minerva-learning-body > small { font-size: .72rem; }
+.minerva-learning-body h3 { min-height: 0; margin: 5px 0 6px; font-size: .99rem; line-height: 1.25; }
+.minerva-learning-summary { margin: 0 0 auto; color: var(--minerva-muted); font-size: .82rem; line-height: 1.3; }
+.minerva-learning-body .minerva-course-progress { margin-top: 12px; }
+// One card system for dashboard, catalogue, My courses and the front page.
+body.minerva-app :is(.minerva-learning-card, .minerva-catalog-course, .course-card, .frontpage-course-list-all .coursebox, .course-search-result .coursebox) {
+    overflow: hidden;
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-course-card-radius);
+    background: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+body.minerva-app :is(.minerva-learning-card, .minerva-catalog-course, .course-card, .frontpage-course-list-all .coursebox, .course-search-result .coursebox):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(16, 35, 71, .11);
+}
+body.minerva-app :is(.minerva-learning-image, .minerva-catalog-image, .minerva-catalog-image img, .course-card .card-img-top, .frontpage-course-list-all .courseimage, .course-search-result .courseimage) {
+    height: var(--minerva-course-card-image-height);
+}
+body.minerva-app :is(.minerva-learning-body h3, .minerva-catalog-copy h2, .course-card .coursename, .frontpage-course-list-all .coursename, .course-search-result .coursename) {
+    color: var(--minerva-ink);
+    font-size: .95rem;
+    font-weight: 750;
+    line-height: 1.3;
+}
+// Moodle's search uses a different DOM than the dashboard and catalogue. Map
+// that native markup onto the shared card primitives without replacing links.
+body.minerva-app .course-search-result {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 255px), 1fr));
+    gap: 14px;
+}
+body.minerva-app .course-search-result .coursebox {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    padding: 0;
+}
+body.minerva-app .course-search-result .coursebox .content,
+body.minerva-app .course-search-result .coursebox .content > .d-flex { display: contents !important; }
+body.minerva-app .course-search-result .courseimage {
+    grid-row: 1;
+    width: 100%;
+    overflow: hidden;
+}
+body.minerva-app .course-search-result .courseimage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+}
+body.minerva-app .course-search-result .coursebox .info {
+    grid-row: 2;
+    margin: 0;
+    padding: 12px 14px 0;
+}
+body.minerva-app .course-search-result .coursebox .coursename { margin: 0; }
+body.minerva-app .course-search-result .coursebox .coursename a { color: var(--minerva-primary); }
+body.minerva-app .course-search-result .coursebox .flex-grow-1 {
+    grid-row: 3;
+    min-width: 0;
+    padding: 7px 14px 14px;
+    color: var(--minerva-muted);
+    font-size: .82rem;
+    line-height: 1.35;
+}
+body.minerva-app .course-search-result .coursebox .summary { margin-bottom: 12px; }
+body.minerva-app .course-search-result .coursebox .coursecat { color: var(--minerva-ink); }
+// Gradebook columns are wider than a phone (and sometimes a desktop panel).
+// Scroll the native table locally so the app shell never becomes page-wide.
+body#page-grade-report-grader-index #region-main .gradeparent {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+}
+body#page-grade-report-grader-index #region-main .gradeparent > table { margin: 0; }
+body.page-mycourses .block_myoverview [data-display="card"] .course-card .card-footer:not(.menu) {
+    display: grid;
+    min-width: 0;
+    gap: 7px;
+    padding-top: 4px;
+}
+body.page-mycourses .block_myoverview [data-display="card"] .course-card .minerva-course-progress {
+    width: 100%;
+    margin: 0;
+}
+body.page-mycourses .block_myoverview [data-display="card"] .course-card .minerva-mycourses-action {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    width: fit-content;
+    min-width: 116px;
+    margin-top: 3px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #fff !important;
+    background: var(--minerva-primary);
+    font-size: .77rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+}
+body.page-mycourses .block_myoverview [data-display="card"] .course-card .minerva-mycourses-action:hover,
+body.page-mycourses .block_myoverview [data-display="card"] .course-card .minerva-mycourses-action:focus-visible {
+    background: #0646b7;
+    color: #fff !important;
+}
+// The native messaging app uses fixed 4/8 columns even on narrow screens.
+// Stack both live panels rather than squeezing the conversation list to 100px.
+@media (max-width: 767.98px) {
+    body#page-message-index .message-app { height: auto !important; min-height: 690px; }
+    body#page-message-index .message-app > .container-fluid,
+    body#page-message-index .message-app > .container-fluid > .row { height: auto !important; }
+    body#page-message-index .message-app > .container-fluid > .row { display: block; }
+    body#page-message-index .message-app .conversationcontainer,
+    body#page-message-index .message-app .conversationcontainer + .col-8 {
+        width: 100%;
+        max-width: 100%;
+        min-height: 320px;
+    }
+    body#page-message-index .message-app .conversationcontainer { border-bottom: 1px solid var(--minerva-line); }
+}
+.minerva-course-meta { align-items: center; font-size: .77rem; }
+.minerva-course-meta a {
+    display: inline-block;
+    min-width: 105px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    background: var(--minerva-primary);
+    color: #fff !important;
+    font-weight: 800;
+    text-align: center;
+}
+.minerva-course-meta a:hover { background: #0646b7; }
+body#page-course-index-category .minerva-catalog-category-card strong { font-size: .9rem; }
+body#page-course-index-category .minerva-catalog-copy h3 { font-size: .98rem; }
+
+// Shared cards, navigation, inputs and tables.
+body.minerva-app .secondary-navigation {
+    min-height: 50px;
+    margin: 0 0 16px;
+    padding: 0 16px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+}
+body.minerva-app .secondary-navigation .more-nav { max-width: none; }
+body.minerva-app .secondary-navigation .nav-link {
+    min-height: 48px;
+    padding: 13px 16px;
+    color: #0759d7 !important;
+    font-size: .87rem;
+    font-weight: 600;
+}
+body.minerva-app .secondary-navigation .nav-link.active {
+    border-bottom: 3px solid var(--minerva-primary);
+    color: var(--minerva-primary) !important;
+    font-weight: 800;
+}
+body.minerva-app:has(.minerva-page-section-heading) #page-header { display: none; }
+body.minerva-app:has(.minerva-municipal-hero--compact) #page-header { display: none; }
+body#page-user-profile:has(.minerva-municipal-hero--compact) #page-header {
+    display: block;
+    margin: 0 0 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+}
+body#page-badges-mybadges .minerva-sidebar-nav .nav-item:first-child .nav-link.active {
+    color: var(--minerva-ink) !important;
+    background: transparent;
+    box-shadow: none;
+}
+.minerva-page-section-heading {
+    margin: 0 0 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--minerva-shadow);
+}
+.minerva-page-section-heading h2 { margin: 0 0 4px; font-size: 1.5rem; font-weight: 800; }
+.minerva-page-section-heading p { margin: 0; color: var(--minerva-muted); font-size: .91rem; }
+body.minerva-app :is(.card, .block, .minerva-stat-card, .minerva-learning-card, .minerva-catalog-course, .minerva-catalog-category-card) {
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+}
+body.minerva-app :is(.form-control, .form-select, select.custom-select) {
+    min-height: 40px;
+    border-color: #cbdcf2;
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--minerva-ink);
+}
+body.minerva-app :is(.form-control, .form-select):focus-visible {
+    border-color: var(--minerva-primary);
+    box-shadow: 0 0 0 3px rgba(7, 89, 223, .12);
+}
+body.minerva-app .btn-primary,
+body.minerva-app .btn-primary:hover {
+    border-color: #0759d7;
+    border-radius: 8px;
+    background: linear-gradient(105deg, #0752cf, #0569f4);
+    color: #fff !important;
+}
+body.minerva-app .btn-outline-primary { border-color: #88b6ff; border-radius: 8px; }
+body.minerva-app :is(.btn-secondary, .btn-outline-secondary) {
+    border-color: var(--minerva-line);
+    border-radius: 8px;
+    color: var(--minerva-ink);
+    background: #f4f8fd;
+}
+body.minerva-app :is(.btn-secondary, .btn-outline-secondary):hover {
+    border-color: #a8c5ee;
+    color: var(--minerva-primary-deep);
+    background: #e9f2ff;
+}
+body.minerva-app :is(.btn, .form-control, .form-select, .nav-link):focus-visible {
+    outline: 2px solid var(--minerva-primary);
+    outline-offset: 2px;
+}
+body.minerva-app :is(.alert, .notification, .errorbox) {
+    border-radius: 10px;
+    box-shadow: none;
+}
+body.minerva-app .alert-success { border-color: #b5e9d2; color: #086843; background: #eafaf2; }
+body.minerva-app :is(.alert-danger, .errorbox) { border-color: #ffc5bf; color: #8e2422; background: #fff0ee; }
+body.minerva-app .alert-warning { border-color: #ffdfaa; color: #8b4d08; background: #fff8e9; }
+body.minerva-app :is(.alert-info, .alert-primary) { border-color: #c8defc; color: #0a4b91; background: #eef6ff; }
+body.minerva-app .table-responsive {
+    overflow-x: auto;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: #fff;
+}
+body.minerva-app table.table { margin-bottom: 0; color: var(--minerva-ink); }
+body.minerva-app table.table thead th {
+    border-color: var(--minerva-line);
+    background: #eaf3ff;
+    color: #072859;
+    font-size: .76rem;
+    font-weight: 800;
+}
+body.minerva-app table.table :is(td, th) { vertical-align: middle; border-color: var(--minerva-line); }
+body.minerva-app table.table tbody tr:hover { background: #f6faff; }
+body.minerva-app .filemanager {
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: var(--minerva-shadow);
+}
+body.minerva-app .filemanager .fp-navbar {
+    border-bottom: 1px solid var(--minerva-line);
+    background: #f4f8fd;
+}
+body#page-user-files #region-main .mform .fitem:has([data-fieldtype="filemanager"]) { display: block; }
+body#page-user-files #region-main .mform .fitem:has([data-fieldtype="filemanager"]) > :is(.col-form-label, .felement) {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+body#page-user-files #region-main .mform .fitem:has([data-fieldtype="filemanager"]) > .col-form-label {
+    margin-bottom: 8px;
+}
+body#page-user-files .filemanager .filemanager-container { min-height: 180px; }
+
+// Compact branded pages share one content surface while Moodle owns the data.
+body.minerva-app:has(.minerva-municipal-hero--compact) #region-main {
+    padding: clamp(16px, 2vw, 26px);
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+}
+body.minerva-app:has(.minerva-municipal-hero--compact) #region-main :is(h2, h3) {
+    color: var(--minerva-ink);
+}
+body.minerva-app:has(.minerva-municipal-hero--compact) #region-main .mform fieldset {
+    margin-bottom: 18px;
+    padding: 18px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+}
+body.minerva-app:has(.minerva-municipal-hero--compact) #region-main .mform fieldset legend {
+    padding: 0 8px;
+    color: var(--minerva-ink);
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+body.minerva-app:has(.minerva-municipal-hero--compact) #region-main :is(.tertiary-navigation, .nav-tabs) {
+    border-color: var(--minerva-line);
+}
+
+// Monthly calendar: Moodle still owns navigation, event links and permissions.
+body#page-calendar-view #region-main { padding: 18px; }
+body#page-calendar-view .minerva-calendar-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 32%);
+    gap: 16px;
+}
+body#page-calendar-view .minerva-calendar-grid > [data-template] { min-width: 0; }
+body#page-calendar-view .calendar-controls {
+    display: grid;
+    min-height: 52px;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
+    gap: 8px;
+}
+body#page-calendar-view .calendar-controls .current {
+    margin: 0;
+    color: var(--minerva-ink);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-align: center;
+}
+body#page-calendar-view .calendar-controls .arrow_link {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid var(--minerva-line);
+    border-radius: 8px;
+    color: var(--minerva-primary);
+    background: #fff;
+}
+body#page-calendar-view .calendar-controls .arrow_link.next { grid-column: 3; }
+body#page-calendar-view .calendar-controls .arrow_text,
+body#page-calendar-view .calendar-controls .hide { display: none; }
+body#page-calendar-view .calendarwrapper .calendarmonth {
+    width: 100%;
+    height: auto !important;
+    table-layout: fixed;
+    border-collapse: collapse;
+    border: 1px solid var(--minerva-line);
+}
+body#page-calendar-view .calendarwrapper .calendarmonth tbody tr { height: 62px !important; }
+body#page-calendar-view .calendarwrapper .calendarmonth :is(th, td) {
+    border: 1px solid var(--minerva-line);
+    color: var(--minerva-ink);
+    text-align: center;
+}
+body#page-calendar-view .calendarwrapper .calendarmonth th {
+    height: 36px;
+    background: #f3f8ff;
+    font-size: .8rem;
+    font-weight: 800;
+}
+body#page-calendar-view .calendarwrapper .calendarmonth td {
+    height: 62px !important;
+    min-height: 62px !important;
+    padding: 5px 2px;
+    vertical-align: top;
+}
+// Boost uses a percentage-based pseudo-element to force square cells.
+// The reference uses compact rows, so remove that spacer only in this view.
+body#page-calendar-view .calendarwrapper .calendarmonth td::after { display: none !important; content: none !important; }
+body#page-calendar-view #region-main .maincalendar .calendarwrapper .calendarmonth td > div {
+    height: auto !important;
+    min-height: 0;
+    overflow: visible;
+}
+body#page-calendar-view .calendarwrapper .calendarmonth td.day.minerva-calendar-selected { background: #eef6ff; }
+body#page-calendar-view .calendarwrapper .calendarmonth td.day .day-number-circle {
+    display: inline-grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 50%;
+}
+body#page-calendar-view .calendarwrapper .calendarmonth td.day.today .day-number-circle,
+body#page-calendar-view .calendarwrapper .calendarmonth td.day.minerva-calendar-selected .day-number-circle {
+    color: #fff;
+    background: var(--minerva-primary);
+}
+body#page-calendar-view .calendarwrapper .calendarmonth [data-region="day-content"] ul {
+    display: flex;
+    margin: 2px 0 0;
+    padding: 0;
+    justify-content: center;
+    gap: 3px;
+    list-style: none;
+}
+body#page-calendar-view .calendarwrapper .calendarmonth [data-region="day-content"] li { margin: 0; padding: 0; }
+body#page-calendar-view .calendarwrapper .calendarmonth .eventname { display: none; }
+body#page-calendar-view .calendarwrapper .calendarmonth .calendar-circle {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+body#page-calendar-view .minerva-calendar-day-panel {
+    min-width: 0;
+    padding: 55px 0 0 16px;
+    border-left: 1px solid var(--minerva-line);
+}
+body#page-calendar-view .minerva-calendar-panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+body#page-calendar-view .minerva-calendar-panel-head h2,
+body#page-calendar-view .minerva-calendar-month-panel h2 {
+    margin: 0 0 3px;
+    color: var(--minerva-ink);
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+body#page-calendar-view .minerva-calendar-panel-head small { color: var(--minerva-muted); }
+body#page-calendar-view .minerva-calendar-count {
+    flex: none;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: var(--minerva-primary);
+    background: #eaf3ff;
+    font-size: .72rem;
+    font-weight: 800;
+}
+body#page-calendar-view :is(.minerva-calendar-day-events, .minerva-calendar-month-events) {
+    display: grid;
+    gap: 8px;
+}
+body#page-calendar-view :is(.minerva-calendar-day-event, .minerva-calendar-month-event) {
+    display: flex;
+    min-width: 0;
+    min-height: 58px;
+    padding: 9px 11px;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 9px;
+    color: var(--minerva-ink);
+    background: #fff;
+    text-decoration: none;
+}
+body#page-calendar-view :is(.minerva-calendar-day-event, .minerva-calendar-month-event):hover {
+    border-color: #8ab7ff;
+    background: #f6faff;
+}
+body#page-calendar-view .minerva-calendar-event-date {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--minerva-primary);
+    background: #eaf3ff;
+    font-weight: 800;
+}
+body#page-calendar-view .minerva-calendar-event-details { display: grid; min-width: 0; }
+body#page-calendar-view .minerva-calendar-event-details strong {
+    overflow: hidden;
+    font-size: .82rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+body#page-calendar-view .minerva-calendar-event-details small { color: var(--minerva-muted); font-size: .72rem; }
+body#page-calendar-view .minerva-calendar-event-arrow { margin-left: auto; color: var(--minerva-primary); font-size: 1.4rem; }
+body#page-calendar-view .minerva-calendar-empty {
+    margin: 0;
+    padding: 20px;
+    border: 1px dashed var(--minerva-line);
+    border-radius: 9px;
+    color: var(--minerva-muted);
+    background: #f8fbff;
+    font-size: .84rem;
+}
+body#page-calendar-view .minerva-calendar-month-panel {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--minerva-line);
+}
+body#page-calendar-view .minerva-calendar-month-events { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+// Reuse the municipal banner on the four dashboard families.
+.minerva-dashboard > .minerva-municipal-hero { margin-bottom: 16px; }
+body#page-course-index-category .minerva-municipal-hero { margin-bottom: 16px; }
+.minerva-grade-hero {
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+}
+.minerva-grade-hero .minerva-municipal-hero { margin-bottom: 10px; }
+#page-grade-report-user-index .secondary-navigation { margin: 0 0 16px; border-radius: 12px; }
+.minerva-course-hero-banner .minerva-municipal-hero { margin-bottom: 12px; }
+body.pagelayout-course .minerva-course-hero {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+body.pagelayout-course .minerva-course-hero-image { display: none; }
+body.pagelayout-course .minerva-course-hero-copy {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 16px;
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: #fff;
+    box-shadow: var(--minerva-shadow);
+}
+body.pagelayout-course .minerva-course-hero-copy h1,
+body.pagelayout-course .minerva-course-hero-copy p { display: none; }
+body.pagelayout-course .minerva-course-hero-copy > span { width: fit-content; margin-bottom: 8px; }
+body.pagelayout-course .minerva-course-progress-card {
+    width: min(300px, 100%);
+    min-width: 0;
+    padding: 13px 15px;
+    border-radius: var(--minerva-radius);
+}
+body.pagelayout-course .minerva-course-progress-card > div:first-child { margin-bottom: 8px; }
+body.pagelayout-course .minerva-course-progress-card small { margin-top: 5px; }
+body.pagelayout-course .minerva-course-progress-card > a { min-height: 32px; margin-top: 9px; }
+@media (max-width: 767.98px) {
+    body.pagelayout-course .minerva-course-hero { padding: 0; flex-direction: column; align-items: stretch; }
+    body.pagelayout-course .minerva-course-hero-copy { width: 100%; }
+    body.pagelayout-course .minerva-course-progress-card { width: 100%; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    body.pagelayout-course .minerva-course-layout.has-module-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body.pagelayout-course .minerva-course-module-nav,
+    body.pagelayout-course .minerva-course-sections,
+    body.pagelayout-course .minerva-course-side { grid-column: 1; }
+    body.pagelayout-course .minerva-course-module-nav nav {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    body.pagelayout-course .minerva-course-module-nav a { width: auto; min-width: 0; flex-basis: auto; }
+}
+body.pagelayout-frontpage:has(.minerva-municipal-hero) #page-header { display: none; }
+
+// Native Moodle content keeps its behaviour while inheriting the same surface.
+body.minerva-app:has(> #page-wrapper .minerva-municipal-hero) #page-header { margin: 4px 0 14px; }
+body.minerva-app:has(> #page-wrapper .minerva-municipal-hero) #page-header .page-header-headings h1 {
+    color: var(--minerva-ink);
+    font-size: clamp(1.5rem, 2.15vw, 2rem);
+}
+body.minerva-app.path-mod-quiz #region-main > [role="main"] {
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: #fff;
+    box-shadow: var(--minerva-shadow);
+}
+body.minerva-app.path-mod-quiz .que {
+    margin-bottom: 14px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+}
+body.minerva-app.path-mod-quiz .que .info { border-color: var(--minerva-line); background: #f3f8ff; }
+body.minerva-app.path-mod-quiz .que .content { padding: 14px 18px; }
+body.minerva-app.path-mod-quiz .que .formulation { border-radius: 9px; background: #f7faff; }
+body.minerva-app.path-mod-quiz .que .answer > div,
+body.minerva-app.path-mod-quiz .que .answer .r0,
+body.minerva-app.path-mod-quiz .que .answer .r1 {
+    margin: 5px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 8px;
+    background: #fff;
+}
+body.minerva-app.path-mod-quiz .que .answer :is(.r0, .r1):has(input:checked) {
+    border-color: var(--minerva-primary);
+    background: #eaf3ff;
+}
+body.minerva-app.path-mod-quiz #mod_quiz_navblock .qn_buttons a {
+    border: 1px solid #c9dbf2;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--minerva-ink) !important;
+}
+body.minerva-app.path-mod-quiz #mod_quiz_navblock .qn_buttons a.thispage {
+    border-color: var(--minerva-primary);
+    background: var(--minerva-primary);
+    color: #fff !important;
+}
+body.minerva-app.path-mod-quiz #mod_quiz_navblock .qn_buttons a.answered {
+    border-color: #b9ecd4;
+    background: #e4f8ef;
+}
+body.minerva-app.path-mod-quiz .quiztimer {
+    padding: 10px 15px;
+    border: 1px solid #ffcfb7;
+    border-radius: 12px;
+    background: #fff4ed;
+    color: #082452;
+    font-weight: 800;
+}
+body.minerva-app.path-badges #region-main > [role="main"],
+body.minerva-app#page-badges-mybadges #region-main > [role="main"] {
+    padding: 20px;
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: #fff;
+    box-shadow: var(--minerva-shadow);
+}
+body#page-course-overview .page-header-headings { display: none; }
+body#page-course-overview #region-main > [role="main"] {
+    padding: 20px;
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+}
+body#page-course-overview #region-main > [role="main"] > h2 {
+    margin-bottom: 4px;
+    color: var(--minerva-ink);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+body#page-course-overview #region-main > [role="main"] > p { color: var(--minerva-muted); }
+body#page-course-overview #course-overview-page .collapsable-section {
+    border-color: var(--minerva-line) !important;
+    background: #fff;
+}
+body#page-badges-mybadges .minerva-page-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+body#page-badges-mybadges #region-main [role="main"] > h2 { color: var(--minerva-ink); font-size: 1.3rem; }
+body#page-badges-mybadges #region-main [role="main"] .alert {
+    border-radius: 10px;
+    box-shadow: none;
+}
+body#page-badges-mybadges #fgroup_id_searchgroup fieldset > .d-flex {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 10px;
+    align-items: end !important;
+}
+body#page-badges-mybadges #fgroup_id_searchgroup .fitem { margin-bottom: 0 !important; }
+body#page-badges-mybadges #fgroup_id_searchgroup [data-fieldtype="text"],
+body#page-badges-mybadges #fgroup_id_searchgroup #id_search { width: 100%; }
+body#page-badges-mybadges #id_clearsearch {
+    border: 1px solid var(--minerva-line);
+    color: var(--minerva-primary) !important;
+    background: #f3f8ff;
+    box-shadow: none;
+}
+body#page-user-contactsitesupport .minerva-sidebar-footer a.active { color: var(--minerva-primary); font-weight: 800; }
+body:is(#page-user-contactsitesupport, #page-theme-minerva-validate) .minerva-sidebar-nav .nav-item:first-child .nav-link.active {
+    color: var(--minerva-ink) !important;
+    background: transparent;
+    box-shadow: none;
+}
+body#page-user-contactsitesupport .minerva-sidebar-footer a.active {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 9px;
+    color: #fff !important;
+    background: var(--minerva-primary);
+}
+body#page-user-contactsitesupport #region-main [role="main"] { max-width: 100%; }
+body#page-user-contactsitesupport #region-main .mform { max-width: 960px; margin-inline: auto; }
+body#page-user-contactsitesupport #region-main .mform .btn-primary { min-width: 130px; }
+.minerva-certificate-overview,
+.minerva-certificate-grid { display: grid; gap: 16px; }
+.minerva-certificate-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.minerva-certificate-stat,
+.minerva-certificate-panel {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+}
+.minerva-certificate-stat { display: flex; align-items: center; gap: 16px; }
+.minerva-certificate-stat-icon {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    flex: none;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--minerva-primary);
+    background: #e8f2ff;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+.minerva-certificate-stat:nth-child(2) .minerva-certificate-stat-icon { color: #07875a; background: #e5f7ef; }
+.minerva-certificate-stat:nth-child(3) .minerva-certificate-stat-icon { color: #d8660b; background: #fff0e4; }
+.minerva-certificate-stat:nth-child(4) .minerva-certificate-stat-icon { color: #7140ce; background: #f0eaff; }
+.minerva-certificate-stat strong { display: block; color: var(--minerva-ink); font-size: 1.65rem; line-height: 1.1; }
+.minerva-certificate-stat span:last-child { color: var(--minerva-muted); font-size: .9rem; }
+.minerva-certificate-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.minerva-certificate-panel h2 { margin: 0 0 4px; color: var(--minerva-ink); font-size: 1.35rem; font-weight: 800; }
+.minerva-certificate-panel-head p { margin: 0; color: var(--minerva-muted); }
+.minerva-certificate-table-wrap { overflow-x: auto; }
+.minerva-certificate-table { width: 100%; border-collapse: collapse; color: var(--minerva-ink); }
+.minerva-certificate-table th { padding: 11px 13px; color: var(--minerva-primary); background: #eaf3ff; font-size: .8rem; }
+.minerva-certificate-table td { padding: 12px 13px; border-bottom: 1px solid var(--minerva-line); }
+.minerva-certificate-table code { overflow-wrap: anywhere; color: var(--minerva-ink); }
+.minerva-certificate-empty { display: grid; justify-items: center; gap: 8px; padding: 35px 18px; text-align: center; }
+.minerva-certificate-empty > span { color: var(--minerva-primary); font-size: 2.2rem; }
+.minerva-certificate-empty strong { color: var(--minerva-ink); font-size: 1.05rem; }
+.minerva-certificate-empty p { max-width: 480px; margin: 0; color: var(--minerva-muted); }
+.minerva-certificate-empty a { margin-top: 8px; font-weight: 750; }
+.minerva-certificate-pending-list { display: grid; gap: 10px; }
+.minerva-certificate-pending-item {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 14px;
+    padding: 13px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+    background: #fff;
+}
+.minerva-certificate-pending-icon { display: grid; width: 46px; height: 46px; flex: none; place-items: center; border-radius: 9px; color: #d8660b; background: #fff0e4; font-size: 1.5rem; }
+.minerva-certificate-pending-copy { display: grid; min-width: 0; flex: 1; gap: 3px; }
+.minerva-certificate-pending-copy strong { color: var(--minerva-ink); }
+.minerva-certificate-pending-copy small { color: var(--minerva-muted); }
+.minerva-certificate-pending-progress { overflow: hidden; width: 100%; height: 6px; margin-top: 5px; border-radius: 999px; background: #e6eef9; }
+.minerva-certificate-pending-progress span { display: block; height: 100%; border-radius: inherit; background: #2fc58b; }
+.minerva-certificate-pending-item > .btn { flex: none; }
+.minerva-certificate-native { padding: 13px 18px; border: 1px solid var(--minerva-line); border-radius: var(--minerva-radius); background: #fff; }
+.minerva-certificate-native > summary { color: var(--minerva-primary); cursor: pointer; font-weight: 750; }
+.minerva-certificate-native[open] > summary { margin-bottom: 16px; }
+body#page-badges-mybadges .minerva-certificate-native #region-main > [role="main"] { box-shadow: none; }
+// Keep Moodle's badge search, download and visibility actions, while making
+// the expanded management area look like the same certificate screen.
+body#page-badges-mybadges .minerva-certificate-native {
+    padding: 18px 20px;
+    box-shadow: var(--minerva-shadow);
+}
+body#page-badges-mybadges .minerva-certificate-native > summary {
+    padding: 2px 0;
+    color: var(--minerva-ink);
+    font-size: 1rem;
+}
+body#page-badges-mybadges .minerva-certificate-native > [role="main"] { padding: 0; }
+body#page-badges-mybadges .minerva-certificate-native .generalbox > h2 {
+    margin: 8px 0 14px;
+    color: var(--minerva-ink);
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+body#page-badges-mybadges .minerva-certificate-native #issued-badge-table > .noticebox {
+    margin: 0 0 12px;
+    padding: 12px 14px !important;
+    border: 1px solid var(--minerva-line);
+    border-radius: 9px;
+    color: var(--minerva-muted);
+    background: var(--minerva-canvas);
+}
+body#page-badges-mybadges .minerva-certificate-native #issued-badge-table > .generalbox.box {
+    margin: 0 0 14px;
+    padding: 0 !important;
+    color: var(--minerva-muted);
+    font-size: .88rem;
+}
+body#page-badges-mybadges .minerva-certificate-native #issued-badge-table > .boxwidthwide {
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 14px !important;
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+    background: #f7faff;
+}
+body#page-badges-mybadges .minerva-certificate-native #fgroup_id_searchgroup {
+    margin: 0 !important;
+    align-items: center;
+}
+body#page-badges-mybadges .minerva-certificate-native #fgroup_id_searchgroup > .col-form-label {
+    color: var(--minerva-ink);
+    font-weight: 750;
+}
+body#page-badges-mybadges .minerva-certificate-native ul.badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 12px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+body#page-badges-mybadges .minerva-certificate-native ul.badges > li {
+    display: grid;
+    width: auto !important;
+    min-width: 0;
+    min-height: 124px;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 13px;
+    grid-template-columns: 86px minmax(0, 1fr);
+    grid-template-rows: minmax(60px, auto) auto;
+    column-gap: 13px;
+    align-items: center;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+    text-align: left;
+}
+body#page-badges-mybadges .minerva-certificate-native ul.badges > li > a:first-child {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: grid;
+    width: 86px;
+    height: 86px;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 9px;
+    background: #eaf3ff;
+}
+body#page-badges-mybadges .minerva-certificate-native ul.badges .badge-image {
+    display: block;
+    width: 80px;
+    height: 80px;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+}
+body#page-badges-mybadges .minerva-certificate-native ul.badges .badge-name {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    height: auto;
+    padding: 0;
+    color: var(--minerva-ink);
+    font-size: .92rem;
+    font-weight: 750;
+    line-height: 1.3;
+}
+body#page-badges-mybadges .minerva-certificate-native ul.badges .badge-actions {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    width: auto;
+    height: auto;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-start;
+    margin-top: 6px;
+}
+body#page-badges-mybadges .minerva-certificate-native ul.badges .badge-actions .action-icon {
+    display: inline-grid;
+    width: 34px;
+    height: 34px;
+    margin: 0 !important;
+    padding: 0 !important;
+    place-items: center;
+    border: 1px solid var(--minerva-line);
+    border-radius: 8px;
+    background: var(--minerva-canvas);
+}
+body#page-badges-mybadges .minerva-certificate-native #issued-badge-table > .row {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body#page-badges-mybadges .minerva-certificate-native #issued-badge-table > .row > .box { width: auto; padding: 0 !important; }
+body#page-badges-mybadges .minerva-certificate-native #issued-badge-table > .row > .box:empty { display: none; }
+body#page-badges-mybadges .minerva-certificate-native > [role="main"] > .generalbox:last-of-type {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--minerva-line);
+    color: var(--minerva-muted);
+}
+.minerva-certificate-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.minerva-validation-form-panel label { display: block; margin-bottom: 8px; color: var(--minerva-ink); font-weight: 750; }
+.minerva-validation-form-row { display: grid; gap: 12px; }
+.minerva-validation-form-row .form-control {
+    width: 100%;
+    min-height: 50px;
+    border-color: var(--minerva-line);
+    border-radius: 9px;
+}
+.minerva-validation-form-row .btn { min-height: 48px; border-radius: 9px; }
+.minerva-validation-note { margin-top: 18px; padding: 13px; border-radius: 9px; color: var(--minerva-muted); background: #f1f6fd; font-size: .88rem; }
+.minerva-validation-status-panel > h2 { margin-bottom: 18px; }
+.minerva-validation-result {
+    display: grid;
+    justify-items: start;
+    gap: 8px;
+    padding: 22px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+    background: #f5f9ff;
+}
+.minerva-validation-result p { margin: 0; }
+.minerva-validation-symbol { display: grid; width: 50px; height: 50px; place-items: center; border-radius: 12px; background: #eaf3ff; font-size: 1.7rem; }
+.minerva-validation-result--ready { color: var(--minerva-ink); }
+.minerva-validation-result--valid { border-color: #b8e9d5; background: #ecfbf4; color: #087a51; }
+.minerva-validation-result--invalid { border-color: #ffd3c5; background: #fff3ed; color: #9a390f; }
+.minerva-validation-result--valid .minerva-validation-symbol { background: #d8f3e5; }
+.minerva-validation-result--invalid .minerva-validation-symbol { background: #ffe5d9; }
+.minerva-validation-details { display: grid; grid-template-columns: minmax(100px, .7fr) minmax(0, 1fr); gap: 10px; margin: 18px 0; color: var(--minerva-ink); }
+.minerva-validation-details span { color: var(--minerva-muted); }
+.minerva-validation-details code { overflow-wrap: anywhere; }
+.minerva-validation-public { width: 100%; }
+@media (max-width: 1000px) {
+    .minerva-certificate-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .minerva-certificate-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+    .minerva-certificate-stats { grid-template-columns: 1fr; }
+    .minerva-certificate-panel-head { align-items: stretch; flex-direction: column; }
+    .minerva-certificate-panel { padding: 18px; }
+    .minerva-certificate-table thead { display: none; }
+    .minerva-certificate-table tbody tr { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--minerva-line); border-radius: 10px; }
+    .minerva-certificate-table td { display: grid; gap: 3px; padding: 0; border: 0; }
+    .minerva-certificate-table td[data-label]::before { content: attr(data-label); color: var(--minerva-muted); font-size: .75rem; font-weight: 750; }
+    .minerva-certificate-table td .btn { width: 100%; }
+    .minerva-certificate-pending-item { flex-wrap: wrap; }
+    .minerva-certificate-pending-item > .btn { width: 100%; }
+    body#page-badges-mybadges #fgroup_id_searchgroup fieldset > .d-flex {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    body#page-badges-mybadges #fgroup_id_searchgroup .fitem:first-child { grid-column: 1 / -1; }
+}
+
+// Dashboard metrics share one responsive layout; the hovered card must not
+// acquire a different-looking action button from its siblings.
+body.minerva-app .minerva-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 12px;
+}
+body.minerva-app a.minerva-stat-card {
+    display: flex;
+    min-width: 0;
+    min-height: 110px;
+    padding: 16px 50px 16px 18px;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(16, 35, 71, .045);
+    transform: none;
+}
+body.minerva-app a.minerva-stat-card:hover {
+    border-color: #a9c7ef;
+    box-shadow: 0 8px 18px rgba(16, 35, 71, .08);
+    transform: none;
+}
+body.minerva-app a.minerva-stat-card::after,
+body.minerva-app a.minerva-stat-card:hover::after {
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    color: var(--minerva-primary);
+    background: #e2efff;
+    font-size: 1.1rem;
+}
+body.minerva-app .minerva-stat-icon {
+    width: 54px;
+    height: 54px;
+    flex: 0 0 54px;
+}
+body.minerva-app .minerva-stat-card > div {
+    min-width: 0;
+}
+body.minerva-app .minerva-stat-card strong {
+    font-size: 1.55rem;
+}
+body.minerva-app .minerva-stat-card div > span {
+    font-size: .88rem;
+}
+@media (max-width: 1299.98px) {
+    body.minerva-app .minerva-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 575.98px) {
+    body.minerva-app .minerva-stat-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body.minerva-app a.minerva-stat-card {
+        min-height: 82px;
+        padding: 12px 48px 12px 14px;
+    }
+    body.minerva-app .minerva-stat-icon {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+    }
+}
+
+// The login uses the same image, navy, blue and green tokens as the app.
+body.pagelayout-login {
+    background: #d8eaff url([[pix:theme|municipal-login-reference]]) center / cover fixed;
+}
+html[data-minerva-login-theme="dark"] body.pagelayout-login {
+    background-image: linear-gradient(rgba(2, 23, 58, .55), rgba(2, 23, 58, .62)), url([[pix:theme|municipal-login-reference]]);
+}
+html[data-minerva-login-theme="light"] body.pagelayout-login {
+    background-image: linear-gradient(rgba(215, 235, 255, .48), rgba(215, 235, 255, .53)), url([[pix:theme|municipal-login-reference]]);
+}
+body.pagelayout-login #page-wrapper.minerva-login-shell {
+    width: min(1600px, calc(100% - 68px));
+    height: min(870px, calc(100dvh - 48px));
+    margin: max(24px, calc((100dvh - 870px) / 2)) auto;
+    grid-template-columns: minmax(0, 60%) minmax(0, 40%);
+    border-color: rgba(98, 172, 255, .5);
+    border-radius: 24px;
+}
+body.pagelayout-login .minerva-login-visual,
+html[data-minerva-login-theme="light"] body.pagelayout-login .minerva-login-visual {
+    padding: clamp(30px, 3vw, 55px);
+    background-image: linear-gradient(90deg, rgba(0, 28, 71, .53), rgba(1, 34, 79, .17)), url([[pix:theme|municipal-login-reference]]);
+    background-position: 58% center;
+}
+.minerva-login-brand-divider {
+    width: 1px;
+    height: 48px;
+    margin: 0 10px;
+    background: rgba(255, 255, 255, .58);
+}
+.minerva-login-municipality {
+    max-width: 255px;
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+body.pagelayout-login .minerva-login-message { margin: auto 0 18px; }
+body.pagelayout-login .minerva-login-message::before { display: none; }
+body.pagelayout-login .minerva-login-message h1 {
+    max-width: 580px;
+    margin: 0;
+    font-size: clamp(2.7rem, 4vw, 4rem);
+    line-height: 1.03;
+}
+body.pagelayout-login .minerva-login-message p { max-width: 520px; margin-top: 16px; font-size: 1.15rem; }
+body.pagelayout-login .minerva-login-benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 12px;
+    padding-top: 20px;
+    gap: 12px;
+}
+body.pagelayout-login .minerva-login-benefits div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: .82rem;
+    text-align: left;
+}
+body.pagelayout-login .minerva-login-benefits span { margin: 0; color: #62bcff; font-size: 1.6rem; }
+body.pagelayout-login .minerva-login-card-heading { margin-bottom: 32px; }
+body.pagelayout-login .minerva-login-card-heading > span,
+body.pagelayout-login .minerva-login-heading-rule { display: none; }
+body.pagelayout-login .minerva-login-card-heading h2 { font-size: clamp(2rem, 2.75vw, 2.75rem); }
+body.pagelayout-login .minerva-login-card-heading p { margin-top: 10px; font-size: 1rem; }
+body.pagelayout-login .minerva-login-card .form-control { min-height: 62px; font-size: 1rem; }
+body.pagelayout-login .minerva-login-card .login-form-submit .btn { min-height: 60px; font-size: 1.07rem; }
+body.minerva-password-recovery .minerva-login-card-heading { margin-bottom: 20px; }
+body.minerva-password-recovery .minerva-login-card :is(h2, h3, legend, label, .col-form-label) {
+    color: #f4f8ff;
+}
+body.minerva-password-recovery .minerva-login-card :is(p, .form-text, .fdescription) { color: #c9dbf6; }
+body.minerva-password-recovery .minerva-login-card .mform .fitem.row { display: block; margin: 0 0 16px; }
+body.minerva-password-recovery .minerva-login-card .mform .fitem.row > [class*="col-"] {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+body.minerva-password-recovery .minerva-login-card .mform input[type="text"],
+body.minerva-password-recovery .minerva-login-card .mform input[type="email"] {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid #4b729f;
+    border-radius: 8px;
+    background: #0d294e;
+    color: #fff;
+}
+
+@media (max-width: 1299.98px) {
+    body#page-calendar-view .minerva-calendar-grid { grid-template-columns: minmax(0, 1fr); }
+    body#page-calendar-view .minerva-calendar-day-panel {
+        padding: 16px 0 0;
+        border-top: 1px solid var(--minerva-line);
+        border-left: 0;
+    }
+}
+@media (max-width: 1199.98px) {
+    .minerva-municipal-hero__quote { width: 225px; flex-basis: 225px; font-size: 1.15rem; }
+    .minerva-municipal-hero__content { max-width: 550px; }
+    .minerva-learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 991.98px) {
+    .minerva-municipal-hero { min-height: 220px; padding: 24px; }
+    .minerva-municipal-hero__quote { display: none; }
+    body.pagelayout-login #page-wrapper.minerva-login-shell { width: min(720px, calc(100% - 28px)); height: auto; margin: 14px auto; }
+    body.pagelayout-login .minerva-login-visual { min-height: 360px; }
+}
+@media (max-width: 650px) {
+    body#page-calendar-view #region-main { padding: 12px; }
+    body#page-calendar-view .calendar-controls .current { font-size: .95rem; }
+    body#page-calendar-view .calendarwrapper .calendarmonth td { height: 50px !important; min-height: 50px !important; }
+    body#page-calendar-view .calendarwrapper .calendarmonth tbody tr { height: 50px !important; }
+    body#page-calendar-view .calendarwrapper .calendarmonth th { font-size: .68rem; }
+    body#page-calendar-view .calendarwrapper .calendarmonth td.day .day-number-circle { width: 25px; height: 25px; }
+    body#page-calendar-view .minerva-calendar-month-events { grid-template-columns: minmax(0, 1fr); }
+    body#page-user-profile #page-header > .w-100 > .d-flex.flex-wrap > .ms-auto.d-flex {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-left: 0 !important;
+    }
+    body#page-user-profile #page-header .singlebutton { max-width: 100%; }
+    body#page-user-profile #page-header .singlebutton .btn {
+        max-width: 100%;
+        white-space: normal;
+        text-align: left;
+        font-size: .78rem;
+    }
+    .minerva-learning-grid { grid-template-columns: minmax(0, 1fr); }
+    .minerva-municipal-hero { min-height: 205px; padding: 20px; background-position: 58% center; }
+    .minerva-municipal-hero h1 { font-size: clamp(1.7rem, 7vw, 2.3rem); }
+    .minerva-municipal-hero__eyebrow { margin-bottom: 12px; font-size: .62rem; }
+    .minerva-municipal-hero p { font-size: .85rem; }
+    body.minerva-app .secondary-navigation { overflow-x: auto; }
+    body.minerva-app .secondary-navigation .more-nav { min-width: max-content; }
+    body.pagelayout-course .minerva-course-hero { grid-template-columns: minmax(0, 1fr); }
+    body.pagelayout-course .minerva-course-progress-card { grid-column: 1; }
+    body.pagelayout-login .minerva-login-visual { min-height: 320px; padding: 25px; }
+    body.pagelayout-login .minerva-login-message h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
+    body.pagelayout-login .minerva-login-benefits { display: none; }
+    .minerva-login-brand-divider, .minerva-login-municipality { display: none; }
+}
+
+// A Moodle page activity is one continuous reading surface, not nested cards.
+body.minerva-app#page-mod-page-view #region-main {
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: #fff;
+    box-shadow: var(--minerva-shadow);
+}
+body.minerva-app#page-mod-page-view #region-main > .activity-header {
+    margin: 0;
+    padding: 16px 24px;
+    border: 0;
+    border-bottom: 1px solid var(--minerva-line);
+    border-radius: 0;
+    box-shadow: none;
+}
+body.minerva-app#page-mod-page-view #region-main > [role="main"] {
+    padding: clamp(22px, 3vw, 36px);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+body.minerva-app#page-mod-page-view #region-main > [role="main"] .no-overflow {
+    max-width: 760px;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+body.minerva-app#page-mod-page-view #region-main > [role="main"] .modified {
+    margin-top: 16px;
+    color: var(--minerva-muted);
+    font-size: .78rem;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation {
+    margin: 0 !important;
+    padding: 16px 24px;
+    border: 0;
+    border-top: 1px solid var(--minerva-line);
+    border-radius: 0;
+    background: #f8fbff;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .row > .col-md-4 {
+    width: auto;
+    max-width: none;
+    padding: 0;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .row > .col-md-4:first-child:has(.float-start:empty) {
+    display: none;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .row > .col-md-4:nth-child(2) {
+    flex: 1 1 280px;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .row > .col-md-4:nth-child(2) .mdl-align {
+    text-align: left;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .row > .col-md-4:last-child {
+    flex: 0 1 auto;
+    margin-left: auto;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .form-select {
+    max-width: 350px;
+    min-height: 42px;
+    background-color: #fff;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .btn-link {
+    display: inline-flex;
+    min-height: 42px;
+    max-width: 430px;
+    padding: 9px 14px;
+    align-items: center;
+    border: 1px solid #b8d2fa;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--minerva-primary);
+    font-size: .82rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+body.minerva-app#page-mod-page-view #region-main .activity-navigation .btn-link:hover {
+    border-color: var(--minerva-primary);
+    background: #eaf3ff;
+}
+
+// Keep Moodle's notification actions and mobile detail transition intact.
+body#page-message-output-popup-notifications #region-main > [role="main"] > h2 {
+    display: none;
+}
+body#page-message-output-popup-notifications .minerva-notification-toolbar {
+    display: flex;
+    margin-bottom: 18px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+body#page-message-output-popup-notifications .minerva-notification-toolbar h2 {
+    margin: 0 0 4px;
+    color: var(--minerva-ink);
+    font-size: 1.48rem;
+}
+body#page-message-output-popup-notifications .minerva-notification-toolbar p {
+    margin: 0;
+    color: var(--minerva-muted);
+    font-size: .9rem;
+}
+body#page-message-output-popup-notifications .notification-area {
+    height: 560px;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--minerva-line);
+    border-radius: var(--minerva-radius);
+    background: #fff;
+}
+body#page-message-output-popup-notifications .notification-area .control-area {
+    width: min(360px, 36%);
+    border-right: 1px solid var(--minerva-line);
+    background: #fff;
+    scrollbar-color: #bbd0ef transparent;
+    scrollbar-width: thin;
+}
+body#page-message-output-popup-notifications .notification-area .content-area {
+    display: flex;
+    width: max(64%, calc(100% - 360px));
+    height: 100%;
+    flex-direction: column;
+    background: #fff;
+}
+body#page-message-output-popup-notifications .notification-area .content-item-container {
+    border: 0;
+    border-bottom: 1px solid var(--minerva-line);
+    border-radius: 0;
+    background: #fff;
+}
+body#page-message-output-popup-notifications .notification-area .content-item-container.unread {
+    border-left: 3px solid var(--minerva-primary);
+    background: #f0f6ff;
+}
+body#page-message-output-popup-notifications .notification-area .content-item-container.selected,
+body#page-message-output-popup-notifications .notification-area .content-item-container:focus-within {
+    border-left: 3px solid var(--minerva-primary);
+    background: #eaf3ff;
+}
+body#page-message-output-popup-notifications .notification-area .content-item-container.selected .icon {
+    color: var(--minerva-primary);
+}
+body#page-message-output-popup-notifications .notification-area .content-item-container > div {
+    padding: 12px 14px;
+}
+body#page-message-output-popup-notifications .notification-area .notification-message {
+    color: var(--minerva-ink);
+    font-size: .9rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
+body#page-message-output-popup-notifications .notification-area .timestamp {
+    color: var(--minerva-muted);
+    font-size: .75rem;
+}
+body#page-message-output-popup-notifications .notification-area .content-area > .content {
+    height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
+    padding: 26px;
+    background: #fff;
+}
+body#page-message-output-popup-notifications .notification-area .content-area > .empty-text {
+    max-width: 370px;
+    margin: auto;
+    padding: 0 24px;
+    color: var(--minerva-muted);
+    font-size: .98rem;
+    line-height: 1.5;
+}
+body#page-message-output-popup-notifications .notification-area .content-area > .empty-text::before {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 16px;
+    place-items: center;
+    border-radius: 15px;
+    background: #eaf3ff;
+    color: var(--minerva-primary);
+    content: "✉";
+    font-size: 1.7rem;
+}
+body#page-message-output-popup-notifications .notification-area .content-area > .header {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--minerva-line);
+    background: #f8fbff;
+}
+body#page-message-output-popup-notifications .notification-area .content-area .subject-container {
+    height: auto;
+    max-height: 3.8em;
+    white-space: normal;
+    color: var(--minerva-ink);
+    font-weight: 700;
+    line-height: 1.3;
+}
+body#page-message-output-popup-notifications .notification-area .content-area > .footer {
+    height: auto;
+    min-height: 56px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--minerva-line);
+    background: #f8fbff;
+}
+body#page-message-output-popup-notifications .notification-area .content-area > .footer a {
+    display: inline-flex;
+    min-height: 36px;
+    max-width: 100%;
+    padding: 6px 12px;
+    align-items: center;
+    border: 1px solid #b8d2fa;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--minerva-primary);
+    font-weight: 700;
+    line-height: 1.3;
+}
+@media (max-width: 979px) {
+    body#page-message-output-popup-notifications .notification-area .control-area,
+    body#page-message-output-popup-notifications .notification-area .content-area {
+        width: 100%;
+    }
+    body#page-message-output-popup-notifications .notification-area .content-area {
+        display: grid;
+        grid-template-columns: 70px minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    body#page-message-output-popup-notifications .notification-area .content-area > .toggle-mode {
+        grid-column: 1;
+        grid-row: 1;
+        width: 70px;
+        height: auto;
+        float: none;
+    }
+    body#page-message-output-popup-notifications .notification-area .content-area > .header {
+        grid-column: 2;
+        grid-row: 1;
+        width: 100%;
+    }
+    body#page-message-output-popup-notifications .notification-area .content-area > .content,
+    body#page-message-output-popup-notifications .notification-area .content-area > .empty-text {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+    body#page-message-output-popup-notifications .notification-area .content-area > .footer {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+}
+@media (min-width: 576px) and (max-width: 991.98px) {
+    body.minerva-app#page-mod-page-view #region-main .activity-navigation .form-select {
+        max-width: 280px;
+    }
+    body.minerva-app#page-mod-page-view #region-main .activity-navigation .btn-link {
+        max-width: 300px;
+        white-space: normal;
+    }
+}
+@media (max-width: 575.98px) {
+    body.minerva-app#page-mod-page-view #region-main > .activity-header,
+    body.minerva-app#page-mod-page-view #region-main .activity-navigation {
+        padding: 14px 16px;
+    }
+    body#page-message-output-popup-notifications .notification-area {
+        height: 560px;
+        min-height: 0;
+    }
+    body#page-message-output-popup-notifications .minerva-notification-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    body.minerva-app#page-mod-page-view #region-main .activity-navigation .row > .col-md-4 {
+        width: 100%;
+        flex-basis: 100%;
+        margin-left: 0;
+    }
+    body.minerva-app#page-mod-page-view #region-main .activity-navigation .form-select,
+    body.minerva-app#page-mod-page-view #region-main .activity-navigation .btn-link {
+        width: 100%;
+        max-width: none;
+    }
+    body.minerva-app#page-mod-page-view #region-main .activity-navigation .btn-link {
+        white-space: normal;
+    }
+}

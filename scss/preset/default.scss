@@ -1,0 +1,5038 @@
+// Visual system inspired by the supplied references. All content remains Moodle data.
+
+:root {
+    --minerva-primary: #0759d7;
+    --minerva-primary-deep: #052d68;
+    --minerva-accent: #27c58b;
+    --minerva-surface: #fff;
+    --minerva-canvas: #f4f7fb;
+    --minerva-ink: #102347;
+    --minerva-muted: #66758f;
+    --minerva-line: #e4ebf4;
+    --minerva-radius: 14px;
+    --minerva-shadow: 0 8px 24px rgba(16, 35, 71, .08);
+}
+
+body {
+    color: var(--minerva-ink);
+    background: var(--minerva-canvas);
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#page-wrapper {
+    min-height: 100vh;
+    background: var(--minerva-canvas);
+}
+
+// Header.
+.navbar.fixed-top {
+    min-height: 72px;
+    padding: 0 28px;
+    border: 0;
+    border-bottom: 1px solid var(--minerva-line);
+    background: rgba(255, 255, 255, .96) !important;
+    box-shadow: none;
+}
+
+.navbar .navbar-brand {
+    color: var(--minerva-ink);
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+.navbar .nav-link,
+.navbar .usermenu .dropdown-toggle {
+    color: var(--minerva-ink);
+    font-weight: 600;
+}
+
+.navbar .form-control,
+.navbar .search-input-form .form-control {
+    border-color: var(--minerva-line);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+// Authenticated application shell: fixed sidebar plus a lightweight top bar.
+@media (min-width: 992px) {
+    body:not(.pagelayout-login) #page-wrapper {
+        padding-left: 248px;
+    }
+
+    body:not(.pagelayout-login) #page-wrapper::before {
+        position: fixed;
+        z-index: 1030;
+        top: 0;
+        right: 0;
+        left: 248px;
+        height: 72px;
+        border-bottom: 1px solid var(--minerva-line);
+        content: "";
+        background: rgba(255, 255, 255, .97);
+    }
+
+    body:not(.pagelayout-login) .navbar.fixed-top {
+        z-index: 1040;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 248px;
+        height: 100vh;
+        min-height: 100vh;
+        padding: 28px 16px;
+        border-right: 1px solid var(--minerva-line);
+        border-bottom: 0;
+        background: #fff !important;
+    }
+
+    body:not(.pagelayout-login) .navbar.fixed-top > .container-fluid {
+        display: flex;
+        height: 100%;
+        padding: 0;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body:not(.pagelayout-login) .navbar .navbar-brand {
+        display: flex !important;
+        min-height: 58px;
+        margin: 0 8px 24px !important;
+        color: var(--minerva-ink);
+        font-size: 1.3rem;
+        font-weight: 850;
+    }
+
+    body:not(.pagelayout-login) .navbar .navbar-brand::before {
+        display: inline-block;
+        width: 26px;
+        height: 26px;
+        margin-right: 10px;
+        transform: rotate(45deg);
+        border-radius: 8px 3px 8px 3px;
+        content: "";
+        background: linear-gradient(135deg, #43d6a0 0 48%, #fff 49% 66%, #237fe9 67%);
+        box-shadow: inset 0 0 0 1px rgba(7, 89, 215, .08);
+    }
+
+    body:not(.pagelayout-login) .navbar .primary-navigation,
+    body:not(.pagelayout-login) .navbar .moremenu,
+    body:not(.pagelayout-login) .navbar .more-nav {
+        width: 100%;
+    }
+
+    body:not(.pagelayout-login) .navbar .primary-navigation {
+        display: block;
+        flex: 1 1 auto;
+    }
+
+    body:not(.pagelayout-login) .navbar .more-nav {
+        display: flex;
+        flex-direction: column;
+    }
+
+    body:not(.pagelayout-login) .navbar .primary-navigation .nav-item {
+        width: 100%;
+        margin: 3px 0;
+    }
+
+    body:not(.pagelayout-login) .navbar .primary-navigation .nav-link {
+        display: flex;
+        min-height: 46px;
+        padding: 12px 14px;
+        align-items: center;
+        gap: 12px;
+        border: 0;
+        border-radius: 9px;
+        color: var(--minerva-ink);
+        font-size: .9rem;
+        font-weight: 700;
+    }
+
+    body:not(.pagelayout-login) .navbar .primary-navigation .nav-link::before {
+        display: inline-grid;
+        width: 20px;
+        height: 20px;
+        place-items: center;
+        color: currentColor;
+        font-size: 1rem;
+        content: "\25A1";
+    }
+
+    body:not(.pagelayout-login) .navbar [data-key="home"] .nav-link::before {
+        content: "\2302";
+    }
+
+    body:not(.pagelayout-login) .navbar [data-key="myhome"] .nav-link::before {
+        content: "\25A6";
+    }
+
+    body:not(.pagelayout-login) .navbar [data-key="mycourses"] .nav-link::before {
+        content: "\25A4";
+    }
+
+    body:not(.pagelayout-login) .navbar [data-key="siteadminnode"] .nav-link::before {
+        content: "\2699";
+    }
+
+    body:not(.pagelayout-login) .navbar .primary-navigation .nav-link.active,
+    body:not(.pagelayout-login) .navbar .primary-navigation .nav-link:hover {
+        color: #fff !important;
+        background: linear-gradient(135deg, #0757cd, #0a6dea);
+    }
+
+    body:not(.pagelayout-login) #usernavigation {
+        position: fixed;
+        z-index: 1041;
+        top: 0;
+        right: 24px;
+        display: flex;
+        width: auto;
+        height: 72px !important;
+        align-items: center;
+        background: transparent;
+    }
+
+    body:not(.pagelayout-login) #page {
+        margin-top: 72px;
+    }
+
+    body:not(.pagelayout-login) #page.drawers .main-inner {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 24px 28px 44px;
+    }
+}
+
+// Dashboard hero and content rhythm.
+body.pagelayout-mydashboard #page-header {
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    margin-bottom: 22px;
+    padding: 30px 34px;
+    border-radius: 16px;
+    color: #fff;
+    background-image:
+        linear-gradient(90deg, rgba(3, 39, 88, .96), rgba(5, 61, 126, .75) 55%, rgba(4, 77, 102, .25)),
+        url([[pix:theme|login-hero]]);
+    background-position: center 54%;
+    background-size: cover;
+    box-shadow: var(--minerva-shadow);
+}
+
+body.pagelayout-mydashboard #page-header .page-header-headings h1 {
+    max-width: 560px;
+    margin-top: 12px;
+    color: #fff;
+    font-size: 0;
+    line-height: 1.05;
+}
+
+body.pagelayout-mydashboard #page-header .page-header-headings h1::before {
+    display: block;
+    content: "Aprender hoje\A para uma cidade melhor amanhã";
+    white-space: pre-line;
+    color: #fff;
+    font-size: clamp(1.8rem, 3vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+body.pagelayout-mydashboard #page-header::after {
+    display: block;
+    max-width: 600px;
+    margin-top: 14px;
+    content: "Cursos, trilhas e conteúdos para fortalecer o serviço público.";
+    color: rgba(255, 255, 255, .88);
+    font-size: 1rem;
+}
+
+body.pagelayout-mydashboard #page-header .header-actions-container {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+}
+
+body.pagelayout-mydashboard #region-main {
+    border: 0;
+    background: transparent;
+}
+
+body.pagelayout-mydashboard .block {
+    margin-bottom: 22px;
+    border: 1px solid var(--minerva-line);
+}
+
+@media (max-width: 991.98px) {
+    body.pagelayout-mydashboard #page-header {
+        min-height: 165px;
+        padding: 24px;
+    }
+
+    body.pagelayout-mydashboard #page-header .header-actions-container {
+        display: none;
+    }
+}
+
+// Permanent-looking navigation rail on desktop.
+@media (min-width: 992px) {
+    body.drawer-open-left #page,
+    #page.drawers.show-drawer-left {
+        margin-left: 264px;
+    }
+
+    #nav-drawer,
+    .drawer-left {
+        top: 72px;
+        width: 264px;
+        height: calc(100vh - 72px);
+        padding: 20px 14px;
+        border-right: 1px solid var(--minerva-line);
+        background: #fff;
+        box-shadow: none;
+    }
+}
+
+#nav-drawer .list-group-item,
+.drawer-left .list-group-item {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 3px 0;
+    padding: 10px 13px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--minerva-ink);
+    font-size: .88rem;
+    font-weight: 650;
+}
+
+#nav-drawer .list-group-item.active,
+#nav-drawer .list-group-item:hover,
+.drawer-left .list-group-item.active,
+.drawer-left .list-group-item:hover {
+    color: #fff;
+    background: linear-gradient(135deg, var(--minerva-primary), #0b6ceb);
+}
+
+#nav-drawer .list-group-item .icon,
+.drawer-left .list-group-item .icon {
+    margin-right: 12px;
+}
+
+// Main canvas and cards.
+#page.drawers .main-inner,
+#page.drawers #region-main-box {
+    max-width: 1440px;
+}
+
+#page.drawers .main-inner {
+    padding: 28px 30px 40px;
+}
+
+#region-main,
+.block,
+.card {
+    border-color: var(--minerva-line);
+}
+
+.block,
+.card,
+.activity-item,
+.course-content .section,
+.secondary-navigation {
+    border-radius: var(--minerva-radius);
+}
+
+.block,
+.card {
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--minerva-shadow);
+}
+
+.block .card-body,
+.card-body {
+    padding: 1.15rem;
+}
+
+.btn {
+    border-radius: 9px;
+    font-weight: 700;
+}
+
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus {
+    border-color: var(--minerva-primary);
+    background: var(--minerva-primary);
+    box-shadow: 0 5px 12px rgba(7, 89, 215, .2);
+}
+
+.btn-outline-primary {
+    color: var(--minerva-primary);
+    border-color: #b8d2fa;
+}
+
+a,
+.text-primary {
+    color: var(--minerva-primary) !important;
+}
+
+.page-header-headings h1,
+h1, h2, h3, h4 {
+    color: var(--minerva-ink);
+    font-weight: 750;
+    letter-spacing: -.025em;
+}
+
+.page-header-headings h1 {
+    font-size: clamp(1.55rem, 2vw, 2.1rem);
+}
+
+.secondary-navigation {
+    margin-bottom: 22px;
+    padding: 0 14px;
+    background: #fff;
+    box-shadow: var(--minerva-shadow);
+}
+
+.secondary-navigation .nav-tabs {
+    border-bottom: 0;
+}
+
+.secondary-navigation .nav-link {
+    padding: 14px 13px;
+    border: 0;
+    color: var(--minerva-muted);
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.secondary-navigation .nav-link.active {
+    border-bottom: 3px solid var(--minerva-primary);
+    color: var(--minerva-primary);
+}
+
+// Course cards and dashboard blocks.
+.block_myoverview .card-deck .card,
+.block_myoverview .dashboard-card-deck .dashboard-card,
+.course-card,
+.dashboard-card {
+    overflow: hidden;
+    border: 1px solid var(--minerva-line);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.block_myoverview .card:hover,
+.course-card:hover,
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--minerva-shadow);
+}
+
+.course-card .card-img-top,
+.dashboard-card .card-img-top,
+.courseimage {
+    height: 144px;
+    object-fit: cover;
+}
+
+.progress {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e8edf4;
+}
+
+.progress-bar {
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--minerva-accent), #16a56f);
+}
+
+// Course content uses clear, compact module cards.
+.course-content .section,
+.course-content .section-item {
+    margin-bottom: 14px;
+    padding: 0;
+    border: 1px solid var(--minerva-line);
+    background: #fff;
+    box-shadow: none;
+}
+
+.course-content .sectionname,
+.course-content .section-title {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--minerva-line);
+    font-size: 1rem;
+    font-weight: 750;
+}
+
+.course-content .activity-item {
+    margin: 6px 10px;
+    padding: 12px 10px;
+    border: 0;
+}
+
+.course-content .activity-item:hover {
+    background: #f1f6ff;
+}
+
+.courseindex .courseindex-item {
+    margin: 4px 0;
+    border-radius: 8px;
+}
+
+.courseindex .courseindex-item.pageitem {
+    background: #e9f2ff;
+}
+
+// Split login composition follows the supplied concept while remaining brand-configurable.
+body.pagelayout-login {
+    overflow-x: hidden;
+    background: #fff;
+}
+
+#page-wrapper.minerva-login-shell {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: minmax(410px, 47%) 1fr;
+    background: #fff;
+}
+
+.minerva-login-visual {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: clamp(34px, 5vw, 72px);
+    flex-direction: column;
+    color: #fff;
+    background-image:
+        linear-gradient(90deg, rgba(3, 30, 73, .94) 0%, rgba(5, 48, 110, .82) 48%, rgba(2, 35, 78, .55) 100%),
+        url([[pix:theme|login-hero]]);
+    background-position: center;
+    background-size: cover;
+}
+
+.minerva-login-visual::after {
+    position: absolute;
+    right: -70px;
+    bottom: -110px;
+    width: 310px;
+    height: 210px;
+    border: 2px solid rgba(255, 255, 255, .2);
+    border-radius: 50%;
+    content: "";
+}
+
+.minerva-login-brand {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.minerva-login-brand strong {
+    display: block;
+    color: #fff;
+    font-size: clamp(1.75rem, 3vw, 2.65rem);
+    font-weight: 850;
+    line-height: .95;
+    letter-spacing: -.045em;
+}
+
+.minerva-login-brand small {
+    display: block;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, .82);
+    font-size: .72rem;
+    font-weight: 650;
+    letter-spacing: .12em;
+}
+
+.minerva-brand-symbol {
+    position: relative;
+    display: block;
+    width: 43px;
+    height: 43px;
+    transform: rotate(45deg);
+    border-radius: 12px 5px 12px 5px;
+    background: linear-gradient(135deg, #43d6a0 0 48%, #fff 49% 67%, #2b8cff 68%);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+}
+
+.minerva-brand-symbol span {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: #0a4ea8;
+}
+
+.minerva-login-message {
+    position: relative;
+    z-index: 1;
+    max-width: 540px;
+    margin: auto 0;
+}
+
+.minerva-login-message h1 {
+    max-width: 520px;
+    color: #fff;
+    font-size: clamp(2.4rem, 4.8vw, 4.8rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -.055em;
+}
+
+.minerva-login-message p {
+    max-width: 470px;
+    margin-top: 24px;
+    color: rgba(255, 255, 255, .9);
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.58;
+}
+
+.minerva-login-benefits {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, .28);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.minerva-login-benefits div {
+    color: rgba(255, 255, 255, .9);
+    font-size: .78rem;
+    font-weight: 650;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.minerva-login-benefits span {
+    display: block;
+    margin-bottom: 8px;
+    color: #fff;
+    font-size: 1.45rem;
+}
+
+#page.minerva-login-main {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    margin: 0;
+    padding: clamp(30px, 6vw, 90px);
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+}
+
+.minerva-login-content,
+.minerva-login-content #region-main-box {
+    width: 100%;
+}
+
+.minerva-login-card {
+    width: min(100%, 520px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.minerva-login-card-heading {
+    margin-bottom: 28px;
+}
+
+.minerva-login-card-heading h2 {
+    margin-bottom: 8px;
+    color: var(--minerva-ink);
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.minerva-login-card-heading p {
+    margin: 0;
+    color: var(--minerva-muted);
+}
+
+.minerva-login-card .loginform > .login-heading:first-child,
+.minerva-login-card #loginlogo {
+    display: none;
+}
+
+.minerva-login-card .form-control {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1px solid #d7e0ec;
+    border-radius: 9px;
+    color: var(--minerva-ink);
+    box-shadow: none;
+}
+
+.minerva-login-card .form-control:focus {
+    border-color: var(--minerva-primary);
+    box-shadow: 0 0 0 3px rgba(7, 89, 215, .1);
+}
+
+.minerva-login-card .login-form-submit .btn {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 4px;
+    background: linear-gradient(90deg, #0752be, #0869eb);
+}
+
+.minerva-login-card .login-form-forgotpassword {
+    text-align: right;
+}
+
+.minerva-login-card .login-divider {
+    margin: 24px 0;
+    border-top-color: var(--minerva-line);
+}
+
+.minerva-login-support {
+    margin-top: 30px;
+    color: var(--minerva-muted);
+    font-size: .84rem;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    #page-wrapper.minerva-login-shell {
+        display: block;
+    }
+
+    .minerva-login-visual {
+        min-height: 310px;
+        padding: 28px;
+    }
+
+    .minerva-login-message {
+        margin: 48px 0 30px;
+    }
+
+    .minerva-login-message h1 {
+        max-width: 590px;
+        font-size: clamp(2rem, 8vw, 3.2rem);
+    }
+
+    .minerva-login-message p,
+    .minerva-login-benefits {
+        display: none;
+    }
+
+    #page.minerva-login-main {
+        min-height: auto;
+        padding: 36px 22px 54px;
+    }
+
+    #page.drawers .main-inner {
+        padding: 18px 14px 30px;
+    }
+}
+
+// Final application shell overrides. These intentionally come last because Boost
+// uses ID selectors for its fixed navigation and page offsets.
+@media (min-width: 992px) {
+    body.minerva-app #page-wrapper.minerva-app-shell {
+        padding-left: 208px;
+    }
+
+    body.minerva-app #page-wrapper.minerva-app-shell::before {
+        display: none;
+    }
+
+    body.minerva-app .navbar.fixed-top {
+        z-index: 1030;
+        top: 0;
+        right: 0;
+        bottom: auto;
+        left: 208px;
+        width: auto;
+        height: 72px;
+        min-height: 72px;
+        padding: 0 24px;
+        border-right: 0;
+        border-bottom: 1px solid var(--minerva-line);
+        background: rgba(255, 255, 255, .97) !important;
+    }
+
+    body.minerva-app .navbar.fixed-top > .container-fluid {
+        display: flex;
+        height: 100%;
+        padding: 0;
+        flex-direction: row;
+        align-items: center;
+    }
+
+    body.minerva-app .navbar .navbar-brand,
+    body.minerva-app .navbar .primary-navigation {
+        display: none !important;
+    }
+
+    body.minerva-app #usernavigation {
+        position: static;
+        display: flex;
+        width: auto;
+        height: 100% !important;
+        margin-left: auto !important;
+        align-items: center;
+    }
+
+    body.minerva-app #page {
+        margin-top: 0 !important;
+        padding-top: 72px;
+    }
+
+    body.minerva-app #page.drawers .main-inner {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 22px 24px 42px;
+    }
+}
+
+.minerva-sidebar {
+    position: fixed;
+    z-index: 1040;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 208px;
+    padding: 24px 14px 20px;
+    flex-direction: column;
+    border-right: 1px solid var(--minerva-line);
+    background: #fff;
+}
+
+.minerva-sidebar-brand {
+    display: flex;
+    min-height: 54px;
+    margin: 0 10px 22px;
+    align-items: center;
+    gap: 10px;
+    color: var(--minerva-ink) !important;
+    text-decoration: none;
+}
+
+.minerva-sidebar-brand strong,
+.minerva-sidebar-brand small {
+    display: block;
+}
+
+.minerva-sidebar-brand strong {
+    font-size: 1.18rem;
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: -.04em;
+}
+
+.minerva-sidebar-brand small {
+    margin-top: 5px;
+    color: var(--minerva-muted);
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+}
+
+.minerva-sidebar-symbol {
+    width: 29px;
+    height: 29px;
+    transform: rotate(45deg);
+    border-radius: 8px 3px 8px 3px;
+    background: linear-gradient(135deg, #42d39c 0 46%, #fff 47% 65%, #247fe9 66%);
+}
+
+.minerva-sidebar-nav {
+    flex: 1;
+}
+
+.minerva-sidebar-nav .nav-item {
+    width: 100%;
+    margin: 3px 0;
+}
+
+.minerva-sidebar-nav .nav-link {
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 0 !important;
+    border-radius: 9px;
+    color: var(--minerva-ink) !important;
+    font-size: .82rem;
+    font-weight: 700;
+}
+
+.minerva-sidebar-nav .nav-link::before {
+    display: inline-block;
+    width: 20px;
+    margin-right: 9px;
+    color: currentColor;
+    text-align: center;
+    content: "\25A1";
+}
+
+.minerva-sidebar-nav [data-key="home"] .nav-link::before {
+    content: "\2302";
+}
+
+.minerva-sidebar-nav [data-key="myhome"] .nav-link::before {
+    content: "\25A6";
+}
+
+.minerva-sidebar-nav [data-key="mycourses"] .nav-link::before {
+    content: "\25A4";
+}
+
+.minerva-sidebar-nav [data-key="siteadminnode"] .nav-link::before {
+    content: "\2699";
+}
+
+.minerva-sidebar-nav .nav-link.active,
+.minerva-sidebar-nav .nav-link:hover {
+    color: #fff !important;
+    background: linear-gradient(135deg, #0757cd, #0b6eea);
+}
+
+.minerva-sidebar-footer {
+    display: grid;
+    padding: 16px 12px 0;
+    border-top: 1px solid var(--minerva-line);
+    gap: 9px;
+}
+
+.minerva-sidebar-footer a {
+    color: var(--minerva-muted) !important;
+    font-size: .78rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+// My courses is a compact catalogue, not a dashboard hero.
+body.page-mycourses #page-header {
+    min-height: 0;
+    margin: 0 0 14px;
+    padding: 2px 0 10px;
+    border-radius: 0;
+    color: var(--minerva-ink);
+    background: transparent;
+    box-shadow: none;
+}
+
+body.page-mycourses #page-header::after {
+    display: none;
+}
+
+body.page-mycourses #page-header .page-header-headings h1,
+body.page-mycourses #page-header .page-header-headings h1::before {
+    color: var(--minerva-ink);
+    font-size: 1.65rem;
+    white-space: normal;
+    content: none;
+}
+
+body.page-mycourses #region-main {
+    border: 0;
+    background: transparent;
+}
+
+body.page-mycourses .block_myoverview {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.page-mycourses .block_myoverview > .card-body {
+    padding: 0;
+}
+
+body.page-mycourses .block_myoverview .card-title {
+    display: none !important;
+}
+
+body.page-mycourses .block_myoverview .dashboard-card-deck .dashboard-card {
+    width: calc(25% - 14px);
+    min-width: 220px;
+    margin: 7px;
+    border-radius: 12px;
+}
+
+body.page-mycourses .block_myoverview .dashboard-card .dashboard-card-img {
+    height: 138px;
+}
+
+body.page-mycourses .block_myoverview .dashboard-card .card-body {
+    padding: 14px 15px;
+}
+
+body.page-mycourses .block_myoverview .dashboard-card .course-info-container .text-truncate {
+    white-space: normal !important;
+    line-height: 1.3;
+}
+
+@media (max-width: 1200px) {
+    body.page-mycourses .block_myoverview .dashboard-card-deck .dashboard-card {
+        width: calc(33.333% - 14px);
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.minerva-app #page-wrapper.minerva-app-shell {
+        padding-left: 0;
+    }
+
+    body.page-mycourses .block_myoverview .dashboard-card-deck .dashboard-card {
+        width: calc(50% - 14px);
+    }
+}
+
+@media (max-width: 600px) {
+    body.page-mycourses .block_myoverview .dashboard-card-deck .dashboard-card {
+        width: 100%;
+        margin-right: 0;
+        margin-left: 0;
+    }
+}
+
+// Minerva dashboard. The markup is theme-owned so this visual layer remains
+// portable when the theme is installed in another Moodle instance.
+.minerva-top-search {
+    position: fixed;
+    z-index: 1040;
+    top: 14px;
+    left: 246px;
+    width: min(410px, calc(100vw - 650px));
+    height: 44px;
+    padding: 0 15px;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+    background: #f9fbfe;
+}
+
+.minerva-top-search span {
+    color: #254267;
+    font-size: .88rem;
+}
+
+.minerva-top-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    color: var(--minerva-ink);
+    background: transparent;
+    font-size: .78rem;
+}
+
+.minerva-dashboard {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.minerva-dashboard-hero {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 215px;
+    padding: 34px 38px;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 15px;
+    color: #fff;
+    background-image:
+        linear-gradient(95deg, rgba(2, 38, 83, .96) 0%, rgba(4, 57, 119, .84) 45%, rgba(4, 72, 96, .16) 82%),
+        url([[pix:theme|login-city-araraquara]]);
+    background-position: center, center 58%;
+    background-size: cover;
+    box-shadow: 0 10px 28px rgba(16, 35, 71, .13);
+}
+
+.minerva-dashboard-hero::after {
+    position: absolute;
+    z-index: 0;
+    right: -96px;
+    bottom: -74px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(11, 108, 235, .34);
+    content: "";
+}
+
+.minerva-dashboard-hero-copy,
+.minerva-dashboard-hero-note {
+    position: relative;
+    z-index: 1;
+}
+
+.minerva-dashboard-hero-copy h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: -.045em;
+}
+
+.minerva-dashboard-hero-copy p {
+    margin: 8px 0 13px;
+    font-size: 1.08rem;
+}
+
+.minerva-dashboard-hero-copy small {
+    display: block;
+    max-width: 450px;
+    color: rgba(255, 255, 255, .9);
+    font-size: .86rem;
+    line-height: 1.5;
+}
+
+.minerva-dashboard-hero-note {
+    width: 155px;
+    margin: 76px 24px 0 0;
+    padding-left: 18px;
+    border-left: 3px solid var(--minerva-accent);
+    font-size: .82rem;
+    font-weight: 700;
+    line-height: 1.42;
+}
+
+.minerva-stat-grid {
+    display: grid;
+    margin: 16px 0 28px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.minerva-stat-card {
+    display: flex;
+    min-height: 88px;
+    padding: 16px;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(16, 35, 71, .045);
+}
+
+.minerva-stat-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 11px;
+    color: #055bd9;
+    background: #ddecff;
+    font-size: 1.1rem;
+}
+
+.minerva-stat-card:nth-child(2) .minerva-stat-icon { color: #078451; background: #d8f7e9; }
+.minerva-stat-card:nth-child(3) .minerva-stat-icon { color: #6840ce; background: #ebe3ff; }
+.minerva-stat-card:nth-child(4) .minerva-stat-icon { color: #c35319; background: #ffe8d9; }
+
+.minerva-stat-card strong,
+.minerva-stat-card span {
+    display: block;
+}
+
+.minerva-stat-card strong {
+    color: var(--minerva-ink);
+    font-size: 1rem;
+    line-height: 1.1;
+}
+
+.minerva-stat-card div > span {
+    margin-top: 5px;
+    color: var(--minerva-muted);
+    font-size: .73rem;
+}
+
+.minerva-dashboard-section {
+    margin: 0 0 28px;
+}
+
+.minerva-dashboard-section > header {
+    display: flex;
+    margin-bottom: 13px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.minerva-dashboard-section h2 {
+    margin: 0;
+    color: var(--minerva-ink);
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -.025em;
+}
+
+.minerva-dashboard-section > header > a {
+    color: var(--minerva-primary);
+    font-size: .76rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.minerva-learning-grid,
+.minerva-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.minerva-learning-card,
+.minerva-featured-card {
+    overflow: hidden;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(16, 35, 71, .045);
+}
+
+.minerva-learning-image {
+    display: block;
+    height: 145px;
+    padding: 10px;
+    background-position: center;
+    background-size: cover;
+    text-decoration: none;
+}
+
+.minerva-learning-image span {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: #fff;
+    background: #0a9b55;
+    font-size: .65rem;
+    font-weight: 700;
+}
+
+.minerva-learning-body {
+    padding: 13px 14px 14px;
+}
+
+.minerva-learning-body > small {
+    color: var(--minerva-primary);
+    font-size: .65rem;
+    font-weight: 750;
+}
+
+.minerva-learning-body h3 {
+    min-height: 43px;
+    margin: 4px 0 11px;
+    font-size: .9rem;
+    line-height: 1.35;
+}
+
+.minerva-learning-body h3 a {
+    color: var(--minerva-ink);
+    text-decoration: none;
+}
+
+.minerva-course-progress {
+    overflow: hidden;
+    height: 5px;
+    border-radius: 10px;
+    background: #e8edf4;
+}
+
+.minerva-course-progress i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #0aa35a;
+}
+
+.minerva-course-meta {
+    display: flex;
+    margin-top: 10px;
+    justify-content: space-between;
+    color: var(--minerva-muted);
+    font-size: .7rem;
+}
+
+.minerva-course-meta a {
+    color: var(--minerva-primary);
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.minerva-featured-card {
+    display: grid;
+    padding-bottom: 12px;
+    color: var(--minerva-ink) !important;
+    text-decoration: none !important;
+}
+
+.minerva-featured-image {
+    height: 105px;
+    margin-bottom: 10px;
+    background-position: center;
+    background-size: cover;
+}
+
+.minerva-featured-card strong,
+.minerva-featured-card small {
+    padding: 0 12px;
+}
+
+.minerva-featured-card strong {
+    font-size: .82rem;
+    line-height: 1.35;
+}
+
+.minerva-featured-card small {
+    margin-top: 6px;
+    color: var(--minerva-muted);
+    font-size: .67rem;
+}
+
+.minerva-track-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.minerva-track-grid > a {
+    display: flex;
+    min-height: 72px;
+    padding: 13px;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+    color: var(--minerva-ink) !important;
+    background: #fff;
+    text-decoration: none !important;
+}
+
+.minerva-track-grid b {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border-radius: 9px;
+    color: #087e51;
+    background: #d8f7e9;
+}
+
+.minerva-track-grid span,
+.minerva-track-grid small {
+    display: block;
+}
+
+.minerva-track-grid span {
+    font-size: .72rem;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.minerva-track-grid small {
+    margin-top: 5px;
+    color: var(--minerva-muted);
+    font-size: .62rem;
+    font-weight: 500;
+}
+
+.minerva-dashboard-native {
+    display: none;
+    margin-top: 34px;
+}
+
+body.editing.pagelayout-mydashboard .minerva-dashboard-native {
+    display: block;
+}
+
+@media (max-width: 1100px) {
+    .minerva-stat-grid,
+    .minerva-track-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767.98px) {
+    .minerva-dashboard-hero { min-height: 190px; padding: 26px; }
+    .minerva-dashboard-hero-note { display: none; }
+    .minerva-learning-grid,
+    .minerva-featured-grid { grid-template-columns: 1fr; }
+}
+
+// Front page catalogue. Moodle renders this area as a plain vertical list by
+// default; Minerva turns it into the visual discovery page used by the concept.
+body.pagelayout-frontpage #page {
+    background:
+        radial-gradient(circle at 84% 12%, rgba(66, 211, 156, .09), transparent 25%),
+        var(--minerva-canvas);
+}
+
+body.pagelayout-frontpage #page.drawers .main-inner {
+    background: transparent;
+}
+
+body.pagelayout-frontpage #page-header {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 225px;
+    margin-bottom: 18px;
+    padding: 34px 38px;
+    align-items: center;
+    border-radius: 16px;
+    color: #fff;
+    background-image:
+        linear-gradient(92deg, rgba(3, 39, 88, .97), rgba(5, 61, 126, .78) 55%, rgba(4, 77, 102, .15)),
+        url([[pix:theme|login-city-araraquara]]);
+    background-position: center, center 58%;
+    background-size: cover;
+    box-shadow: var(--minerva-shadow);
+}
+
+body.pagelayout-frontpage #page-header::before {
+    position: absolute;
+    right: -115px;
+    bottom: -120px;
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: rgba(7, 89, 215, .34);
+    content: "";
+}
+
+body.pagelayout-frontpage #page-header::after {
+    position: absolute;
+    bottom: 36px;
+    left: 39px;
+    max-width: 580px;
+    color: rgba(255, 255, 255, .9);
+    content: "Cursos, trilhas e conteúdos para fortalecer o serviço público.";
+    font-size: .91rem;
+}
+
+body.pagelayout-frontpage #page-header .page-header-headings {
+    position: relative;
+    z-index: 1;
+    max-width: 670px;
+    padding-bottom: 30px;
+}
+
+body.pagelayout-frontpage #page-header .page-header-headings h1 {
+    margin: 0;
+    color: #fff;
+    font-size: 0;
+    line-height: 1.02;
+}
+
+body.pagelayout-frontpage #page-header .page-header-headings h1::before {
+    display: block;
+    color: #fff;
+    content: "Conhecimento que transforma\A a nossa cidade.";
+    white-space: pre-line;
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    font-weight: 850;
+    letter-spacing: -.045em;
+}
+
+body.pagelayout-frontpage #page-header .header-actions-container {
+    position: absolute;
+    z-index: 2;
+    top: 24px;
+    right: 24px;
+}
+
+body.pagelayout-frontpage #page-header .header-actions-container .btn {
+    border-color: rgba(255, 255, 255, .55);
+    color: #fff;
+    background: rgba(255, 255, 255, .13);
+    box-shadow: none;
+    backdrop-filter: blur(8px);
+}
+
+body.pagelayout-frontpage #region-main {
+    border: 0;
+    background: transparent;
+}
+
+body.pagelayout-frontpage #frontpage-available-course-list {
+    margin-top: 5px;
+}
+
+body.pagelayout-frontpage #frontpage-available-course-list > h2 {
+    margin: 0 0 14px;
+    font-size: 1.35rem;
+}
+
+body.pagelayout-frontpage .frontpage-course-list-all {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+body.pagelayout-frontpage .coursebox {
+    display: grid;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    margin: 0;
+    padding: 0 0 15px !important;
+    grid-template-areas:
+        "image"
+        "title"
+        "summary";
+    grid-template-rows: 145px auto 1fr;
+    border: 1px solid var(--minerva-line);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(16, 35, 71, .055);
+    cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+body.pagelayout-frontpage .coursebox:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(16, 35, 71, .11);
+}
+
+body.pagelayout-frontpage .coursebox > .info {
+    grid-area: title;
+    padding: 13px 14px 4px;
+}
+
+body.pagelayout-frontpage .coursebox .coursename {
+    margin: 0;
+    font-size: .88rem;
+    line-height: 1.35;
+}
+
+body.pagelayout-frontpage .coursebox .coursename a {
+    color: var(--minerva-ink) !important;
+    text-decoration: none;
+}
+
+body.pagelayout-frontpage .coursebox .coursename a::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+}
+
+body.pagelayout-frontpage .coursebox:focus-within {
+    outline: 2px solid var(--minerva-primary);
+    outline-offset: 3px;
+}
+
+body.pagelayout-frontpage .coursebox .coursename a::after {
+    color: var(--minerva-primary);
+    content: "  →";
+}
+
+body.pagelayout-frontpage .coursebox > .content,
+body.pagelayout-frontpage .coursebox > .content > .d-flex {
+    display: contents !important;
+}
+
+body.pagelayout-frontpage .coursebox .courseimage {
+    position: relative;
+    width: 100%;
+    height: 145px;
+    margin: 0 !important;
+    grid-area: image;
+}
+
+body.pagelayout-frontpage .coursebox .courseimage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover;
+}
+
+body.pagelayout-frontpage .coursebox .courseimage::after {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: #fff;
+    background: rgba(7, 89, 215, .92);
+    content: "Tecnologia e Inovação";
+    font-size: .6rem;
+    font-weight: 750;
+}
+
+body.pagelayout-frontpage .coursebox .flex-grow-1 {
+    min-width: 0;
+    grid-area: summary;
+    padding: 2px 14px 0;
+}
+
+body.pagelayout-frontpage .coursebox .summary {
+    color: var(--minerva-muted);
+    font-size: .72rem;
+    line-height: 1.45;
+}
+
+body.pagelayout-frontpage .coursebox .summary p {
+    margin: 0;
+}
+
+// Keep actions touch-friendly and prevent short labels from being squeezed.
+.btn:not(.btn-icon) {
+    min-height: 40px;
+    padding: .55rem .95rem;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.minerva-sidebar-nav [data-key="mycourses"] .nav-link {
+    white-space: nowrap;
+}
+
+.minerva-sidebar-nav [data-key="siteadminnode"] .nav-link {
+    white-space: normal;
+}
+
+@media (max-width: 1199.98px) {
+    .minerva-top-search {
+        width: clamp(220px, 27vw, 320px);
+    }
+
+    body.pagelayout-frontpage .frontpage-course-list-all {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.pagelayout-frontpage #page-header {
+        min-height: 205px;
+        padding: 28px;
+    }
+
+    body.pagelayout-frontpage #page-header::after {
+        bottom: 29px;
+        left: 29px;
+    }
+
+    body.pagelayout-frontpage .secondary-navigation {
+        overflow-x: auto;
+    }
+
+    body.pagelayout-frontpage .secondary-navigation .moremenu .nav-tabs {
+        min-width: max-content;
+        flex-wrap: nowrap;
+    }
+}
+
+@media (max-width: 639.98px) {
+    body.pagelayout-frontpage #page.drawers .main-inner {
+        padding: 14px 12px 28px;
+    }
+
+    body.pagelayout-frontpage #page-header {
+        min-height: 225px;
+        padding: 24px 22px;
+        align-items: flex-start;
+    }
+
+    body.pagelayout-frontpage #page-header .page-header-headings {
+        padding-top: 24px;
+    }
+
+    body.pagelayout-frontpage #page-header .page-header-headings h1::before {
+        font-size: 2rem;
+    }
+
+    body.pagelayout-frontpage #page-header::after {
+        right: 22px;
+        bottom: 25px;
+        left: 22px;
+        font-size: .8rem;
+    }
+
+    body.pagelayout-frontpage #page-header .header-actions-container {
+        top: 12px;
+        right: 12px;
+    }
+
+    body.pagelayout-frontpage #page-header .header-actions-container .btn {
+        min-height: 34px;
+        padding: .35rem .6rem;
+        font-size: .7rem;
+    }
+
+    body.pagelayout-frontpage .frontpage-course-list-all {
+        grid-template-columns: 1fr;
+    }
+
+    body.pagelayout-frontpage .coursebox {
+        grid-template-rows: 165px auto 1fr;
+    }
+
+    body.pagelayout-frontpage .coursebox .courseimage {
+        height: 165px;
+    }
+}
+
+// The edit-mode switch already lives in the top bar. Avoid a duplicate action
+// covering the front-page artwork, especially on narrow screens.
+body.pagelayout-frontpage #page-header .header-actions-container {
+    display: none;
+}
+
+body.pagelayout-frontpage #page-header .singlebutton {
+    display: none;
+}
+
+@media (max-width: 520px) {
+    .minerva-stat-grid,
+    .minerva-track-grid { grid-template-columns: 1fr; }
+}
+
+// Course landing header and learning content.
+.minerva-course-hero {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    min-height: 255px;
+    margin-bottom: 14px;
+    padding: 34px 36px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    border-radius: 15px;
+    color: #fff;
+    background-image:
+        linear-gradient(90deg, rgba(4, 29, 63, .97) 0%, rgba(5, 47, 92, .86) 50%, rgba(4, 35, 68, .28) 100%),
+        var(--minerva-course-image);
+    background-position: center;
+    background-size: cover;
+    box-shadow: var(--minerva-shadow);
+}
+
+.minerva-course-hero::after {
+    position: absolute;
+    right: -58px;
+    bottom: -92px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: rgba(7, 89, 215, .62);
+    content: "";
+}
+
+.minerva-course-hero-copy,
+.minerva-course-progress-card {
+    position: relative;
+    z-index: 1;
+}
+
+.minerva-course-hero-copy {
+    max-width: 690px;
+}
+
+.minerva-course-hero-copy > span {
+    display: inline-block;
+    margin-bottom: 9px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    color: #fff;
+    background: #0a9b55;
+    font-size: .67rem;
+    font-weight: 750;
+}
+
+.minerva-course-hero h1 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: clamp(1.65rem, 2.7vw, 2.45rem);
+    font-weight: 850;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+}
+
+.minerva-course-hero p {
+    max-width: 640px;
+    margin: 0 0 14px;
+    color: rgba(255, 255, 255, .88);
+    font-size: .83rem;
+    line-height: 1.5;
+}
+
+.minerva-course-facts {
+    display: flex;
+    gap: 22px;
+    color: rgba(255, 255, 255, .9);
+    font-size: .72rem;
+}
+
+.minerva-course-progress-card {
+    width: 260px;
+    min-width: 260px;
+    padding: 18px;
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 12px;
+    color: var(--minerva-ink);
+    background: rgba(255, 255, 255, .95);
+    box-shadow: 0 10px 28px rgba(3, 25, 52, .2);
+}
+
+.minerva-course-progress-card > div:first-child {
+    display: flex;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: .78rem;
+}
+
+.minerva-course-progress-card b {
+    color: var(--minerva-primary);
+    font-size: .9rem;
+}
+
+.minerva-course-progress-card small {
+    display: block;
+    margin-top: 9px;
+    color: var(--minerva-muted);
+    font-size: .66rem;
+}
+
+body.pagelayout-course .secondary-navigation {
+    margin-bottom: 16px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(16, 35, 71, .04);
+}
+
+body.pagelayout-course #region-main {
+    border: 0;
+    background: transparent;
+}
+
+body.pagelayout-course .course-content .section {
+    margin-bottom: 14px;
+    background: #fff;
+}
+
+@media (min-width: 992px) {
+    .minerva-sidebar-nav [data-key="home"] .nav-link {
+        font-size: 0;
+    }
+
+    .minerva-sidebar-nav [data-key="home"] .nav-link::before {
+        font-size: .82rem;
+    }
+
+    .minerva-sidebar-nav [data-key="home"] .nav-link::after {
+        font-size: .82rem;
+        content: "Início";
+    }
+}
+
+@media (max-width: 767.98px) {
+    .minerva-course-hero {
+        min-height: 0;
+        padding: 26px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .minerva-course-progress-card {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+// Site administration: the category index is rendered by Moodle as plain
+// rows. Keep its links and tab behaviour while giving the index a readable
+// card layout. Other admin forms are intentionally left in their native flow.
+body.pagelayout-admin #page.drawers .main-inner {
+    background: transparent;
+}
+
+body.pagelayout-admin #page-header {
+    position: relative;
+    overflow: hidden;
+    min-height: 158px;
+    margin-bottom: 18px;
+    padding: 28px 34px;
+    border-radius: 16px;
+    color: #fff;
+    background-image:
+        linear-gradient(95deg, rgba(3, 39, 88, .98), rgba(5, 61, 126, .87) 60%, rgba(4, 77, 102, .28)),
+        url([[pix:theme|login-hero]]);
+    background-position: center 58%;
+    background-size: cover;
+    box-shadow: var(--minerva-shadow);
+}
+
+body.pagelayout-admin #page-header::after {
+    position: absolute;
+    right: -58px;
+    bottom: -115px;
+    width: 255px;
+    height: 255px;
+    border-radius: 50%;
+    background: rgba(7, 89, 215, .54);
+    content: "";
+    pointer-events: none;
+}
+
+body.pagelayout-admin #page-header .page-header-headings h1 {
+    color: #fff;
+    font-size: clamp(1.65rem, 2.4vw, 2.45rem);
+    font-weight: 800;
+    text-shadow: 0 2px 12px rgba(0, 18, 50, .6);
+}
+
+body.pagelayout-admin #page-header .header-actions-container,
+body.pagelayout-admin #page-header .ms-auto {
+    position: relative;
+    z-index: 1;
+}
+
+body.pagelayout-admin #page-header .singlebutton .btn {
+    border-color: rgba(255, 255, 255, .55);
+    color: #fff;
+    background: rgba(255, 255, 255, .16);
+    box-shadow: none;
+    backdrop-filter: blur(8px);
+}
+
+body.pagelayout-admin #page-header .simplesearchform .form-control {
+    min-width: 190px;
+    border-color: rgba(255, 255, 255, .75);
+    background: #fff;
+}
+
+body.pagelayout-admin #region-main {
+    border: 0;
+    background: transparent;
+}
+
+body.pagelayout-admin .secondary-navigation {
+    overflow-x: auto;
+    margin-bottom: 18px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(16, 35, 71, .05);
+    scrollbar-width: thin;
+}
+
+body.pagelayout-admin .secondary-navigation .nav-tabs {
+    width: max-content;
+    min-width: 100%;
+    flex-wrap: nowrap;
+}
+
+body.pagelayout-admin .secondary-navigation .nav-link {
+    white-space: nowrap;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid {
+    display: grid;
+    padding: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > hr {
+    display: none;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row {
+    display: block;
+    min-width: 0;
+    margin: 0;
+    padding: 21px 22px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(16, 35, 71, .05);
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row > [class*="col"] {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row > .col-sm-3:empty {
+    display: none;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row h4 {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row h4 a {
+    color: var(--minerva-ink) !important;
+    text-decoration: none;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row h4::after {
+    display: block;
+    width: 30px;
+    height: 3px;
+    margin-top: 10px;
+    border-radius: 3px;
+    background: var(--minerva-accent);
+    content: "";
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row ul {
+    margin: 0;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row li + li {
+    margin-top: 7px;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row li a {
+    display: inline-block;
+    color: #24446e !important;
+    font-size: .82rem;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row li a:hover,
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row h4 a:hover {
+    color: var(--minerva-primary) !important;
+    text-decoration: underline;
+}
+
+@media (max-width: 1199.98px) {
+    #page-admin-search #region-main .tab-content > .tab-pane > .container-fluid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.pagelayout-admin #page-header {
+        min-height: 0;
+        padding: 24px 20px;
+    }
+
+    body.pagelayout-admin #page-header > .w-100 > .d-flex.align-items-center {
+        align-items: stretch !important;
+        flex-direction: column;
+    }
+
+    body.pagelayout-admin #page-header .page-header-headings h1 {
+        max-width: none;
+        font-size: 1.7rem;
+    }
+
+    body.pagelayout-admin #page-header .header-actions-container {
+        width: 100%;
+        margin: 16px 0 0 !important;
+    }
+
+    body.pagelayout-admin #page-header .simplesearchform,
+    body.pagelayout-admin #page-header .simplesearchform form,
+    body.pagelayout-admin #page-header .simplesearchform .input-group {
+        width: 100%;
+        flex-wrap: nowrap;
+    }
+
+    body.pagelayout-admin #page-header .simplesearchform .form-control {
+        width: 1%;
+        min-width: 0;
+        flex: 1 1 0;
+    }
+
+    body.pagelayout-admin #page-header .simplesearchform .btn {
+        flex: 0 0 auto;
+    }
+
+    body.pagelayout-admin #page-header .singlebutton {
+        display: none;
+    }
+
+    #page-admin-search #region-main .tab-content > .tab-pane > .container-fluid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+// Course modules follow the compact learning layout of the Minerva reference.
+.minerva-course-layout.has-module-nav {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.minerva-course-sections {
+    min-width: 0;
+}
+
+// The module rail already provides section links; keep Moodle's jump controls
+// available below the content without crowding the lesson header.
+body.single-section-page .minerva-course-sections .section-navigation.navigationtitle {
+    display: none !important;
+}
+
+body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(170px, 220px) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 12px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: #f7f9fc;
+}
+
+body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom > div {
+    min-width: 0;
+}
+
+body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom a {
+    display: inline-flex;
+    max-width: 100%;
+    align-items: center;
+    gap: 5px;
+    color: var(--minerva-primary);
+    font-size: .76rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom a:hover {
+    text-decoration: underline;
+}
+
+body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom .jumpmenu,
+body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 1150px) {
+    body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom {
+        grid-template-columns: minmax(0, 1fr) minmax(150px, 200px) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 720px) {
+    body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom > div:nth-child(2) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    body.single-section-page .minerva-course-sections .section-navigation.mdl-bottom .nextsection {
+        text-align: right;
+    }
+}
+
+.minerva-course-module-nav {
+    position: sticky;
+    top: 88px;
+    padding: 17px 12px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(16, 35, 71, .045);
+    scrollbar-color: #b7c9df transparent;
+    scrollbar-width: thin;
+}
+
+body.pagelayout-course:has(.minerva-course-module-nav) .drawer-left-toggle {
+    display: none !important;
+}
+
+.minerva-course-module-nav h2 {
+    margin: 0 8px 13px;
+    font-size: .9rem;
+    font-weight: 800;
+}
+
+.minerva-course-module-nav nav {
+    display: grid;
+    gap: 5px;
+}
+
+.minerva-course-module-nav a {
+    display: flex;
+    min-width: 0;
+    min-height: 58px;
+    padding: 8px;
+    align-items: center;
+    gap: 9px;
+    border-radius: 9px;
+    color: var(--minerva-ink) !important;
+    background: #f7f9fc;
+    text-decoration: none !important;
+}
+
+.minerva-course-module-nav a:hover,
+.minerva-course-module-nav a:focus-visible {
+    background: #e9f2ff;
+    outline-color: var(--minerva-primary);
+}
+
+.minerva-module-number {
+    display: grid;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    place-items: center;
+    border: 1px solid #bcd5f9;
+    border-radius: 50%;
+    color: var(--minerva-primary);
+    background: #fff;
+    font-size: .71rem;
+    font-weight: 800;
+}
+
+.minerva-module-label {
+    min-width: 0;
+    flex: 1;
+}
+
+.minerva-module-label strong,
+.minerva-module-label small {
+    display: block;
+}
+
+.minerva-module-label strong {
+    font-size: .72rem;
+    line-height: 1.25;
+}
+
+.minerva-module-label small {
+    margin-top: 4px;
+    color: var(--minerva-muted);
+    font-size: .63rem;
+}
+
+.minerva-course-module-nav a > span:last-child {
+    color: #6d83a0;
+    font-size: 1.15rem;
+}
+
+body.pagelayout-course .course-content .course-section {
+    overflow: hidden;
+    margin: 0 0 12px;
+    padding: 0;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 17px rgba(16, 35, 71, .045);
+    scroll-margin-top: 92px;
+}
+
+body.pagelayout-course .course-content .course-section > .section-item {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.pagelayout-course .course-content .course-section .course-section-header {
+    min-height: 53px;
+    padding: 9px 15px;
+    align-items: center;
+    border-bottom: 1px solid var(--minerva-line);
+}
+
+body.pagelayout-course .course-content .course-section .sectionname {
+    padding: 0;
+    border: 0;
+    font-size: .9rem;
+    line-height: 1.3;
+}
+
+body.pagelayout-course .course-content .course-section .sectionname a {
+    color: var(--minerva-ink) !important;
+    text-decoration: none;
+}
+
+body.pagelayout-course .course-content .course-section .sectionname a:hover {
+    color: var(--minerva-primary) !important;
+}
+
+body.pagelayout-course .course-content .course-section [data-for="sectiontoggler"] {
+    width: 30px;
+    height: 30px;
+    min-height: 30px;
+    margin-right: 10px !important;
+    padding: 0;
+    border-radius: 8px;
+    background: #eaf2fd;
+}
+
+body.pagelayout-course .course-content .course-section [data-for="sectioninfo"] {
+    margin: 0 !important;
+    padding: 10px 17px 5px;
+}
+
+body.pagelayout-course .course-content .course-section .summarytext {
+    color: var(--minerva-muted);
+    font-size: .77rem;
+    line-height: 1.4;
+}
+
+body.pagelayout-course .course-content .course-section .summarytext p {
+    margin: 0;
+}
+
+body.pagelayout-course .course-content .course-section ul.section[data-for="cmlist"] {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.pagelayout-course .course-content .course-section li.activity {
+    margin: 0;
+    border-top: 1px solid #edf1f6;
+}
+
+body.pagelayout-course .course-content .course-section li.activity:first-child {
+    border-top: 0;
+}
+
+body.pagelayout-course .course-content .course-section .activity-item {
+    min-height: 57px;
+    margin: 0;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+}
+
+body.pagelayout-course .course-content .course-section .activity-item:hover {
+    background: #f7faff;
+}
+
+body.pagelayout-course .course-content .course-section .activityname a {
+    color: var(--minerva-ink) !important;
+    font-size: .79rem;
+    text-decoration: none;
+}
+
+body.pagelayout-course .course-content .course-section .activity-completion .btn {
+    min-height: 32px;
+    padding: .35rem .6rem;
+    font-size: .72rem;
+}
+
+body.pagelayout-course #section-0:not(:has(li.activity)):not(:has(.summarytext)) {
+    display: none;
+}
+
+@media (max-width: 1199.98px) {
+    .minerva-course-layout.has-module-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .minerva-course-module-nav {
+        position: static;
+        overflow-x: auto;
+        padding: 11px;
+    }
+
+    .minerva-course-module-nav h2 {
+        margin: 0 3px 9px;
+    }
+
+    .minerva-course-module-nav nav {
+        display: flex;
+        width: max-content;
+        min-width: 100%;
+    }
+
+    .minerva-course-module-nav a {
+        width: 190px;
+        flex: 0 0 190px;
+    }
+}
+
+@media (max-width: 639.98px) {
+    .minerva-course-module-nav a {
+        width: 160px;
+        flex-basis: 160px;
+    }
+
+    body.pagelayout-course .course-content .course-section .activity-item {
+        padding: 10px 12px;
+    }
+}
+
+// User menu follows the same compact card language as the Minerva dashboard.
+body.minerva-app #usernavigation .usermenu #user-menu-toggle {
+    display: inline-flex;
+    min-width: 46px;
+    min-height: 46px;
+    padding: 4px 8px;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.minerva-app #usernavigation .usermenu #user-menu-toggle:hover,
+body.minerva-app #usernavigation .usermenu #user-menu-toggle[aria-expanded="true"] {
+    border-color: var(--minerva-line);
+    background: #f4f8ff;
+}
+
+body.minerva-app #usernavigation .usermenu #user-menu-toggle:focus:not(:focus-visible) {
+    outline: 0;
+    box-shadow: none;
+}
+
+body.minerva-app #usernavigation .usermenu #user-menu-toggle:focus-visible {
+    outline: 2px solid var(--minerva-primary);
+    outline-offset: 2px;
+}
+
+body.minerva-app #usernavigation .usermenu .userinitials {
+    color: var(--minerva-primary-deep);
+    background: #e8f1ff;
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+body.minerva-app #usernavigation .usermenu #user-action-menu {
+    width: 252px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 18px 42px rgba(16, 35, 71, .17);
+}
+
+body.minerva-app #usernavigation .usermenu #user-action-menu .dropdown-item {
+    min-height: 38px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: var(--minerva-ink) !important;
+    font-size: .86rem;
+    font-weight: 600;
+    line-height: 1.35;
+    white-space: normal;
+}
+
+body.minerva-app #usernavigation .usermenu #user-action-menu .dropdown-item:hover,
+body.minerva-app #usernavigation .usermenu #user-action-menu .dropdown-item:focus {
+    color: var(--minerva-primary-deep) !important;
+    background: #eaf2ff;
+}
+
+body.minerva-app #usernavigation .usermenu #user-action-menu .dropdown-divider {
+    margin: 6px 4px;
+    border-color: var(--minerva-line);
+}
+
+body.minerva-app #usernavigation .usermenu #user-action-menu .carousel-item.submenu .header {
+    min-height: 40px;
+    color: var(--minerva-ink);
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+// Illustrated login with persistent dark and light modes. Moodle still renders the form.
+html[data-minerva-login-theme="dark"] {
+    background: #041a39 url([[pix:theme|login-city-araraquara-night]]) center / cover fixed;
+}
+
+html[data-minerva-login-theme="light"] {
+    background: #e6f3ff url([[pix:theme|login-city-araraquara]]) center / cover fixed;
+}
+
+body.pagelayout-login {
+    --login-panel: rgba(2, 17, 41, .97);
+    --login-text: #f7faff;
+    --login-muted: #b7cae8;
+    --login-field: #0b2345;
+    --login-field-border: #355478;
+    --login-tool: #09254c;
+    --login-line: #315476;
+    display: flow-root;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0, 16, 43, .18), rgba(0, 22, 52, .2)), url([[pix:theme|login-city-araraquara-night]]) center / cover fixed;
+}
+
+html[data-minerva-login-theme="light"] body.pagelayout-login {
+    --login-panel: rgba(255, 255, 255, .97);
+    --login-text: #102347;
+    --login-muted: #5c6e8a;
+    --login-field: #f9fbff;
+    --login-field-border: #cad9ec;
+    --login-tool: #eef5ff;
+    --login-line: #dce7f4;
+    background-image: linear-gradient(rgba(238, 247, 255, .17), rgba(224, 239, 255, .3)), url([[pix:theme|login-city-araraquara]]);
+}
+
+body.pagelayout-login #page-wrapper.minerva-login-shell {
+    overflow: hidden;
+    width: min(1400px, calc(100% - 56px));
+    height: min(850px, calc(100dvh - 28px));
+    min-height: 0;
+    margin: max(14px, calc((100dvh - 850px) / 2)) auto;
+    grid-template-columns: minmax(0, 58%) minmax(0, 42%);
+    border: 1px solid rgba(80, 154, 233, .5);
+    border-radius: 27px;
+    background: transparent;
+    box-shadow: 0 28px 80px rgba(0, 20, 51, .3);
+}
+
+body.pagelayout-login .minerva-login-visual {
+    min-height: 0;
+    padding: clamp(36px, 4.5vw, 72px);
+    background-image: linear-gradient(90deg, rgba(0, 21, 55, .72), rgba(0, 36, 89, .32)), url([[pix:theme|login-city-araraquara-night]]);
+    background-position: center bottom;
+}
+
+html[data-minerva-login-theme="light"] body.pagelayout-login .minerva-login-visual {
+    background-image: linear-gradient(90deg, rgba(0, 21, 55, .83), rgba(0, 36, 89, .35)), url([[pix:theme|login-city-araraquara]]);
+}
+
+body.pagelayout-login .minerva-login-visual::after {
+    display: none;
+}
+
+body.pagelayout-login .minerva-login-brand strong {
+    font-size: clamp(1.4rem, 2.1vw, 2rem);
+}
+
+body.pagelayout-login .minerva-login-brand small {
+    font-size: .66rem;
+}
+
+.minerva-login-site {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(48px, 8vh, 104px);
+}
+
+.minerva-login-site strong,
+.minerva-login-site span {
+    display: block;
+}
+
+.minerva-login-site strong {
+    color: #fff;
+    font-size: clamp(2.2rem, 4.4vw, 4.2rem);
+    font-weight: 850;
+    line-height: 1.05;
+    letter-spacing: -.055em;
+}
+
+.minerva-login-site span {
+    margin-top: 4px;
+    color: #cadcf8;
+    font-size: clamp(1rem, 1.7vw, 1.35rem);
+}
+
+body.pagelayout-login .minerva-login-message {
+    margin: 40px 0 auto;
+}
+
+body.pagelayout-login .minerva-login-message::before,
+.minerva-login-heading-rule {
+    display: block;
+    width: 48px;
+    height: 3px;
+    border-radius: 10px;
+    content: "";
+    background: #159dff;
+}
+
+body.pagelayout-login .minerva-login-message h1 {
+    max-width: 400px;
+    margin-top: 20px;
+    font-size: clamp(2rem, 2.6vw, 2.9rem);
+    line-height: 1.08;
+}
+
+body.pagelayout-login .minerva-login-message p {
+    max-width: 370px;
+    margin-top: 14px;
+    color: #d3e0f5;
+    font-size: clamp(.98rem, 1.3vw, 1.16rem);
+    line-height: 1.42;
+}
+
+.minerva-login-visual-footnote {
+    position: relative;
+    z-index: 1;
+    margin-top: 35px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, .42);
+    color: #dceaff;
+    font-size: .69rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+body.pagelayout-login #page.minerva-login-main {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 30px clamp(28px, 4vw, 68px) 40px;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--login-panel);
+    color: var(--login-text);
+}
+
+.minerva-login-tools {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+}
+
+.minerva-login-theme-toggle {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--login-field-border);
+    border-radius: 999px;
+    background: var(--login-tool);
+}
+
+.minerva-login-theme-toggle button {
+    width: 38px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--login-muted);
+    font-size: 1.24rem;
+    line-height: 1;
+}
+
+.minerva-login-theme-toggle button[aria-pressed="true"] {
+    background: #1257a9;
+    color: #fff;
+}
+
+.minerva-login-theme-toggle button:focus-visible,
+body.pagelayout-login .toggle-sensitive-btn:focus-visible {
+    outline: 2px solid #159dff;
+    outline-offset: 2px;
+}
+
+.minerva-login-language .login-languagemenu a {
+    display: inline-flex;
+    min-height: 38px;
+    padding: 8px 12px;
+    align-items: center;
+    border: 1px solid var(--login-field-border);
+    border-radius: 9px;
+    color: var(--login-text) !important;
+    font-size: .76rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.minerva-login-language .dropdown-menu a {
+    border: 0;
+    color: var(--minerva-ink) !important;
+}
+
+body.pagelayout-login .minerva-login-content {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    align-items: center;
+}
+
+body.pagelayout-login .minerva-login-card {
+    width: min(100%, 460px);
+    color: var(--login-text);
+}
+
+body.pagelayout-login .minerva-login-card-heading {
+    margin-bottom: 30px;
+}
+
+.minerva-login-card-heading > span {
+    display: block;
+    margin-bottom: 10px;
+    color: #168fff;
+    font-size: .82rem;
+    font-weight: 800;
+}
+
+body.pagelayout-login .minerva-login-card-heading h2 {
+    margin: 0;
+    color: var(--login-text);
+    font-size: clamp(2rem, 2.5vw, 2.55rem);
+    line-height: 1.12;
+}
+
+body.pagelayout-login .minerva-login-card-heading p {
+    margin: 0;
+    color: var(--login-muted);
+    font-size: .96rem;
+    line-height: 1.5;
+}
+
+.minerva-login-heading-rule {
+    margin: 16px 0 18px;
+}
+
+body.pagelayout-login .login-form-username,
+body.pagelayout-login .login-form-password {
+    position: relative;
+}
+
+body.pagelayout-login .login-form-username::before,
+body.pagelayout-login .login-form-password::before {
+    position: absolute;
+    z-index: 1;
+    top: 19px;
+    left: 17px;
+    width: 18px;
+    height: 18px;
+    content: "";
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    pointer-events: none;
+}
+
+body.pagelayout-login .login-form-username::before {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2399b7df" stroke-width="2" stroke-linecap="round"%3E%3Ccircle cx="12" cy="7" r="4"/%3E%3Cpath d="M4 21v-2a8 8 0 0 1 16 0v2Z"/%3E%3C/svg%3E');
+}
+
+body.pagelayout-login .login-form-password::before {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2399b7df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Crect x="5" y="10" width="14" height="11" rx="2"/%3E%3Cpath d="M8 10V7a4 4 0 0 1 8 0v3"/%3E%3C/svg%3E');
+}
+
+body.pagelayout-login .minerva-login-card .form-control {
+    min-height: 57px;
+    padding: 13px 48px;
+    border-color: var(--login-field-border);
+    border-radius: 10px;
+    background: var(--login-field);
+    color: var(--login-text);
+    font-size: .92rem;
+}
+
+body.pagelayout-login .minerva-login-card .form-control::placeholder {
+    color: var(--login-muted);
+    opacity: 1;
+}
+
+body.pagelayout-login .login-form-password .toggle-sensitive-wrapper {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+body.pagelayout-login .login-form-password .toggle-sensitive-btn {
+    position: absolute;
+    z-index: 2;
+    top: 8px;
+    right: 8px;
+    display: inline-flex !important;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--login-muted);
+    box-shadow: none;
+}
+
+body.pagelayout-login .minerva-login-card .login-form-forgotpassword a,
+body.pagelayout-login .minerva-login-support a {
+    color: #168fff !important;
+    font-size: .83rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.pagelayout-login .minerva-login-card .login-form-submit .btn {
+    min-height: 56px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(105deg, #0865ee, #09a1f6);
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 10px 23px rgba(0, 113, 244, .25);
+}
+
+body.pagelayout-login .minerva-login-card .login-form-submit .btn::after {
+    margin-left: 12px;
+    content: "\2192";
+}
+
+body.pagelayout-login .minerva-login-card .login-divider {
+    border-top-color: var(--login-line);
+}
+
+body.pagelayout-login .minerva-login-card .login-heading:not(:first-child) {
+    color: var(--login-muted);
+    font-size: .85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+body.pagelayout-login .minerva-login-card #loginguestbtn {
+    width: 100%;
+    min-height: 52px;
+    border: 1px solid #1193ef;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--login-text);
+    font-size: .87rem;
+    font-weight: 750;
+}
+
+body.pagelayout-login .minerva-login-card #loginguestbtn:hover {
+    background: var(--login-tool);
+}
+
+body.pagelayout-login .minerva-login-card .loginform > .d-flex {
+    justify-content: center;
+}
+
+body.pagelayout-login .minerva-login-card .loginform > .d-flex > .divider {
+    display: none;
+}
+
+body.pagelayout-login .minerva-login-card .loginform > .d-flex > .btn {
+    border: 0;
+    background: transparent;
+    color: var(--login-muted);
+    font-size: .73rem;
+    font-weight: 600;
+}
+
+body.pagelayout-login .minerva-login-support {
+    margin-top: 17px;
+    color: var(--login-muted);
+}
+
+@media (max-width: 900px) {
+    body.pagelayout-login #page-wrapper.minerva-login-shell {
+        width: min(600px, calc(100% - 24px));
+        height: auto;
+        min-height: 0;
+        margin: 12px auto;
+        grid-template-columns: 1fr;
+    }
+
+    body.pagelayout-login .minerva-login-visual {
+        min-height: 210px;
+        padding: 24px 28px;
+        background-position: center 59%;
+    }
+
+    body.pagelayout-login .minerva-login-site {
+        margin-top: 28px;
+    }
+
+    body.pagelayout-login .minerva-login-site strong {
+        font-size: 2rem;
+    }
+
+    body.pagelayout-login .minerva-login-message,
+    body.pagelayout-login .minerva-login-visual-footnote {
+        display: none;
+    }
+
+    body.pagelayout-login #page.minerva-login-main {
+        overflow: visible;
+        padding: 24px 26px 30px;
+    }
+
+    body.pagelayout-login .minerva-login-content {
+        padding-top: 16px;
+    }
+}
+
+@media (min-width: 901px) and (max-height: 750px) {
+    body.pagelayout-login .minerva-login-visual {
+        overflow-y: auto;
+        padding: 28px 38px;
+    }
+
+    body.pagelayout-login .minerva-login-site {
+        margin-top: 24px;
+    }
+
+    body.pagelayout-login .minerva-login-site strong {
+        font-size: 2.5rem;
+    }
+
+    body.pagelayout-login .minerva-login-message {
+        margin-top: 25px;
+    }
+
+    body.pagelayout-login .minerva-login-message h1 {
+        font-size: 2rem;
+    }
+
+    body.pagelayout-login #page.minerva-login-main {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    body.pagelayout-login .minerva-login-visual {
+        min-height: 160px;
+        padding: 19px 22px;
+    }
+
+    body.pagelayout-login .minerva-login-site {
+        margin-top: 16px;
+    }
+
+    body.pagelayout-login .minerva-login-site strong {
+        font-size: 1.62rem;
+    }
+
+    body.pagelayout-login .minerva-login-site span {
+        font-size: .75rem;
+    }
+
+    body.pagelayout-login #page.minerva-login-main {
+        padding: 18px 20px 24px;
+    }
+
+    body.pagelayout-login .minerva-login-card-heading h2 {
+        font-size: 1.8rem;
+    }
+}
+
+// Course detail: image, description and progress above three real-data columns.
+.minerva-course-breadcrumb {
+    display: flex;
+    overflow: hidden;
+    margin: 0 0 16px;
+    align-items: center;
+    gap: 8px;
+    color: var(--minerva-muted);
+    font-size: .73rem;
+    white-space: nowrap;
+}
+
+.minerva-course-breadcrumb a {
+    color: var(--minerva-muted) !important;
+    text-decoration: none;
+}
+
+.minerva-course-breadcrumb span:last-child {
+    overflow: hidden;
+    color: var(--minerva-ink);
+    font-weight: 650;
+    text-overflow: ellipsis;
+}
+
+body.pagelayout-course .minerva-course-hero {
+    display: grid;
+    overflow: visible;
+    min-height: 0;
+    margin: 0 0 12px;
+    padding: 0;
+    grid-template-columns: minmax(195px, 250px) minmax(0, 1fr) minmax(220px, 260px);
+    align-items: stretch;
+    gap: 20px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.pagelayout-course .minerva-course-hero::after {
+    display: none;
+}
+
+.minerva-course-hero-image {
+    display: block;
+    width: 100%;
+    height: 158px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+body.pagelayout-course .minerva-course-hero-copy {
+    min-width: 0;
+    max-width: none;
+    align-self: center;
+}
+
+body.pagelayout-course .minerva-course-hero-copy > span {
+    margin-bottom: 7px;
+    padding: 4px 8px;
+    background: var(--minerva-primary);
+    font-size: .62rem;
+}
+
+body.pagelayout-course .minerva-course-hero h1 {
+    margin-bottom: 7px;
+    color: var(--minerva-ink);
+    font-size: clamp(1.22rem, 1.75vw, 1.7rem);
+    line-height: 1.16;
+}
+
+body.pagelayout-course .minerva-course-hero p {
+    margin: 0 0 10px;
+    color: var(--minerva-muted);
+    font-size: .78rem;
+    line-height: 1.45;
+}
+
+body.pagelayout-course .minerva-course-facts {
+    flex-wrap: wrap;
+    gap: 7px 16px;
+    color: var(--minerva-ink);
+    font-size: .7rem;
+}
+
+body.pagelayout-course .minerva-course-progress-card {
+    width: auto;
+    min-width: 0;
+    padding: 16px;
+    align-self: stretch;
+    border-color: var(--minerva-line);
+    background: #fff;
+    box-shadow: 0 6px 19px rgba(16, 35, 71, .055);
+}
+
+body.pagelayout-course .minerva-course-progress-card small {
+    margin-top: 7px;
+}
+
+.minerva-course-progress-card > a {
+    display: grid;
+    min-height: 34px;
+    margin-top: 13px;
+    padding: 7px 10px;
+    place-items: center;
+    border-radius: 7px;
+    color: #fff !important;
+    background: #0755c6;
+    font-size: .72rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.minerva-course-progress-card > a:hover {
+    background: #0648aa;
+}
+
+body.pagelayout-course .secondary-navigation {
+    overflow-x: auto;
+    margin: 0 0 14px;
+    border: 0;
+    border-bottom: 1px solid var(--minerva-line);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+body.pagelayout-course .secondary-navigation .nav-link {
+    padding: 10px 15px;
+    font-size: .76rem;
+}
+
+body.pagelayout-course .minerva-course-layout.has-module-nav {
+    grid-template-columns: minmax(190px, 250px) minmax(0, 1fr) minmax(220px, 260px);
+    gap: 13px;
+}
+
+body.pagelayout-course .minerva-course-module-nav {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+}
+
+body.pagelayout-course .minerva-course-module-nav h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+body.pagelayout-course .minerva-course-module-nav a {
+    min-height: 52px;
+    border: 1px solid transparent;
+    background: #f5f8fc;
+}
+
+body.pagelayout-course .minerva-course-module-nav a.active {
+    border-color: #d5e5fb;
+    border-left: 3px solid var(--minerva-primary);
+    color: var(--minerva-primary-deep) !important;
+    background: #eaf2ff;
+}
+
+body.pagelayout-course .minerva-course-module-nav a.active .minerva-module-number {
+    color: #fff;
+    background: var(--minerva-primary);
+}
+
+.minerva-course-side {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: 12px;
+}
+
+.minerva-course-side-card {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 5px 17px rgba(16, 35, 71, .045);
+}
+
+.minerva-course-side-card h2 {
+    margin: 0 0 10px;
+    color: var(--minerva-ink);
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+.minerva-course-materials > a {
+    display: flex;
+    min-width: 0;
+    padding: 9px 0;
+    align-items: center;
+    gap: 9px;
+    border-top: 1px solid #edf2f8;
+    color: var(--minerva-ink) !important;
+    text-decoration: none;
+}
+
+.minerva-course-materials > a > span:first-child {
+    display: grid;
+    width: 26px;
+    height: 28px;
+    flex: 0 0 26px;
+    place-items: center;
+    border-radius: 6px;
+    color: #e55643;
+    background: #fff1ed;
+    font-size: .92rem;
+}
+
+.minerva-course-materials > a > span:nth-child(2) {
+    min-width: 0;
+    flex: 1;
+}
+
+.minerva-course-materials strong,
+.minerva-course-materials small {
+    display: block;
+}
+
+.minerva-course-materials strong {
+    font-size: .69rem;
+    line-height: 1.25;
+}
+
+.minerva-course-materials small,
+.minerva-course-materials p {
+    margin: 3px 0 0;
+    color: var(--minerva-muted);
+    font-size: .65rem;
+}
+
+.minerva-course-help {
+    display: flex;
+    gap: 12px;
+}
+
+.minerva-course-help-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--minerva-primary-deep);
+    background: #eaf2ff;
+    font-size: 1.2rem;
+}
+
+.minerva-course-help p {
+    margin: 0 0 8px;
+    color: var(--minerva-muted);
+    font-size: .68rem;
+    line-height: 1.4;
+}
+
+.minerva-course-help a {
+    display: inline-block;
+    padding: 5px 8px;
+    border: 1px solid #aec4e3;
+    border-radius: 6px;
+    color: var(--minerva-primary-deep) !important;
+    font-size: .66rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+@media (min-width: 992px) and (max-width: 1599.98px) {
+    body.pagelayout-course .minerva-course-layout.has-module-nav {
+        grid-template-columns: 215px minmax(0, 1fr);
+    }
+
+    .minerva-course-side {
+        grid-column: 2;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    body.pagelayout-course .minerva-course-hero {
+        grid-template-columns: minmax(130px, 220px) minmax(0, 1fr);
+    }
+
+    body.pagelayout-course .minerva-course-progress-card {
+        grid-column: 1 / -1;
+    }
+
+    body.pagelayout-course .minerva-course-layout.has-module-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .minerva-course-side {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639.98px) {
+    body.pagelayout-course .minerva-course-hero {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .minerva-course-hero-image {
+        height: 170px;
+    }
+
+    body.pagelayout-course .minerva-course-progress-card {
+        grid-column: 1;
+    }
+
+    .minerva-course-side {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.pagelayout-course .minerva-course-module-nav {
+        overflow: visible;
+    }
+
+    body.pagelayout-course .minerva-course-module-nav nav {
+        display: grid;
+        width: 100%;
+        gap: 6px;
+    }
+
+    body.pagelayout-course .minerva-course-module-nav a {
+        width: 100%;
+        min-height: 48px;
+        flex-basis: auto;
+    }
+}
+
+// Activity details: retain Moodle completion and navigation, with a quieter
+// reading layout that works for short demonstration pages and long lessons.
+body.path-mod #page.drawers .main-inner {
+    max-width: 1320px;
+}
+
+body.path-mod #page-header {
+    margin: 0 0 18px;
+}
+
+body.path-mod #page-header .breadcrumb {
+    margin-bottom: 14px;
+    font-size: .76rem;
+}
+
+body.path-mod #page-header .page-context-header {
+    margin-bottom: 0 !important;
+    gap: 13px;
+}
+
+body.path-mod #page-header .page-header-image .activityiconcontainer {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+    background: #e8f3ff;
+}
+
+body.path-mod #page-header .page-header-headings h1 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+    line-height: 1.2;
+}
+
+body.path-mod #region-main {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+body.path-mod #region-main > .activity-header {
+    margin: 0 0 14px;
+    padding: 13px 18px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(16, 35, 71, .04);
+}
+
+body.path-mod #region-main > .activity-header .activity-information,
+body.path-mod #region-main > .activity-header .completion-info {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+body.path-mod #region-main > .activity-header .automatic-completion-conditions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.path-mod #region-main > .activity-header .badge {
+    padding: 8px 11px;
+    font-size: .73rem;
+    line-height: 1.2;
+}
+
+body.path-mod #region-main > [role="main"] {
+    min-height: 0;
+    padding: clamp(22px, 3vw, 38px);
+    border: 1px solid var(--minerva-line);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 8px 25px rgba(16, 35, 71, .045);
+}
+
+body.path-mod #region-main > [role="main"] .generalbox {
+    max-width: 900px;
+    margin: 0;
+    padding: 0 !important;
+    text-align: left;
+}
+
+body.path-mod #region-main > [role="main"] .no-overflow {
+    color: var(--minerva-ink);
+    font-size: .92rem;
+    line-height: 1.7;
+}
+
+body.path-mod #region-main > [role="main"] .no-overflow > :last-child {
+    margin-bottom: 0;
+}
+
+body.path-mod #region-main .activity-navigation {
+    margin: 14px 0 0 !important;
+    padding: 15px 18px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: #fff;
+}
+
+body.path-mod #region-main .activity-navigation .row {
+    align-items: center;
+    row-gap: 11px;
+}
+
+body.path-mod #region-main .activity-navigation .btn-link {
+    padding: 7px 0;
+    font-size: .78rem;
+    text-align: left;
+    white-space: normal;
+}
+
+body.path-mod #region-main .activity-navigation .urlselect,
+body.path-mod #region-main .activity-navigation .form-select {
+    width: 100%;
+    max-width: 300px;
+    font-size: .78rem;
+}
+
+@media (max-width: 767.98px) {
+    body.path-mod #page-header .page-context-header {
+        align-items: flex-start !important;
+    }
+
+    body.path-mod #region-main > [role="main"] {
+        min-height: 0;
+        padding: 22px;
+    }
+
+    body.path-mod #region-main .activity-navigation .float-start,
+    body.path-mod #region-main .activity-navigation .float-end {
+        float: none !important;
+    }
+
+    body.path-mod #region-main .activity-navigation .urlselect,
+    body.path-mod #region-main .activity-navigation .form-select {
+        max-width: none;
+    }
+}
+
+// Sidebar contrast and fluid behaviour, including browser zoom and short screens.
+.minerva-sidebar-nav {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+}
+
+.minerva-sidebar-nav > .nav {
+    margin: 0;
+    padding: 0;
+}
+
+.minerva-sidebar-nav .nav-link {
+    display: grid;
+    width: 100%;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 10px;
+    line-height: 1.35;
+    overflow-wrap: normal;
+}
+
+.minerva-sidebar-nav .nav-link::before {
+    width: 20px;
+    margin: 0;
+}
+
+@media (min-width: 992px) {
+    .minerva-sidebar-nav [data-key="home"] .nav-link {
+        display: flex;
+        font-size: 0;
+    }
+
+    .minerva-sidebar-nav [data-key="home"] .nav-link::before {
+        flex: 0 0 20px;
+        margin-right: 10px;
+    }
+
+    .minerva-sidebar-nav [data-key="home"] .nav-link::after {
+        font-size: .82rem;
+    }
+}
+
+.minerva-sidebar-nav .nav-link:hover:not(.active):not([aria-current="page"]),
+.minerva-sidebar-nav .nav-link:focus-visible:not(.active):not([aria-current="page"]) {
+    color: var(--minerva-primary-deep) !important;
+    background: #eaf3ff;
+}
+
+.minerva-sidebar-nav .nav-link.active,
+.minerva-sidebar-nav .nav-link[aria-current="page"],
+.minerva-sidebar-nav .nav-link.active:hover,
+.minerva-sidebar-nav .nav-link[aria-current="page"]:hover {
+    color: #fff !important;
+    background: #0759d7;
+}
+
+.minerva-sidebar-nav .nav-link.active *,
+.minerva-sidebar-nav .nav-link[aria-current="page"] * {
+    color: inherit !important;
+}
+
+.minerva-sidebar-nav .nav-link:focus-visible {
+    outline: 2px solid #0759d7;
+    outline-offset: 2px;
+}
+
+@media (max-height: 620px) and (min-width: 992px) {
+    .minerva-sidebar {
+        padding-top: 15px;
+        padding-bottom: 12px;
+    }
+
+    .minerva-sidebar-brand {
+        margin-bottom: 11px;
+    }
+
+    .minerva-sidebar-nav .nav-link {
+        min-height: 39px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .minerva-sidebar-footer {
+        padding-top: 9px;
+        gap: 5px;
+    }
+}
+
+// Course participants: style Moodle's real filter, initials and dynamic table.
+#page-course-view-participants #page-header {
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+#page-course-view-participants #page-header .page-header-headings h1 {
+    font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+    line-height: 1.2;
+}
+
+#page-course-view-participants .secondary-navigation {
+    overflow-x: auto;
+    margin-bottom: 18px;
+    border: 1px solid var(--minerva-line);
+    box-shadow: 0 5px 16px rgba(16, 35, 71, .04);
+}
+
+#page-course-view-participants .secondary-navigation .nav-link {
+    padding: 10px 14px;
+    font-size: .78rem;
+}
+
+#page-course-view-participants #region-main {
+    min-width: 0;
+    border: 0;
+    background: transparent;
+}
+
+#page-course-view-participants #action_bar {
+    padding: 0;
+}
+
+#page-course-view-participants #action_bar > .d-flex {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#page-course-view-participants .filter-group {
+    margin: 0 0 14px !important;
+    padding: 14px !important;
+    border: 1px solid var(--minerva-line) !important;
+    border-radius: 12px;
+    background: #fff !important;
+    box-shadow: 0 5px 18px rgba(16, 35, 71, .045);
+}
+
+#page-course-view-participants .filter-group [data-filterregion="filter"] fieldset > .border {
+    margin: 0 0 10px !important;
+    padding: 10px 12px !important;
+    border-color: var(--minerva-line) !important;
+    border-radius: 9px;
+    background: #f8faff !important;
+}
+
+#page-course-view-participants .filter-group .form-select {
+    max-width: 100%;
+    border-color: #cbd7e6;
+    border-radius: 7px;
+    color: var(--minerva-ink);
+    background-color: #fff;
+    font-size: .78rem;
+}
+
+#page-course-view-participants .filter-group [data-filterregion="actions"] {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+#page-course-view-participants .filter-group [data-filterregion="actions"] .btn {
+    margin: 0 !important;
+    font-size: .76rem;
+}
+
+#page-course-view-participants .filter-group [data-filterregion="actions"] [data-filteraction="add"] {
+    margin-right: auto !important;
+    color: var(--minerva-primary-deep) !important;
+}
+
+#page-course-view-participants .filter-group [data-filteraction="reset"] {
+    color: var(--minerva-ink);
+    background: #e7edf5;
+}
+
+#page-course-view-participants [data-region="participant-count"] {
+    margin: 12px 0;
+    color: var(--minerva-muted);
+    font-size: .8rem;
+    font-weight: 650;
+}
+
+#page-course-view-participants .initialbar {
+    min-width: 0;
+    margin-bottom: 8px;
+    align-items: center;
+    justify-content: flex-start !important;
+    gap: 7px;
+}
+
+#page-course-view-participants .initialbarlabel {
+    flex: 0 0 75px;
+    margin: 0 !important;
+    color: var(--minerva-ink);
+    font-size: .75rem;
+    font-weight: 750;
+}
+
+#page-course-view-participants .initialbargroups {
+    min-width: 0;
+    flex: 1 1 0;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+#page-course-view-participants .initialbargroups .pagination {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    margin: 0;
+}
+
+#page-course-view-participants .initialbar .page-link {
+    min-width: 28px;
+    padding: 5px 7px;
+    border-color: var(--minerva-line);
+    color: var(--minerva-primary-deep) !important;
+    text-align: center;
+}
+
+#page-course-view-participants .initialbar .page-item.active .page-link {
+    border-color: var(--minerva-primary);
+    color: #fff !important;
+    background: var(--minerva-primary);
+}
+
+#page-course-view-participants .table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+    background: #fff;
+}
+
+#page-course-view-participants #participants {
+    width: 100%;
+    min-width: 790px;
+    margin: 0;
+    color: var(--minerva-ink);
+    font-size: .78rem;
+}
+
+#page-course-view-participants #participants thead th {
+    border-bottom: 1px solid #d8e3f0;
+    color: var(--minerva-ink);
+    background: #f2f6fc;
+    font-weight: 750;
+}
+
+#page-course-view-participants #participants thead a {
+    color: var(--minerva-ink) !important;
+}
+
+#page-course-view-participants #participants td,
+#page-course-view-participants #participants th {
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+@media (max-width: 767.98px) {
+    #page-course-view-participants .secondary-navigation .more-nav {
+        min-width: max-content;
+        flex-wrap: nowrap;
+    }
+
+    #page-course-view-participants .filter-group [data-filterregion="filter"] fieldset > .border > * {
+        width: 100%;
+    }
+
+    #page-course-view-participants .filter-group [data-filterregion="filter"] fieldset > .border [data-filteraction="remove"] {
+        width: 40px;
+        align-self: flex-end;
+    }
+
+    #page-course-view-participants .filter-group [data-filterregion="actions"] {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #page-course-view-participants .filter-group [data-filterregion="actions"] [data-filteraction="add"] {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    #page-course-view-participants .filter-group [data-filterregion="actions"] [data-filteraction="reset"],
+    #page-course-view-participants .filter-group [data-filterregion="actions"] [data-filteraction="apply"] {
+        width: 100%;
+        min-width: 0;
+        padding-right: 6px;
+        padding-left: 6px;
+        white-space: normal;
+    }
+
+    #page-course-view-participants .initialbarlabel {
+        flex-basis: 100%;
+    }
+
+    #page-course-view-participants .initialbargroups {
+        flex-basis: 100%;
+    }
+}
+
+// Consistent vector icons and stronger hierarchy for dashboard metrics.
+.minerva-stat-grid {
+    gap: 12px;
+}
+
+.minerva-stat-card {
+    min-width: 0;
+    min-height: 98px;
+    padding: 17px;
+    gap: 13px;
+}
+
+.minerva-stat-icon {
+    width: 50px;
+    height: 50px;
+    flex-basis: 50px;
+    border-radius: 13px;
+}
+
+.minerva-stat-icon img {
+    display: block;
+    width: 29px;
+    height: 29px;
+}
+
+.minerva-stat-card > div {
+    min-width: 0;
+}
+
+.minerva-stat-card strong {
+    font-size: 1.38rem;
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.minerva-stat-card div > span {
+    margin-top: 6px;
+    font-size: .76rem;
+    line-height: 1.3;
+}
+
+@media (max-width: 520px) {
+    .minerva-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .minerva-stat-card {
+        min-height: 82px;
+        padding: 11px;
+        gap: 9px;
+    }
+
+    .minerva-stat-icon {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+        border-radius: 10px;
+    }
+
+    .minerva-stat-icon img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .minerva-stat-card strong {
+        font-size: 1.13rem;
+    }
+
+    .minerva-stat-card div > span {
+        font-size: .66rem;
+    }
+}
+
+@media (max-width: 350px) {
+    .minerva-stat-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// Metric cards are destinations, not static decoration.
+a.minerva-stat-card {
+    position: relative;
+    color: var(--minerva-ink) !important;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+a.minerva-stat-card::after {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--minerva-primary);
+    background: #edf4ff;
+    content: "\2192";
+    font-size: .9rem;
+    line-height: 1;
+}
+
+a.minerva-stat-card:hover::after {
+    color: #fff;
+    background: var(--minerva-primary);
+}
+
+@media (max-width: 520px) {
+    a.minerva-stat-card::after {
+        top: 7px;
+        right: 7px;
+        width: 19px;
+        height: 19px;
+        font-size: .78rem;
+    }
+}
+
+a.minerva-stat-card:hover {
+    transform: translateY(-2px);
+    border-color: #afcdf6;
+    box-shadow: 0 10px 23px rgba(16, 35, 71, .1);
+}
+
+a.minerva-stat-card:focus-visible {
+    outline: 2px solid var(--minerva-primary);
+    outline-offset: 3px;
+}
+
+// Dashboard: keep banner copy inside the image and readable at every width.
+.minerva-dashboard-hero {
+    min-height: 238px;
+    padding: clamp(26px, 3vw, 42px);
+    gap: 28px;
+    background-image:
+        linear-gradient(90deg, rgba(2, 34, 78, .96) 0%, rgba(3, 48, 106, .88) 43%, rgba(3, 50, 107, .52) 100%),
+        url([[pix:theme|login-city-araraquara]]);
+}
+
+.minerva-dashboard-hero-copy {
+    min-width: 0;
+    max-width: 650px;
+}
+
+.minerva-dashboard-hero-copy h1 {
+    line-height: 1.13;
+    overflow-wrap: anywhere;
+}
+
+.minerva-dashboard-hero-copy small {
+    max-width: 540px;
+    font-size: .95rem;
+}
+
+.minerva-dashboard-hero-note {
+    flex: 0 0 225px;
+    width: 225px;
+    max-width: 30%;
+    margin: 0;
+    padding: 16px 17px;
+    align-self: flex-end;
+    border-left: 3px solid var(--minerva-accent);
+    border-radius: 0 9px 9px 0;
+    background: rgba(3, 34, 79, .75);
+    font-size: .91rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.minerva-stat-card {
+    min-height: 112px;
+    padding: 19px 46px 19px 19px;
+    gap: 14px;
+}
+
+.minerva-stat-icon {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+}
+
+.minerva-stat-icon img { width: 31px; height: 31px; }
+.minerva-stat-card strong { font-size: 1.58rem; }
+.minerva-stat-card div > span { margin-top: 7px; font-size: .9rem; font-weight: 600; line-height: 1.25; }
+
+a.minerva-stat-card::after {
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    color: #0759d7;
+    background: #e2efff;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+@media (max-width: 1199.98px) {
+    .minerva-dashboard-hero-note { display: none; }
+}
+
+@media (max-width: 520px) {
+    .minerva-dashboard-hero { min-height: 250px; padding: 24px 20px; }
+    .minerva-dashboard-hero-copy h1 { font-size: clamp(1.85rem, 8vw, 2.5rem); }
+    .minerva-dashboard-hero-copy small { font-size: .88rem; }
+    .minerva-stat-card { min-height: 108px; padding: 13px 32px 13px 12px; gap: 10px; }
+    .minerva-stat-icon { width: 43px; height: 43px; flex-basis: 43px; }
+    .minerva-stat-icon img { width: 25px; height: 25px; }
+    .minerva-stat-card strong { font-size: 1.32rem; }
+    .minerva-stat-card div > span { font-size: .78rem; }
+    a.minerva-stat-card::after { top: 8px; right: 8px; width: 24px; height: 24px; font-size: .95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.minerva-stat-card {
+        transition: none;
+    }
+
+    a.minerva-stat-card:hover {
+        transform: none;
+    }
+}
+
+// Restore the course tabs when Moodle omits secondary navigation on a section.
+body.single-section-page .minerva-section-tabs .nav-tabs {
+    width: 100%;
+    min-width: 0;
+    max-width: 830px;
+    min-height: 60px;
+    margin-inline: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+
+body.single-section-page .minerva-section-tabs {
+    overflow: visible;
+}
+
+body.single-section-page .minerva-section-tabs .nav-link {
+    display: flex;
+    min-height: 60px;
+    align-items: center;
+}
+
+.minerva-current-module-title {
+    margin: 0 0 11px;
+    color: var(--minerva-ink);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+body.single-section-page .minerva-course-sections .course-section-header:not(:has(button, a, h2, h3, .badge)) {
+    display: none !important;
+}
+
+@media (max-width: 720px) {
+    body.single-section-page .minerva-section-tabs {
+        overflow-x: auto;
+    }
+
+    body.single-section-page .minerva-section-tabs .nav-tabs {
+        width: max-content;
+        min-width: 100%;
+        max-width: none;
+        min-height: 44px;
+        flex-wrap: nowrap;
+    }
+
+    body.single-section-page .minerva-section-tabs .nav-link {
+        min-height: 44px;
+    }
+}
+
+// Site support: a readable, compact form instead of Moodle's narrow defaults.
+#page-user-contactsitesupport #region-main [role="main"] {
+    max-width: 960px;
+    margin-inline: auto;
+}
+
+#page-user-contactsitesupport #region-main .mform {
+    padding: 24px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 28px rgba(16, 35, 71, .055);
+}
+
+#page-user-contactsitesupport #region-main .mform > .fitem {
+    display: grid;
+    grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    margin-bottom: 18px !important;
+}
+
+#page-user-contactsitesupport #region-main .mform > .fitem > .col-form-label,
+#page-user-contactsitesupport #region-main .mform > .fitem > .felement {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+#page-user-contactsitesupport #region-main .mform > .fitem > .col-form-label {
+    padding-top: 10px;
+    justify-content: space-between;
+    gap: 7px;
+    color: var(--minerva-ink);
+    font-weight: 700;
+}
+
+#page-user-contactsitesupport #region-main .mform .felement .form-control {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    border-color: var(--minerva-line);
+    border-radius: 9px;
+}
+
+#page-user-contactsitesupport #region-main .mform .felement textarea.form-control {
+    min-height: 130px;
+}
+
+#page-user-contactsitesupport #region-main .mform .felement .form-control:disabled {
+    color: #53637d;
+    background: #f3f6fa;
+    opacity: 1;
+}
+
+#page-user-contactsitesupport #region-main .mform > .fitem:has(.felement .btn) .felement {
+    gap: 9px;
+}
+
+@media (max-width: 720px) {
+    #page-user-contactsitesupport #region-main .mform {
+        padding: 18px;
+    }
+
+    #page-user-contactsitesupport #region-main .mform > .fitem {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+    }
+
+    #page-user-contactsitesupport #region-main .mform > .fitem > .col-form-label {
+        padding-top: 0;
+    }
+}
+
+// Course catalogue categories use the same card language as course tiles.
+.minerva-catalog-header {
+    margin-bottom: 18px;
+}
+
+.minerva-catalog-header h1 {
+    margin: 0 0 5px;
+    color: var(--minerva-ink);
+    font-size: clamp(1.55rem, 2.6vw, 2rem);
+    font-weight: 800;
+}
+
+.minerva-catalog-header p {
+    margin: 0;
+    color: var(--minerva-muted);
+    font-size: .9rem;
+}
+
+#page-course-index-category #action_bar > .d-flex {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#page-course-index-category #action_bar {
+    margin: 0 0 18px;
+    padding: 14px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #f7f9fd;
+}
+
+#page-course-index-category #action_bar .form-select,
+#page-course-index-category #action_bar .form-control {
+    min-height: 44px;
+    border-color: #dce6f3;
+    border-radius: 9px;
+    background: #fff;
+}
+
+#page-course-index-category #action_bar .search-icon {
+    min-width: 48px;
+    border-radius: 0 9px 9px 0;
+}
+
+#page-course-index-category #action_bar .navitem,
+#page-course-index-category #action_bar .urlselect {
+    min-width: min(100%, 250px);
+}
+
+#page-course-index-category .course_category_tree {
+    margin-top: 22px;
+}
+
+#page-course-index-category .course_category_tree .collapsible-actions {
+    margin-bottom: 12px;
+}
+
+#page-course-index-category .course_category_tree .subcategories {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+#page-course-index-category .course_category_tree .subcategories > .category {
+    min-width: 0;
+    padding: 13px 16px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(16, 35, 71, .05);
+}
+
+#page-course-index-category .course_category_tree .categoryname {
+    margin: 0;
+    font-size: .98rem;
+}
+
+#page-course-index-category .course_category_tree .categoryname a {
+    color: var(--minerva-ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+#page-course-index-category .course_category_tree .categoryname a:hover {
+    color: var(--minerva-primary);
+    text-decoration: underline;
+}
+
+#page-course-index-category .course_category_tree .category > .content:not(:empty) {
+    margin-top: 14px;
+}
+
+#page-course-index-category .course_category_tree .courses {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#page-course-index-category .course_category_tree .courses > .coursebox {
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 96px;
+    margin: 0 !important;
+    padding: 15px;
+    flex-direction: column;
+    border: 1px solid var(--minerva-line);
+    border-radius: 11px;
+    background: #f8faff;
+    box-shadow: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+#page-course-index-category .course_category_tree .courses > .coursebox:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--minerva-shadow);
+}
+
+#page-course-index-category .course_category_tree .courses > .coursebox:focus-within {
+    outline: 2px solid var(--minerva-primary);
+    outline-offset: 2px;
+}
+
+#page-course-index-category .course_category_tree .coursebox > .info {
+    display: flex;
+    min-width: 0;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+#page-course-index-category .course_category_tree .coursebox .coursename {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.35;
+}
+
+#page-course-index-category .course_category_tree .coursebox .coursename a {
+    color: var(--minerva-ink) !important;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+#page-course-index-category .course_category_tree .coursebox .coursename a::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+}
+
+#page-course-index-category .course_category_tree .coursebox .coursename a:hover {
+    color: var(--minerva-primary) !important;
+}
+
+#page-course-index-category .course_category_tree .coursebox .moreinfo {
+    position: relative;
+    z-index: 2;
+}
+
+#page-course-index-category .course_category_tree .coursebox:has(.courseimage) {
+    display: grid;
+    min-height: 0;
+    padding: 0 0 14px;
+    grid-template-areas: "image" "title" "summary";
+    grid-template-rows: 145px auto 1fr;
+    background: #fff;
+}
+
+#page-course-index-category .course_category_tree .coursebox:has(.courseimage) > .info {
+    grid-area: title;
+    padding: 13px 14px 5px;
+}
+
+#page-course-index-category .course_category_tree .coursebox:has(.courseimage) > .content,
+#page-course-index-category .course_category_tree .coursebox:has(.courseimage) > .content > .d-flex {
+    display: contents !important;
+}
+
+#page-course-index-category .course_category_tree .coursebox .courseimage {
+    width: 100%;
+    height: 145px;
+    margin: 0 !important;
+    grid-area: image;
+}
+
+#page-course-index-category .course_category_tree .coursebox .courseimage img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover;
+}
+
+#page-course-index-category .course_category_tree .coursebox:has(.courseimage) .flex-grow-1 {
+    min-width: 0;
+    padding: 0 14px;
+    grid-area: summary;
+}
+
+#page-course-index-category .course_category_tree .coursebox .summary {
+    color: var(--minerva-muted);
+    font-size: .75rem;
+    line-height: 1.45;
+}
+
+#page-course-index-category .course_category_tree .coursebox .summary p {
+    margin: 0;
+}
+
+// The top-level catalogue uses real course data rather than the lazy category
+// tree's text-only previews. Keep Moodle's native search form in place.
+#page-course-index-category #region-main:has(.minerva-catalog-list) .course_category_tree,
+#page-course-index-category #region-main:has(.minerva-catalog-list) #action_bar .navitem:first-child {
+    display: none;
+}
+
+.minerva-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.minerva-catalog-course {
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    min-height: 285px;
+    flex-direction: column;
+    border: 1px solid var(--minerva-line);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(16, 35, 71, .055);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.minerva-catalog-course:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(16, 35, 71, .11);
+}
+
+.minerva-catalog-course:focus-within {
+    outline: 2px solid var(--minerva-primary);
+    outline-offset: 2px;
+}
+
+.minerva-catalog-image,
+.minerva-catalog-image img {
+    display: block;
+    width: 100%;
+    height: 145px;
+}
+
+.minerva-catalog-image img {
+    object-fit: cover;
+}
+
+.minerva-catalog-category {
+    position: absolute;
+    z-index: 2;
+    top: 112px;
+    left: 11px;
+    max-width: calc(100% - 22px);
+    padding: 5px 8px;
+    border-radius: 5px;
+    color: #fff !important;
+    background: rgba(7, 89, 215, .94);
+    font-size: .65rem;
+    font-weight: 750;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.minerva-catalog-category:hover {
+    background: var(--minerva-primary-deep);
+}
+
+.minerva-catalog-copy {
+    padding: 14px 15px 16px;
+}
+
+.minerva-catalog-copy h2 {
+    margin: 0 0 10px;
+    font-size: .94rem;
+    line-height: 1.35;
+}
+
+.minerva-catalog-copy h2 a {
+    color: var(--minerva-ink) !important;
+    text-decoration: none;
+}
+
+.minerva-catalog-copy h2 a::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+}
+
+.minerva-catalog-copy h2 a:hover {
+    color: var(--minerva-primary) !important;
+}
+
+.minerva-catalog-copy p {
+    margin: 0;
+    color: var(--minerva-muted);
+    font-size: .75rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 1399.98px) {
+    #page-course-index-category .course_category_tree .courses {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .minerva-catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991.98px) {
+    #page-course-index-category .course_category_tree .courses {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .minerva-catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    #page-course-index-category .course_category_tree .courses {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .minerva-catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #page-course-index-category #action_bar .navitem,
+    #page-course-index-category #action_bar .urlselect,
+    #page-course-index-category #action_bar .simplesearchform {
+        width: 100%;
+    }
+}
+
+// Grades remain a native Moodle report, but should stay legible on small screens.
+#page-grade-report-user-index #region-main .user-grade {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+#page-grade-report-user-index #region-main .user-grade th {
+    color: var(--minerva-ink);
+    background: #f2f6fc;
+    font-weight: 750;
+}
+
+#page-grade-report-user-index #region-main .user-grade th,
+#page-grade-report-user-index #region-main .user-grade td {
+    padding: 12px;
+    border-color: var(--minerva-line);
+}
+
+#page-grade-report-user-index #region-main [role="main"] {
+    min-width: 0;
+    overflow-x: auto;
+}
+
+#page-grade-report-user-index #region-main .tertiary-navigation.full-width-bottom-border {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+    box-sizing: border-box;
+}
+
+// Front-page settings: keep Moodle's native controls and validation, but give
+// the administrative form the same spacing and responsive surface as Minerva.
+#page-admin-setting-frontpagesettings #region-main #adminsettings .settingsform {
+    max-width: 1180px;
+    margin-inline: auto;
+    padding: clamp(18px, 2.5vw, 32px);
+    border: 1px solid var(--minerva-line);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 26px rgba(16, 35, 71, .055);
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .settingsform > h2 {
+    margin: 0 0 24px;
+    color: var(--minerva-ink);
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    font-weight: 800;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .form-item {
+    display: grid;
+    grid-template-columns: minmax(170px, 230px) minmax(0, 1fr);
+    gap: 18px;
+    margin: 0 0 22px;
+    padding: 0 0 22px;
+    border-bottom: 1px solid var(--minerva-line);
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .form-item > .form-label,
+#page-admin-setting-frontpagesettings #adminsettings .form-item > .form-setting {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .form-item > .form-label {
+    padding-top: 8px;
+    color: var(--minerva-ink);
+    font-weight: 700;
+    text-align: left !important;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .form-item .form-shortname {
+    margin-top: 3px;
+    font-size: .68rem;
+    font-weight: 400;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .form-setting input[type="text"],
+#page-admin-setting-frontpagesettings #adminsettings .form-setting input[type="email"],
+#page-admin-setting-frontpagesettings #adminsettings .form-setting textarea,
+#page-admin-setting-frontpagesettings #adminsettings .form-setting select {
+    width: 100%;
+    max-width: 640px;
+    min-height: 42px;
+    border-color: var(--minerva-line);
+    border-radius: 8px;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .form-setting .editor_atto,
+#page-admin-setting-frontpagesettings #adminsettings .form-setting .tox-tinymce,
+#page-admin-setting-frontpagesettings #adminsettings .form-setting .form-editor {
+    width: 100%;
+    max-width: 100%;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .form-setting .form-text {
+    max-width: 70ch;
+    color: var(--minerva-muted);
+    line-height: 1.5;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .settingsform > .row {
+    margin: 4px 0 0;
+}
+
+#page-admin-setting-frontpagesettings #adminsettings .settingsform > .row > [class*="offset-"] {
+    width: auto;
+    max-width: 100%;
+    margin-left: 0;
+    padding: 0;
+}
+
+@media (max-width: 800px) {
+    #page-admin-setting-frontpagesettings #adminsettings .form-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        margin-bottom: 18px;
+        padding-bottom: 18px;
+    }
+
+    #page-admin-setting-frontpagesettings #adminsettings .form-item > .form-label {
+        padding-top: 0;
+    }
+
+    #page-admin-setting-frontpagesettings #adminsettings .form-setting input[type="text"],
+    #page-admin-setting-frontpagesettings #adminsettings .form-setting input[type="email"],
+    #page-admin-setting-frontpagesettings #adminsettings .form-setting textarea,
+    #page-admin-setting-frontpagesettings #adminsettings .form-setting select {
+        max-width: 100%;
+    }
+}
+
+// User grade report: match the course cards without replacing Moodle's report.
+#page-grade-report-user-index #region-main [role="main"] {
+    overflow-x: visible;
+}
+
+#page-grade-report-user-index #region-main .tertiary-navigation.full-width-bottom-border {
+    margin-bottom: 16px;
+    padding: 0;
+    border: 0;
+}
+
+#page-grade-report-user-index #region-main .tertiary-navigation .navitem-divider {
+    display: none;
+}
+
+#page-grade-report-user-index #region-main .tertiary-navigation-selector .select-menu > .btn {
+    min-height: 42px;
+    padding: 9px 14px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 9px;
+    color: var(--minerva-ink);
+    background: #fff;
+    font-size: .83rem;
+    font-weight: 750;
+    box-shadow: 0 4px 14px rgba(16, 35, 71, .045);
+}
+
+#page-grade-report-user-index #region-main .tertiary-navigation-selector .select-menu > .btn:hover,
+#page-grade-report-user-index #region-main .tertiary-navigation-selector .select-menu > .btn:focus-visible {
+    border-color: #aac9f3;
+    color: var(--minerva-primary);
+}
+
+#page-grade-report-user-index #region-main .user-heading {
+    min-height: 78px;
+    margin: 0 0 14px;
+    padding: 13px 18px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(16, 35, 71, .045);
+}
+
+#page-grade-report-user-index #region-main .user-heading .userinitials {
+    color: var(--minerva-primary-deep);
+    background: #eaf2ff;
+    font-weight: 750;
+}
+
+#page-grade-report-user-index #region-main .user-heading h2 {
+    margin: 0;
+}
+
+#page-grade-report-user-index #region-main .user-heading h2 a {
+    color: var(--minerva-ink) !important;
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+#page-grade-report-user-index #region-main .user-heading h2 a:hover {
+    color: var(--minerva-primary) !important;
+}
+
+#page-grade-report-user-index #region-main .user-report-container {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(16, 35, 71, .05);
+}
+
+#page-grade-report-user-index #region-main .user-report-container .table-responsive {
+    min-width: 0;
+    overflow-x: auto;
+    border-radius: 9px;
+}
+
+#page-grade-report-user-index #region-main .user-grade {
+    margin: 0;
+    border-color: var(--minerva-line);
+    font-size: .78rem;
+}
+
+#page-grade-report-user-index #region-main .user-grade th,
+#page-grade-report-user-index #region-main .user-grade td {
+    padding: 12px 11px;
+    color: var(--minerva-ink);
+    vertical-align: middle;
+}
+
+#page-grade-report-user-index #region-main .user-grade thead th {
+    color: var(--minerva-primary-deep);
+    background: #eaf2ff;
+    font-size: .72rem;
+    line-height: 1.3;
+}
+
+#page-grade-report-user-index #region-main .user-grade .category {
+    padding: 9px 11px;
+    color: var(--minerva-ink);
+    background: #f5f8fd;
+    font-weight: 800;
+}
+
+#page-grade-report-user-index #region-main .user-grade .category .toggle-category {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px !important;
+    border-radius: 7px;
+    color: var(--minerva-primary);
+    background: #e4efff;
+}
+
+#page-grade-report-user-index #region-main .user-grade .baggt {
+    background: #fff;
+}
+
+#page-grade-report-user-index #region-main .user-grade .gradeitemheader {
+    font-weight: 800;
+}
+
+@media (max-width: 720px) {
+    #page-grade-report-user-index #region-main .user-heading {
+        padding: 11px 13px;
+    }
+
+    #page-grade-report-user-index #region-main .user-report-container {
+        padding: 9px;
+    }
+}
+
+// The catalogue and grade report share the municipal visual language while
+// leaving Moodle's native search, navigation and grade table interactive.
+body#page-course-index-category .minerva-catalog-header {
+    display: flex;
+    min-height: 238px;
+    margin: 0 0 18px;
+    padding: clamp(24px, 3vw, 40px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    overflow: hidden;
+    border: 1px solid #dce9fa;
+    border-radius: 16px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, .98) 0%, rgba(238, 247, 255, .93) 36%, rgba(238, 247, 255, .08) 74%), url([[pix:theme|login-city-araraquara]]) center 58% / cover;
+    box-shadow: 0 12px 28px rgba(15, 59, 116, .07);
+}
+
+.minerva-catalog-hero-copy { max-width: 530px; }
+.minerva-catalog-eyebrow { color: #24456d; font-size: .7rem; font-weight: 850; letter-spacing: .07em; }
+body#page-course-index-category .minerva-catalog-header h1 {
+    margin: 9px 0 8px;
+    color: #0759d7;
+    font-size: clamp(2rem, 3.3vw, 3rem);
+    line-height: 1.08;
+}
+body#page-course-index-category .minerva-catalog-header p { max-width: 440px; color: #425e82; font-size: .95rem; }
+.minerva-catalog-values { display: flex; margin-top: 22px; gap: 0; }
+.minerva-catalog-values span {
+    max-width: 135px;
+    padding: 0 13px;
+    border-right: 1px solid #c5d7ef;
+    color: #183b70;
+    font-size: .7rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+.minerva-catalog-values span:first-child { padding-left: 0; }
+.minerva-catalog-values span:last-child { border-right: 0; }
+.minerva-catalog-quote {
+    width: 190px;
+    padding: 24px;
+    border-radius: 12px;
+    color: #fff;
+    background: rgba(3, 46, 105, .88);
+    font-size: .94rem;
+    line-height: 1.5;
+}
+body#page-course-index-category #action_bar { margin-bottom: 20px; background: #fff; }
+.minerva-catalog-section-heading { margin: 20px 0 10px; }
+.minerva-catalog-section-heading h2 { margin: 0; font-size: 1.1rem; font-weight: 850; }
+.minerva-catalog-categories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.minerva-catalog-category-card {
+    display: flex;
+    min-width: 0;
+    min-height: 86px;
+    padding: 14px;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid #dce8f8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(15, 59, 116, .05);
+    text-decoration: none !important;
+}
+.minerva-catalog-category-card > span { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border-radius: 12px; color: #0759d7; background: #e5f0ff; font-size: 1.4rem; }
+.minerva-catalog-category-card div { display: grid; min-width: 0; }
+.minerva-catalog-category-card strong { color: var(--minerva-ink); font-size: .83rem; }
+.minerva-catalog-category-card small { color: var(--minerva-muted); }
+.minerva-catalog-category-card b { margin-left: auto; font-size: 1.4rem; }
+.minerva-catalog-category-card:hover { border-color: #a9cafa; transform: translateY(-2px); }
+body#page-course-index-category .minerva-catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+body#page-course-index-category .minerva-catalog-course { min-height: 320px; }
+body#page-course-index-category .minerva-catalog-copy { display: flex; flex: 1; flex-direction: column; }
+.minerva-catalog-action {
+    display: block;
+    margin-top: auto;
+    padding: 8px 12px;
+    border-radius: 7px;
+    color: #fff !important;
+    background: #0759d7;
+    font-size: .75rem;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none !important;
+}
+.minerva-catalog-action:hover { background: #0346af; }
+
+#page-grade-report-user-index .minerva-grade-hero {
+    min-height: 185px;
+    margin: -28px -30px 0;
+    padding: 25px 30px;
+    background: linear-gradient(90deg, #eef6ff 0%, rgba(239, 247, 255, .96) 35%, rgba(239, 247, 255, .1) 80%), url([[pix:theme|login-city-araraquara]]) center 53% / cover;
+}
+.minerva-grade-hero nav { display: flex; flex-wrap: wrap; gap: 8px; color: #24456d; font-size: .77rem; }
+.minerva-grade-hero nav a { color: #24456d !important; text-decoration: none; }
+.minerva-grade-hero nav span:last-child { color: #0759d7; }
+.minerva-grade-hero h1 { max-width: 700px; margin: 20px 0 5px; font-size: clamp(1.5rem, 2.4vw, 2.25rem); }
+.minerva-grade-hero p { max-width: 700px; margin: 0; color: #3e5b7d; }
+#page-grade-report-user-index .secondary-navigation { margin: 0 -30px 22px; border-radius: 0; box-shadow: 0 1px 0 #dce6f3; }
+#page-grade-report-user-index .secondary-navigation .more-nav { max-width: none; }
+.minerva-grade-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 22px;
+    margin-bottom: 14px;
+    padding: 16px 20px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(16, 35, 71, .045);
+}
+.minerva-grade-person { display: flex; min-width: 0; align-items: center; gap: 14px; }
+.minerva-grade-avatar { display: grid; width: 52px; height: 52px; flex: none; place-items: center; border-radius: 50%; color: #0759d7; background: #eaf2ff; font-size: 1.7rem; }
+.minerva-grade-person div, .minerva-grade-stat { display: grid; align-content: center; }
+.minerva-grade-person strong { color: var(--minerva-ink); font-size: 1rem; }
+.minerva-grade-person small { overflow: hidden; color: var(--minerva-muted); text-overflow: ellipsis; }
+.minerva-grade-stat { min-width: 128px; padding-left: 22px; border-left: 1px solid var(--minerva-line); }
+.minerva-grade-stat span { color: var(--minerva-muted); font-size: .78rem; }
+.minerva-grade-stat strong { color: #0759d7; font-size: 1.4rem; line-height: 1.25; }
+#page-grade-report-user-index #region-main:has(.minerva-grade-summary) .user-heading { display: none !important; }
+#page-grade-report-user-index #region-main:has(.minerva-grade-summary) .tertiary-navigation.full-width-bottom-border { margin-bottom: 12px; }
+#page-grade-report-user-index #region-main:has(.minerva-grade-summary) .user-report-container { margin-top: 12px; }
+
+@media (max-width: 991.98px) {
+    body#page-course-index-category .minerva-catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .minerva-catalog-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+    body#page-course-index-category .minerva-catalog-header { min-height: 275px; padding: 22px; align-items: flex-start; background-image: linear-gradient(90deg, rgba(255, 255, 255, .96), rgba(238, 247, 255, .75)), url([[pix:theme|login-city-araraquara]]); background-position: 65% center; }
+    .minerva-catalog-quote { display: none; }
+    .minerva-catalog-values { flex-wrap: wrap; gap: 8px; }
+    .minerva-catalog-values span { max-width: 120px; padding: 0 8px; font-size: .65rem; }
+    .minerva-catalog-categories, body#page-course-index-category .minerva-catalog-grid { grid-template-columns: minmax(0, 1fr); }
+    #page-grade-report-user-index .minerva-grade-hero { margin: -18px -16px 0; padding: 20px 16px; background-image: linear-gradient(90deg, rgba(239, 247, 255, .96), rgba(239, 247, 255, .8)), url([[pix:theme|login-city-araraquara]]); }
+    #page-grade-report-user-index .secondary-navigation { margin: 0 -16px 18px; overflow-x: auto; }
+    .minerva-grade-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; padding: 14px; }
+    .minerva-grade-person { grid-column: 1 / -1; }
+    .minerva-grade-stat { min-width: 0; padding: 12px 0 0; border-top: 1px solid var(--minerva-line); border-left: 0; }
+}
+
+// My courses: Moodle 5 renders course-card, not dashboard-card.
+body.page-mycourses .block_myoverview .card-text.content {
+    margin-top: 0 !important;
+}
+
+body.page-mycourses .block_myoverview [data-region="filter"] {
+    margin: 0 0 20px !important;
+    padding: 16px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 13px;
+    background: #f7f9fd;
+}
+
+body.page-mycourses .block_myoverview [data-region="filter"] > .d-flex {
+    gap: 9px !important;
+}
+
+body.page-mycourses .block_myoverview [data-region="filter"] .mb-1,
+body.page-mycourses .block_myoverview [data-region="filter"] .me-1 {
+    margin: 0 !important;
+}
+
+body.page-mycourses .block_myoverview [data-region="filter"] .btn,
+body.page-mycourses .block_myoverview [data-region="filter"] .form-control {
+    min-height: 44px;
+    border: 1px solid #dce6f3;
+    border-radius: 9px !important;
+    background: #fff;
+    box-shadow: none;
+}
+
+body.page-mycourses .block_myoverview [data-region="filter"] .btn:hover,
+body.page-mycourses .block_myoverview [data-region="filter"] .btn:focus-visible {
+    border-color: #a7c5f3;
+    color: var(--minerva-primary);
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .card-grid {
+    display: grid;
+    margin: 0 !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .card-grid > .col {
+    display: flex;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .course-card {
+    display: flex;
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    margin: 0 !important;
+    flex-direction: column;
+    border: 1px solid var(--minerva-line);
+    border-radius: 13px;
+    box-shadow: 0 6px 20px rgba(16, 35, 71, .055);
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .course-card:hover {
+    box-shadow: 0 12px 28px rgba(16, 35, 71, .11);
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .course-card:focus-within {
+    outline: 2px solid var(--minerva-primary);
+    outline-offset: 2px;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .card-img-top {
+    height: 145px;
+    border-radius: 0;
+    background-position: center;
+    background-size: cover;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .course-info-container {
+    min-height: 82px;
+    padding: 13px 14px 5px !important;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .course-info-container .text-truncate {
+    white-space: normal !important;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .coursename {
+    display: block;
+    margin-bottom: 0 !important;
+    color: var(--minerva-ink) !important;
+    font-size: .95rem;
+    font-weight: 750;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .coursename::before {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .coursename:hover {
+    color: var(--minerva-primary) !important;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .categoryname {
+    position: absolute;
+    z-index: 1;
+    top: 111px;
+    left: 11px;
+    max-width: calc(100% - 22px);
+    padding: 5px 8px;
+    border-radius: 5px;
+    color: #fff;
+    background: rgba(7, 89, 215, .94);
+    font-size: .65rem;
+    font-weight: 750;
+    line-height: 1.2;
+    pointer-events: none;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .course-card > .d-flex.align-items-start {
+    margin-top: auto;
+    align-items: center !important;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .card-footer {
+    padding: 8px 14px 13px;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .progress-text {
+    color: var(--minerva-muted);
+    font-size: .77rem;
+    font-weight: 650;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .card-footer.menu {
+    position: relative;
+    z-index: 2;
+    padding: 4px 10px 10px !important;
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .coursemenubtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: var(--minerva-primary-deep);
+}
+
+body.page-mycourses .block_myoverview [data-display="card"] .coursemenubtn:hover {
+    background: #eaf2ff;
+}
+
+@media (max-width: 1599.98px) {
+    body.page-mycourses .block_myoverview [data-display="card"] .card-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1199.98px) {
+    body.page-mycourses .block_myoverview [data-display="card"] .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    body.page-mycourses .block_myoverview [data-region="filter"] {
+        padding: 12px;
+    }
+
+    body.page-mycourses .block_myoverview [data-region="filter"] > .d-flex > .flex-grow-1 {
+        flex-basis: 100%;
+        order: -1;
+    }
+
+    body.page-mycourses .block_myoverview [data-region="filter"] .btn {
+        max-width: 100%;
+        font-size: .78rem;
+    }
+
+    body.page-mycourses .block_myoverview [data-display="card"] .card-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

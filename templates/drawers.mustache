@@ -1,0 +1,581 @@
+{{! @template theme_minerva/drawers }}
+{{> theme_boost/head }}
+
+<body {{{ bodyattributes }}}>
+{{> core/local/toast/wrapper}}
+<div id="page-wrapper" class="d-print-block minerva-app-shell">
+    {{{ output.standard_top_of_body_html }}}
+
+    <aside class="minerva-sidebar d-none d-lg-flex" id="minerva-app-navigation" aria-label="{{#str}}sitemenubar, admin{{/str}}">
+        <a class="minerva-sidebar-brand" href="{{config.homeurl}}">
+            <span class="minerva-sidebar-symbol" aria-hidden="true"></span>
+            <span><strong>MINERVA</strong><small>CAPACITAÇÃO</small></span>
+        </a>
+        {{#primarymoremenu}}
+            <nav class="minerva-sidebar-nav" aria-label="{{#str}}sitemenubar, admin{{/str}}">
+                <ul class="nav flex-column">
+                    {{#nodecollection}}
+                        {{#children}}{{> core/moremenu_children}}{{/children}}
+                    {{/nodecollection}}
+                    {{#nodearray}}{{> core/moremenu_children}}{{/nodearray}}
+                    <li class="nav-item"><a class="nav-link minerva-sidebar-extra-link {{#sidebarcatalogactive}}active{{/sidebarcatalogactive}}" href="{{config.wwwroot}}/course/index.php" {{#sidebarcatalogactive}}aria-current="page"{{/sidebarcatalogactive}}><span class="minerva-sidebar-icon minerva-icon minerva-icon--grid" aria-hidden="true"></span>{{#str}}catalogtitle, theme_minerva{{/str}}</a></li>
+                    <li class="nav-item"><a class="nav-link minerva-sidebar-extra-link {{#sidebarcalendaractive}}active{{/sidebarcalendaractive}}" href="{{config.wwwroot}}/calendar/view.php?view=month" {{#sidebarcalendaractive}}aria-current="page"{{/sidebarcalendaractive}}><span class="minerva-sidebar-icon minerva-icon minerva-icon--calendar" aria-hidden="true"></span>{{#str}}calendartitle, theme_minerva{{/str}}</a></li>
+                    <li class="nav-item"><a class="nav-link minerva-sidebar-extra-link" href="{{config.wwwroot}}/my/#minerva-tracks"><span class="minerva-sidebar-icon minerva-icon minerva-icon--tracks" aria-hidden="true"></span>{{#str}}learningtracks, theme_minerva{{/str}}</a></li>
+                    <li class="nav-item"><a class="nav-link minerva-sidebar-extra-link {{#sidebarbadgesactive}}active{{/sidebarbadgesactive}}" href="{{config.wwwroot}}/badges/mybadges.php" {{#sidebarbadgesactive}}aria-current="page"{{/sidebarbadgesactive}}><span class="minerva-sidebar-icon minerva-icon minerva-icon--award" aria-hidden="true"></span>{{#str}}completedcourses, theme_minerva{{/str}}</a></li>
+                    <li class="nav-item"><a class="nav-link minerva-sidebar-extra-link {{#sidebarvalidationactive}}active{{/sidebarvalidationactive}}" href="{{config.wwwroot}}/theme/minerva/validate.php" {{#sidebarvalidationactive}}aria-current="page"{{/sidebarvalidationactive}}><span class="minerva-sidebar-icon minerva-icon minerva-icon--check" aria-hidden="true"></span>{{#str}}validationtitle, theme_minerva{{/str}}</a></li>
+                </ul>
+            </nav>
+        {{/primarymoremenu}}
+        <div class="minerva-sidebar-footer">
+            <a class="{{#sidebarsupportactive}}active{{/sidebarsupportactive}}" href="{{config.wwwroot}}/user/contactsitesupport.php" {{#sidebarsupportactive}}aria-current="page"{{/sidebarsupportactive}}><span class="minerva-icon minerva-icon--support" aria-hidden="true"></span>{{#str}}support, theme_minerva{{/str}}</a>
+        </div>
+    </aside>
+
+    <button class="minerva-menu-toggle d-lg-none" type="button" aria-controls="minerva-app-navigation" aria-expanded="false" aria-label="Abrir menu Minerva"><span class="minerva-icon minerva-icon--menu" aria-hidden="true"></span></button>
+    <button class="minerva-menu-backdrop d-lg-none" type="button" tabindex="-1" aria-label="Fechar menu Minerva"></button>
+
+    <form class="minerva-top-search d-none d-lg-flex" action="{{config.wwwroot}}/course/search.php" method="get">
+        <span class="minerva-icon minerva-icon--search" aria-hidden="true"></span>
+        <input type="search" name="q" placeholder="{{#str}}searchplaceholder, theme_minerva{{/str}}" aria-label="{{#str}}searchcourses{{/str}}">
+    </form>
+    {{> theme_boost/navbar }}
+    {{#courseindex}}
+        {{< theme_boost/drawer }}
+            {{$id}}theme_boost-drawers-courseindex{{/id}}
+            {{$drawerheadercontent}}{{> theme_boost/courseindexdrawercontrols}}{{/drawerheadercontent}}
+            {{$drawerclasses}}drawer drawer-left {{#courseindexopen}}show{{/courseindexopen}}{{/drawerclasses}}
+            {{$drawercontent}}{{{courseindex}}}{{/drawercontent}}
+            {{$drawerpreferencename}}drawer-open-index{{/drawerpreferencename}}
+            {{$drawerstate}}show-drawer-left{{/drawerstate}}
+            {{$tooltipplacement}}right{{/tooltipplacement}}
+            {{$closebuttontext}}{{#str}}closecourseindex, core{{/str}}{{/closebuttontext}}
+        {{/ theme_boost/drawer}}
+    {{/courseindex}}
+    {{#hasblocks}}
+        {{< theme_boost/drawer }}
+            {{$id}}theme_boost-drawers-blocks{{/id}}
+            {{$drawerclasses}}drawer drawer-right{{#blockdraweropen}} show{{/blockdraweropen}}{{/drawerclasses}}
+            {{$drawercontent}}<div class="d-print-none">{{{addblockbutton}}} {{{sidepreblocks}}}</div>{{/drawercontent}}
+            {{$drawerpreferencename}}drawer-open-block{{/drawerpreferencename}}
+            {{$forceopen}}{{#forceblockdraweropen}}1{{/forceblockdraweropen}}{{/forceopen}}
+            {{$drawerstate}}show-drawer-right{{/drawerstate}}
+            {{$tooltipplacement}}left{{/tooltipplacement}}
+            {{$drawercloseonresize}}1{{/drawercloseonresize}}
+            {{$closebuttontext}}{{#str}}closeblockdrawer, core{{/str}}{{/closebuttontext}}
+        {{/ theme_boost/drawer}}
+    {{/hasblocks}}
+
+    <div id="page" data-region="mainpage" data-usertour="scroller" class="drawers drag-container">
+        <div id="topofscroll" class="main-inner">
+            <div class="drawer-toggles d-flex">
+                {{#courseindex}}
+                    <div class="drawer-toggler drawer-left-toggle open-nav d-print-none">
+                        <button class="btn icon-no-margin" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-courseindex" title="{{#str}}opendrawerindex, core{{/str}}">
+                            {{#pix}}t/index_drawer, moodle{{/pix}}
+                        </button>
+                    </div>
+                {{/courseindex}}
+                {{#hasblocks}}
+                    <div class="drawer-toggler drawer-right-toggle ms-auto d-print-none">
+                        <button class="btn icon-no-margin" data-toggler="drawers" data-action="toggle" data-target="theme_boost-drawers-blocks" title="{{#str}}opendrawerblocks, core{{/str}}">
+                            {{#pix}}t/blocks_drawer, core{{/pix}}
+                        </button>
+                    </div>
+                {{/hasblocks}}
+            </div>
+            {{#municipalhero}}{{> theme_minerva/municipal_hero}}{{/municipalhero}}
+            {{^ismydashboard}}{{^iscoursepage}}{{^iscoursecategory}}{{^gradehero}}{{^certificateoverview}}{{^isnotificationpage}}{{{output.full_header}}}{{/isnotificationpage}}{{/certificateoverview}}{{/gradehero}}{{/iscoursecategory}}{{/iscoursepage}}{{/ismydashboard}}
+            {{#iscoursecategory}}
+                {{#cataloghero}}{{> theme_minerva/municipal_hero}}{{/cataloghero}}
+            {{/iscoursecategory}}
+            {{#gradehero}}
+                <div class="minerva-grade-hero">{{> theme_minerva/municipal_hero}}</div>
+            {{/gradehero}}
+            {{#iscoursepage}}
+                {{#coursehero}}
+                    <div class="minerva-course-hero-banner">{{> theme_minerva/municipal_hero}}</div>
+                    <section class="minerva-course-hero">
+                        <img class="minerva-course-hero-image" src="{{imageurl}}" alt="">
+                        <div class="minerva-course-hero-copy">
+                            <span>{{category}}</span>
+                            <h1>{{name}}</h1>
+                            <p>{{summary}}</p>
+                            <div class="minerva-course-facts">
+                                <span><i class="minerva-icon minerva-icon--book" aria-hidden="true"></i> {{activities}} {{#str}}courseactivities, theme_minerva{{/str}}</span>
+                                <span><i class="minerva-icon minerva-icon--grid" aria-hidden="true"></i> {{modules}} {{#str}}coursemodules, theme_minerva{{/str}}</span>
+                            </div>
+                        </div>
+                        <aside class="minerva-course-progress-card">
+                            <div><strong>{{#str}}yourprogress, theme_minerva{{/str}}</strong><b>{{progress}}%</b></div>
+                            <div class="minerva-course-progress"><i style="{{progressstyle}}"></i></div>
+                            <small>{{progressdetail}}</small>
+                            <a href="{{continueurl}}"><span class="minerva-icon minerva-icon--play" aria-hidden="true"></span> {{continueaction}}</a>
+                        </aside>
+                    </section>
+                {{/coursehero}}
+            {{/iscoursepage}}
+            {{#secondarymoremenu}}<div class="secondary-navigation d-print-none">{{> core/moremenu}}</div>{{/secondarymoremenu}}
+            {{#hascoursesectiontabs}}
+                <nav class="secondary-navigation minerva-section-tabs d-print-none" aria-label="{{#str}}coursenavigation, theme_minerva{{/str}}">
+                    <ul class="nav nav-tabs">
+                        {{#coursesectiontabs}}
+                            <li class="nav-item"><a class="nav-link {{#active}}active{{/active}}" href="{{url}}" {{#active}}aria-current="page"{{/active}}>{{label}}</a></li>
+                        {{/coursesectiontabs}}
+                    </ul>
+                </nav>
+            {{/hascoursesectiontabs}}
+            {{#pagesection}}<header class="minerva-page-section-heading"><div><h2>{{title}}</h2><p>{{description}}</p></div>{{#sidebarbadgesactive}}<a class="btn btn-outline-primary" href="{{config.wwwroot}}/theme/minerva/validate.php">{{#str}}validationtitle, theme_minerva{{/str}} &rarr;</a>{{/sidebarbadgesactive}}</header>{{/pagesection}}
+            <div id="page-content" class="pb-3 d-print-block">
+                <div id="region-main-box">
+                    {{#hasregionmainsettingsmenu}}<div id="region-main-settings-menu" class="d-print-none"><div>{{{regionmainsettingsmenu}}}</div></div>{{/hasregionmainsettingsmenu}}
+                    <div id="region-main">
+                        {{#hasregionmainsettingsmenu}}<div class="region_main_settings_menu_proxy"></div>{{/hasregionmainsettingsmenu}}
+                        {{{output.course_content_header}}}
+                        {{#headercontent}}{{> core/activity_header}}{{/headercontent}}
+                        {{#overflow}}<div class="container-fluid tertiary-navigation"><div class="navitem">{{> core/url_select}}</div></div>{{/overflow}}
+                        {{#gradehero}}
+                            <section class="minerva-grade-summary" aria-label="{{#str}}gradessummary, theme_minerva{{/str}}">
+                                <div class="minerva-grade-person"><span class="minerva-grade-avatar" aria-hidden="true">{{initials}}</span><div><strong>{{username}}</strong><small>{{email}}</small></div></div>
+                                <div class="minerva-grade-stat"><span>{{#str}}finalgrade, theme_minerva{{/str}}</span><strong>{{grade}}</strong></div>
+                                <div class="minerva-grade-stat"><span>{{#str}}yourprogress, theme_minerva{{/str}}</span><strong>{{progress}}</strong></div>
+                            </section>
+                        {{/gradehero}}
+                        {{#ismydashboard}}
+                            <div class="minerva-dashboard">
+                                {{#dashboardhero}}{{> theme_minerva/municipal_hero}}{{/dashboardhero}}
+
+                                <section class="minerva-stat-grid" aria-label="{{#str}}summary{{/str}}">
+                                    {{#dashboardstats}}
+                                        <a class="minerva-stat-card" href="{{url}}">
+                                            <span class="minerva-stat-icon" aria-hidden="true"><img src="{{iconurl}}" alt=""></span>
+                                            <div><strong>{{value}}</strong><span>{{label}}</span></div>
+                                        </a>
+                                    {{/dashboardstats}}
+                                </section>
+
+                                <section class="minerva-dashboard-section">
+                                    <header><h2>{{#str}}continuelearning, theme_minerva{{/str}}</h2><a href="{{config.wwwroot}}/my/courses.php">{{#str}}viewall, theme_minerva{{/str}} &rarr;</a></header>
+                                    <div class="minerva-learning-grid">
+                                        {{#dashboardcourses}}
+                                            <article class="minerva-learning-card">
+                                                <a class="minerva-learning-image" href="{{url}}" style="background-image:url('{{imageurl}}')">
+                                                    {{#inprogress}}<span>{{#str}}inprogress{{/str}}</span>{{/inprogress}}
+                                                </a>
+                                                <div class="minerva-learning-body">
+                                                    <small>{{category}}</small>
+                                                    <h3><a href="{{url}}">{{name}}</a></h3>
+                                                    <p class="minerva-learning-summary">{{summary}}</p>
+                                                    <div class="minerva-course-progress"><i style="{{progressstyle}}"></i></div>
+                                                    <div class="minerva-course-meta"><span>{{progress}}%</span><a href="{{url}}">{{action}} &rarr;</a></div>
+                                                </div>
+                                            </article>
+                                        {{/dashboardcourses}}
+                                    </div>
+                                </section>
+
+                                <section class="minerva-dashboard-section minerva-featured-section">
+                                    <header><h2>{{#str}}featuredcourses, theme_minerva{{/str}}</h2><a href="{{config.wwwroot}}/course/index.php">{{#str}}viewall, theme_minerva{{/str}} &rarr;</a></header>
+                                    <div class="minerva-featured-grid">
+                                        {{#dashboardfeatured}}
+                                            <a class="minerva-featured-card" href="{{url}}">
+                                                <span class="minerva-featured-image" style="background-image:url('{{imageurl}}')"></span>
+                                                <strong>{{name}}</strong><small>{{category}}</small>
+                                            </a>
+                                        {{/dashboardfeatured}}
+                                    </div>
+                                </section>
+
+                                <section id="minerva-tracks" class="minerva-dashboard-section minerva-tracks-section">
+                                    <header><h2>{{#str}}learningtracks, theme_minerva{{/str}}</h2></header>
+                                    <div class="minerva-track-grid">
+                                        <a href="{{config.wwwroot}}/course/index.php"><b class="minerva-track-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--check"></i></b><span>{{#str}}trackstarter, theme_minerva{{/str}}<small>5 cursos | 40h</small></span></a>
+                                        <a href="{{config.wwwroot}}/course/index.php"><b class="minerva-track-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--chart"></i></b><span>{{#str}}trackmanagement, theme_minerva{{/str}}<small>4 cursos | 32h</small></span></a>
+                                        <a href="{{config.wwwroot}}/course/index.php"><b class="minerva-track-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--settings"></i></b><span>{{#str}}tracktechnology, theme_minerva{{/str}}<small>6 cursos | 36h</small></span></a>
+                                        <a href="{{config.wwwroot}}/course/index.php"><b class="minerva-track-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--book"></i></b><span>{{#str}}trackcompliance, theme_minerva{{/str}}<small>5 cursos | 28h</small></span></a>
+                                    </div>
+                                </section>
+                            </div>
+                            <div class="minerva-dashboard-native">{{{output.main_content}}}</div>
+                        {{/ismydashboard}}
+                        {{^ismydashboard}}
+                            {{#iscoursepage}}
+                                <div class="minerva-course-layout {{#hascoursemodules}}has-module-nav{{/hascoursemodules}}">
+                                    {{#hascoursemodules}}
+                                        <aside class="minerva-course-module-nav" aria-label="{{#str}}coursemodules, theme_minerva{{/str}}">
+                                            <h2>{{#str}}coursemodules, theme_minerva{{/str}}</h2>
+                                            <nav>
+                                                {{#coursemodules}}
+                                                    <a href="{{url}}" class="{{#active}}active{{/active}}">
+                                                        <span class="minerva-module-number">{{number}}</span>
+                                                        <span class="minerva-module-label"><strong>{{name}}</strong><small>{{activitycount}} {{activitylabel}}</small></span>
+                                                        <span aria-hidden="true">&rsaquo;</span>
+                                                    </a>
+                                                {{/coursemodules}}
+                                            </nav>
+                                        </aside>
+                                    {{/hascoursemodules}}
+                                    <div class="minerva-course-sections">
+                                        {{#activecoursemodulename}}<h2 class="minerva-current-module-title">{{activecoursemodulename}}</h2>{{/activecoursemodulename}}
+                                        {{{output.main_content}}}
+                                    </div>
+                                    <aside class="minerva-course-side">
+                                        <section class="minerva-course-side-card minerva-course-materials">
+                                            <h2>{{#str}}coursematerials, theme_minerva{{/str}}</h2>
+                                            {{#hascoursematerials}}
+                                                {{#coursematerials}}
+                                                    <a href="{{url}}"><span class="minerva-icon minerva-icon--file" aria-hidden="true"></span><span><strong>{{name}}</strong><small>{{type}}</small></span><span aria-hidden="true">&rsaquo;</span></a>
+                                                {{/coursematerials}}
+                                            {{/hascoursematerials}}
+                                            {{^hascoursematerials}}<p>{{#str}}coursenomaterials, theme_minerva{{/str}}</p>{{/hascoursematerials}}
+                                        </section>
+                                        <section class="minerva-course-side-card minerva-course-help">
+                                            <span class="minerva-course-help-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--support"></i></span>
+                                            <div><h2>{{#str}}courseneedhelp, theme_minerva{{/str}}</h2><p>{{#str}}coursehelpdescription, theme_minerva{{/str}}</p><a href="{{coursehelp.url}}">{{coursehelp.action}} &rarr;</a></div>
+                                        </section>
+                                    </aside>
+                                </div>
+                            {{/iscoursepage}}
+                            {{^iscoursepage}}
+                                {{#certificateoverview}}
+                                    <section class="minerva-certificate-overview" aria-label="{{#str}}completedcourses, theme_minerva{{/str}}">
+                                        <div class="minerva-certificate-stats">
+                                            <div class="minerva-certificate-stat"><span class="minerva-certificate-stat-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--award"></i></span><div><strong>{{issuedcount}}</strong><span>{{#str}}issuedbadges, theme_minerva{{/str}}</span></div></div>
+                                            <div class="minerva-certificate-stat"><span class="minerva-certificate-stat-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--check"></i></span><div><strong>{{completedcount}}</strong><span>{{#str}}completedcoursecount, theme_minerva{{/str}}</span></div></div>
+                                            <div class="minerva-certificate-stat"><span class="minerva-certificate-stat-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--clock"></i></span><div><strong>{{pendingcount}}</strong><span>{{#str}}pendingcertifications, theme_minerva{{/str}}</span></div></div>
+                                            <div class="minerva-certificate-stat"><span class="minerva-certificate-stat-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--book"></i></span><div><strong>{{enrolledcount}}</strong><span>{{#str}}enrolledcoursecount, theme_minerva{{/str}}</span></div></div>
+                                        </div>
+                                        <section class="minerva-certificate-panel">
+                                            <header class="minerva-certificate-panel-head"><div><h2>{{#str}}myissuedbadges, theme_minerva{{/str}}</h2><p>{{#str}}badgepdfnote, theme_minerva{{/str}}</p></div><a class="btn btn-outline-primary" href="{{config.wwwroot}}/theme/minerva/validate.php">{{#str}}validationtitle, theme_minerva{{/str}} &rarr;</a></header>
+                                            {{#hasbadges}}
+                                                <div class="minerva-certificate-table-wrap"><table class="minerva-certificate-table"><thead><tr><th>{{#str}}coursecertificate, theme_minerva{{/str}}</th><th>{{#str}}validationissued, theme_minerva{{/str}}</th><th>{{#str}}validationcode, theme_minerva{{/str}}</th><th>{{#str}}actions{{/str}}</th></tr></thead><tbody>{{#badges}}<tr><td data-label="{{#str}}coursecertificate, theme_minerva{{/str}}"><strong>{{name}}</strong></td><td data-label="{{#str}}validationissued, theme_minerva{{/str}}">{{date}}</td><td data-label="{{#str}}validationcode, theme_minerva{{/str}}"><code>{{code}}</code></td><td><a class="btn btn-outline-primary" href="{{validationurl}}">{{#str}}validationaction, theme_minerva{{/str}}</a></td></tr>{{/badges}}</tbody></table></div>
+                                            {{/hasbadges}}
+                                            {{^hasbadges}}<div class="minerva-certificate-empty"><span aria-hidden="true"><i class="minerva-icon minerva-icon--award"></i></span><strong>{{#str}}nobadgesissued, theme_minerva{{/str}}</strong><p>{{#str}}nobadgeshelp, theme_minerva{{/str}}</p><a href="{{config.wwwroot}}/course/index.php">{{#str}}catalogtitle, theme_minerva{{/str}} &rarr;</a></div>{{/hasbadges}}
+                                        </section>
+                                        {{#haspendingbadges}}
+                                            <section class="minerva-certificate-panel" aria-label="{{#str}}pendingcertifications, theme_minerva{{/str}}">
+                                                <div class="minerva-certificate-panel-head"><div><h2>{{#str}}pendingcertifications, theme_minerva{{/str}}</h2><p>{{#str}}pendingcertificationshelp, theme_minerva{{/str}}</p></div></div>
+                                                <div class="minerva-certificate-pending-list">{{#pendingbadges}}<article class="minerva-certificate-pending-item"><span class="minerva-certificate-pending-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--award"></i></span><div class="minerva-certificate-pending-copy"><strong>{{name}}</strong><small>{{course}}</small><div class="minerva-certificate-pending-progress"><span style="{{progressstyle}}"></span></div><small>{{progress}}% · {{status}}</small></div><a class="btn btn-outline-primary" href="{{url}}">{{#str}}finishstep, theme_minerva{{/str}} &rarr;</a></article>{{/pendingbadges}}</div>
+                                            </section>
+                                        {{/haspendingbadges}}
+                                        <details class="minerva-certificate-native"><summary>{{#str}}nativebadgemanagement, theme_minerva{{/str}}</summary>
+                                {{/certificateoverview}}
+                                {{#isnotificationpage}}
+                                    <header class="minerva-notification-toolbar">
+                                        <div><h2>{{#str}}notificationinbox, theme_minerva{{/str}}</h2><p>{{#str}}notificationinboxhelp, theme_minerva{{/str}}</p></div>
+                                        <a class="btn btn-outline-primary" href="{{config.wwwroot}}/message/notificationpreferences.php">{{#str}}notificationpreferenceslink, theme_minerva{{/str}} &rarr;</a>
+                                    </header>
+                                {{/isnotificationpage}}
+                                {{{output.main_content}}}
+                                {{#certificateoverview}}</details>{{/certificateoverview}}
+                                {{#iscoursecategoryroot}}
+                                    <section class="minerva-catalog-list" aria-label="{{#str}}catalogtitle, theme_minerva{{/str}}">
+                                        <div class="minerva-catalog-section-heading"><h2>{{#str}}coursecategories, theme_minerva{{/str}}</h2></div>
+                                        <div class="minerva-catalog-categories">
+                                            {{#catalogcategories}}<a class="minerva-catalog-category-card" href="{{url}}"><span aria-hidden="true"><i class="minerva-icon minerva-icon--grid"></i></span><div><strong>{{name}}</strong><small>{{count}} {{#str}}courses{{/str}}</small></div><b aria-hidden="true">&rsaquo;</b></a>{{/catalogcategories}}
+                                        </div>
+                                        <div class="minerva-catalog-section-heading"><h2>{{#str}}featuredcourses, theme_minerva{{/str}}</h2></div>
+                                        <div class="minerva-catalog-grid">
+                                            {{#catalogcourses}}
+                                                <article class="minerva-catalog-course">
+                                                    <a class="minerva-catalog-image" href="{{url}}" tabindex="-1"><img src="{{imageurl}}" alt=""></a>
+                                                    <a class="minerva-catalog-category" href="{{categoryurl}}">{{category}}</a>
+                                                    <div class="minerva-catalog-copy">
+                                                        <h2><a href="{{url}}">{{name}}</a></h2>
+                                                        <p>{{summary}}</p>
+                                                        <a class="minerva-catalog-action" href="{{url}}">{{#str}}viewcourse, theme_minerva{{/str}} &rarr;</a>
+                                                    </div>
+                                                </article>
+                                            {{/catalogcourses}}
+                                        </div>
+                                    </section>
+                                {{/iscoursecategoryroot}}
+                            {{/iscoursepage}}
+                        {{/ismydashboard}}
+                        {{{output.activity_navigation}}}
+                        {{{output.course_content_footer}}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {{> theme_boost/footer}}
+    </div>
+    {{{output.standard_after_main_region_html}}}
+    {{#sidebarcalendaractive}}<span id="minerva-calendar-text" hidden data-day-title="{{#str}}calendardayevents, theme_minerva{{/str}}" data-month-title="{{#str}}calendarmonthevents, theme_minerva{{/str}}" data-empty-day="{{#str}}calendaremptyday, theme_minerva{{/str}}" data-empty-month="{{#str}}calendaremptymonth, theme_minerva{{/str}}"></span>{{/sidebarcalendaractive}}
+</div>
+</body>
+</html>
+{{#js}}
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
+    Drawer.init();
+    M.util.js_complete('theme_boost/loader');
+});
+// Some native headers contain only a heading repeated by the banner. Keep
+// breadcrumbs, profile context and every visible native action; omit empty cards.
+if (document.body.classList.contains('minerva-native-page')) {
+    requestAnimationFrame(function() {
+        var nativeHeader = document.getElementById('page-header');
+        if (!nativeHeader) { return; }
+        var usefulContent = Array.from(nativeHeader.querySelectorAll(
+            'a[href], button, input:not([type="hidden"]), select, textarea, img, .userinitials, .breadcrumb-item, .page-header-headings'
+        )).some(function(element) {
+            var bounds = element.getBoundingClientRect();
+            return bounds.width > 0 && bounds.height > 0 && getComputedStyle(element).visibility !== 'hidden';
+        });
+        nativeHeader.classList.toggle('minerva-native-header-empty', !usefulContent);
+    });
+    // Constrain wide native tables locally; the page surface must allow native
+    // dropdowns, help popovers and autocomplete suggestions to extend outside it.
+    (function() {
+        var main = document.getElementById('region-main');
+        if (!main) { return; }
+        function wrapTables() {
+            main.querySelectorAll('table.generaltable, table.flexible').forEach(function(table) {
+                if (table.classList.contains('groupmanagementtable') || table.closest(
+                    '.minerva-native-table-scroll, .table-responsive, .no-overflow, .gradeparent, .user-report-container'
+                )) { return; }
+                var scroller = document.createElement('div');
+                scroller.className = 'minerva-native-table-scroll';
+                table.before(scroller);
+                scroller.appendChild(table);
+            });
+        }
+        wrapTables();
+        new MutationObserver(wrapTables).observe(main, {childList: true, subtree: true});
+    }());
+}
+// The native primary navigation can keep Home selected on auxiliary pages.
+// Keep only the destination that is actually open selected in the sidebar.
+if (!['/', '/index.php', '/my/', '/my/index.php'].includes(window.location.pathname)) {
+    var homeLink = document.querySelector('.minerva-sidebar-nav [data-key="home"] .nav-link.active');
+    if (homeLink) {
+        homeLink.classList.remove('active');
+        homeLink.removeAttribute('aria-current');
+    }
+}
+// Reuse the exact desktop sidebar at tablet and mobile widths.
+(function() {
+    var toggle = document.querySelector('.minerva-menu-toggle');
+    var sidebar = document.querySelector('#minerva-app-navigation');
+    var backdrop = document.querySelector('.minerva-menu-backdrop');
+    if (!toggle || !sidebar || !backdrop) { return; }
+    function setOpen(open) {
+        document.body.classList.toggle('minerva-menu-open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Fechar menu Minerva' : 'Abrir menu Minerva');
+        if (open) { sidebar.querySelector('.minerva-sidebar-nav a')?.focus(); }
+        else { toggle.focus(); }
+    }
+    toggle.addEventListener('click', function() {
+        setOpen(!document.body.classList.contains('minerva-menu-open'));
+    });
+    backdrop.addEventListener('click', function() { setOpen(false); });
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && document.body.classList.contains('minerva-menu-open')) { setOpen(false); }
+    });
+    window.matchMedia('(min-width: 992px)').addEventListener('change', function(event) {
+        if (event.matches && document.body.classList.contains('minerva-menu-open')) { setOpen(false); }
+    });
+})();
+// Moodle owns the course list, filtering and menu actions. Decorate each
+// native card with the same progress/action treatment used on the dashboard.
+(function() {
+    if (window.location.pathname !== '/my/courses.php') { return; }
+    var label = '{{#str}}continuelearning, theme_minerva{{/str}}';
+    var review = '{{#str}}reviewcourse, theme_minerva{{/str}}';
+    function enhance() {
+        document.querySelectorAll('.course-card:not([data-minerva-card])').forEach(function(card) {
+            var text = card.querySelector('.progress-text');
+            var footer = card.querySelector('.card-footer:not(.menu)');
+            var link = card.querySelector('.coursename[href]');
+            if (!text || !footer || !link) { return; }
+            var match = text.textContent.match(/(\d+(?:[.,]\d+)?)\s*%/);
+            if (!match) { return; }
+            var percentage = Math.max(0, Math.min(100, parseFloat(match[1].replace(',', '.'))));
+            var bar = document.createElement('div');
+            bar.className = 'minerva-course-progress';
+            bar.setAttribute('role', 'progressbar');
+            bar.setAttribute('aria-label', 'Progresso do curso');
+            bar.setAttribute('aria-valuemin', '0');
+            bar.setAttribute('aria-valuemax', '100');
+            bar.setAttribute('aria-valuenow', String(percentage));
+            var fill = document.createElement('i');
+            fill.style.width = percentage + '%';
+            bar.appendChild(fill);
+            footer.insertBefore(bar, text);
+            var action = document.createElement('a');
+            action.className = 'minerva-mycourses-action';
+            action.href = link.href;
+            action.textContent = (percentage >= 100 ? review : label) + ' →';
+            footer.appendChild(action);
+            card.setAttribute('data-minerva-card', 'true');
+        });
+    }
+    enhance();
+    var region = document.querySelector('[data-region="course-content"]')?.parentElement || document.querySelector('#region-main');
+    if (region) { new MutationObserver(enhance).observe(region, {childList: true, subtree: true}); }
+})();
+// A Moodle Page activity can repeat its name in the activity header and in
+// authored content. Remove only headings whose text matches the page title.
+if (document.body.id === 'page-mod-page-view') {
+    var title = document.querySelector('#page-header .page-header-headings h1');
+    var normalise = function(value) { return (value || '').replace(/\s+/g, ' ').trim().toLocaleLowerCase(); };
+    if (title) {
+        ['#region-main > h2', '#region-main [role="main"] .no-overflow > h2:first-child'].forEach(function(selector) {
+            var heading = document.querySelector(selector);
+            if (heading && normalise(heading.textContent) === normalise(title.textContent)) {
+                heading.remove();
+            }
+        });
+    }
+}
+if (document.body.id === 'page-grade-report-user-index') {
+    var summary = document.querySelector('.minerva-grade-summary');
+    var toolbar = document.querySelector('#region-main .tertiary-navigation.full-width-bottom-border');
+    if (summary && toolbar) {
+        toolbar.insertAdjacentElement('afterend', summary);
+    }
+}
+if (document.body.id === 'page-calendar-view') {
+    (function() {
+        var attempts = 0;
+        function initializeCalendar() {
+        var labels = document.getElementById('minerva-calendar-text');
+        var region = document.getElementById('region-main');
+        var month = region && region.querySelector('[data-template="core_calendar/month_detailed"]');
+        if (!labels || !month) {
+            if (attempts++ < 40) { setTimeout(initializeCalendar, 250); }
+            return;
+        }
+
+        var grid = document.createElement('div');
+        grid.className = 'minerva-calendar-grid';
+        month.parentNode.insertBefore(grid, month);
+        grid.appendChild(month);
+
+        var dayPanel = document.createElement('aside');
+        dayPanel.className = 'minerva-calendar-day-panel';
+        dayPanel.innerHTML = '<div class="minerva-calendar-panel-head"><div><h2></h2><small></small></div><span class="minerva-calendar-count"></span></div><div class="minerva-calendar-day-events"></div>';
+        grid.appendChild(dayPanel);
+
+        var monthPanel = document.createElement('section');
+        monthPanel.className = 'minerva-calendar-month-panel';
+        monthPanel.innerHTML = '<h2></h2><div class="minerva-calendar-month-events"></div>';
+        grid.parentNode.insertBefore(monthPanel, grid.nextSibling);
+
+        var selectedDay = null;
+        var lastSignature = '';
+        var days = [];
+        var allEvents = [];
+        var monthValue = 0;
+        var yearValue = 0;
+
+        function eventItem(event, day, inTable) {
+            var item = document.createElement('a');
+            item.className = inTable ? 'minerva-calendar-month-event' : 'minerva-calendar-day-event';
+            item.href = event.href;
+            var date = document.createElement('span');
+            date.className = 'minerva-calendar-event-date';
+            date.textContent = String(day).padStart(2, '0');
+            var details = document.createElement('span');
+            details.className = 'minerva-calendar-event-details';
+            var name = document.createElement('strong');
+            name.textContent = event.name;
+            var type = document.createElement('small');
+            type.textContent = event.type;
+            details.appendChild(name);
+            details.appendChild(type);
+            item.appendChild(date);
+            item.appendChild(details);
+            var arrow = document.createElement('span');
+            arrow.className = 'minerva-calendar-event-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = '›';
+            item.appendChild(arrow);
+            item.addEventListener('click', function(clickEvent) {
+                clickEvent.preventDefault();
+                event.original.click();
+            });
+            return item;
+        }
+
+        function renderDay() {
+            var day = days.find(function(entry) { return entry.number === selectedDay; });
+            var events = day ? day.events : [];
+            dayPanel.querySelector('h2').textContent = labels.dataset.dayTitle;
+            dayPanel.querySelector('small').textContent = new Intl.DateTimeFormat('pt-BR', {dateStyle: 'long'}).format(
+                new Date(yearValue, monthValue - 1, selectedDay || 1));
+            dayPanel.querySelector('.minerva-calendar-count').textContent = events.length + ' ' +
+                (events.length === 1 ? 'evento' : 'eventos');
+            var container = dayPanel.querySelector('.minerva-calendar-day-events');
+            container.replaceChildren();
+            if (!events.length) {
+                var empty = document.createElement('p');
+                empty.className = 'minerva-calendar-empty';
+                empty.textContent = labels.dataset.emptyDay;
+                container.appendChild(empty);
+            } else {
+                events.forEach(function(event) { container.appendChild(eventItem(event, selectedDay, false)); });
+            }
+            days.forEach(function(entry) { entry.cell.classList.toggle('minerva-calendar-selected', entry.number === selectedDay); });
+        }
+
+        function renderMonth() {
+            monthPanel.querySelector('h2').textContent = labels.dataset.monthTitle;
+            var container = monthPanel.querySelector('.minerva-calendar-month-events');
+            container.replaceChildren();
+            if (!allEvents.length) {
+                var empty = document.createElement('p');
+                empty.className = 'minerva-calendar-empty';
+                empty.textContent = labels.dataset.emptyMonth;
+                container.appendChild(empty);
+            } else {
+                allEvents.forEach(function(entry) { container.appendChild(eventItem(entry.event, entry.day, true)); });
+            }
+        }
+
+        function sync() {
+            var wrapper = month.querySelector('.calendarwrapper');
+            if (!wrapper) { return; }
+            var cells = Array.from(wrapper.querySelectorAll('td.day[data-day]'));
+            var signature = wrapper.dataset.year + '-' + wrapper.dataset.month + ':' +
+                cells.map(function(cell) { return cell.dataset.day + '/' + cell.querySelectorAll('[data-action="view-event"]').length; }).join(',');
+            if (signature === lastSignature) { return; }
+            lastSignature = signature;
+            yearValue = Number(wrapper.dataset.year);
+            monthValue = Number(wrapper.dataset.month);
+            days = cells.map(function(cell) {
+                var number = Number(cell.dataset.day);
+                var events = Array.from(cell.querySelectorAll('[data-action="view-event"]')).map(function(link) {
+                    var eventNode = link.closest('[data-event-eventtype]');
+                    var typeName = eventNode ? eventNode.getAttribute('data-event-eventtype') : '';
+                    var typeLabels = {course: 'Curso', user: 'Pessoal', site: 'Site', group: 'Grupo', category: 'Categoria'};
+                    return {
+                        href: link.getAttribute('href') || '#',
+                        name: (link.querySelector('.eventname') || link).textContent.trim(),
+                        type: typeLabels[typeName] || 'Evento',
+                        original: link
+                    };
+                });
+                cell.addEventListener('click', function() { selectedDay = number; renderDay(); });
+                return {number: number, cell: cell, events: events};
+            });
+            allEvents = days.flatMap(function(day) { return day.events.map(function(event) { return {day: day.number, event: event}; }); });
+            var today = new Date();
+            selectedDay = today.getFullYear() === yearValue && today.getMonth() + 1 === monthValue ? today.getDate() : 1;
+            renderDay();
+            renderMonth();
+        }
+
+        sync();
+        var queued = false;
+        new MutationObserver(function() {
+            if (queued) { return; }
+            queued = true;
+            requestAnimationFrame(function() { queued = false; sync(); });
+        }).observe(month, {childList: true, subtree: true});
+        }
+        initializeCalendar();
+    }());
+}
+{{/js}}
