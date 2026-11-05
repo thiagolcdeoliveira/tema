@@ -544,6 +544,9 @@ body#page-calendar-view .calendar-controls {
     gap: 8px;
 }
 body#page-calendar-view .calendar-controls .current {
+    grid-column: 2;
+    justify-self: stretch;
+    width: 100%;
     margin: 0;
     color: var(--minerva-ink);
     font-size: 1.2rem;
