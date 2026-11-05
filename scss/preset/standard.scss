@@ -86,6 +86,13 @@ body.minerva-app { background: var(--minerva-canvas); }
         border-color: #d7e5f8;
         background: #f7faff;
     }
+
+    // Boost's drawer still uses its default navbar height (60px), while the
+    // Minerva header is 78px. Start the message drawer below the full header.
+    body.minerva-app [data-region="right-hand-drawer"].drawer {
+        top: var(--minerva-header-height);
+        height: calc(100% - var(--minerva-header-height));
+    }
 }
 @media (min-width: 768px) and (max-width: 991.98px) {
     body.minerva-app .navbar .navbar-brand {
@@ -544,14 +551,32 @@ body#page-calendar-view .calendar-controls .current {
     text-align: center;
 }
 body#page-calendar-view .calendar-controls .arrow_link {
-    display: grid;
+    display: flex;
     width: 40px;
     height: 40px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
     place-items: center;
     border: 1px solid var(--minerva-line);
     border-radius: 8px;
     color: var(--minerva-primary);
     background: #fff;
+    font-size: 0;
+    line-height: 1;
+}
+body#page-calendar-view .calendar-controls .arrow_link .arrow {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    font-size: 1rem;
+    line-height: 1;
+}
+body#page-calendar-view .calendar-controls .arrow_link .arrow .icon {
+    width: 16px;
+    height: 16px;
+    margin: 0;
 }
 body#page-calendar-view .calendar-controls .arrow_link.next { grid-column: 3; }
 body#page-calendar-view .calendar-controls .arrow_text,
@@ -1593,6 +1618,185 @@ body#page-message-output-popup-notifications .notification-area .content-area > 
     color: var(--minerva-primary);
     font-weight: 700;
     line-height: 1.3;
+}
+
+// Navbar notification popover: when the inbox is empty, Moodle's default
+// 500px panel leaves an unnecessary blank column. Keep the empty state compact
+// and align every header action on the same control grid.
+body.minerva-app #nav-notification-popover-container:has(.all-notifications:empty) .popover-region-container {
+    height: 176px;
+    max-height: none;
+    border-color: var(--minerva-line);
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 12px 28px rgba(10, 42, 84, .16);
+}
+
+// Attach the popover's pointer to its own top edge. The default pointer is
+// anchored to the icon button and can become visually detached in the fixed
+// Minerva navigation bar.
+body.minerva-app #nav-notification-popover-container .popover-region-toggle::before,
+body.minerva-app #nav-notification-popover-container .popover-region-toggle::after {
+    display: none;
+}
+
+body.minerva-app #nav-notification-popover-container .popover-region-container::before,
+body.minerva-app #nav-notification-popover-container .popover-region-container::after {
+    position: absolute;
+    right: 7px;
+    width: 0;
+    height: 0;
+    border-right: 10px solid transparent;
+    border-left: 10px solid transparent;
+    content: "";
+}
+
+body.minerva-app #nav-notification-popover-container .popover-region-container::before {
+    top: -11px;
+    border-bottom: 11px solid var(--minerva-line);
+}
+
+body.minerva-app #nav-notification-popover-container .popover-region-container::after {
+    top: -9px;
+    right: 8px;
+    border-right-width: 9px;
+    border-left-width: 9px;
+    border-bottom: 10px solid #fff;
+}
+
+
+
+body.minerva-app #nav-notification-popover-container .popover-region-header-container {
+    display: flex;
+    height: 44px;
+    padding: 0 10px 0 14px;
+    align-items: center;
+    border-color: var(--minerva-line);
+    line-height: 1;
+}
+
+body.minerva-app #nav-notification-popover-container .popover-region-header-text {
+    float: none;
+    color: var(--minerva-ink);
+    font-size: .88rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+body.minerva-app #nav-notification-popover-container .popover-region-header-actions {
+    display: flex;
+    float: none;
+    margin-left: auto;
+    align-items: center;
+    gap: 4px;
+}
+
+body.minerva-app #nav-notification-popover-container .popover-region-header-actions > * {
+    display: grid;
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    place-items: center;
+    border-radius: 7px;
+    line-height: 1;
+}
+
+// Opening the popover programmatically focuses this action. Do not present
+// that implementation detail as a selected notification control.
+body.minerva-app #nav-notification-popover-container .mark-all-read-button,
+body.minerva-app #nav-notification-popover-container .mark-all-read-button:focus,
+body.minerva-app #nav-notification-popover-container .mark-all-read-button:hover {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: 0;
+}
+
+body.minerva-app #nav-notification-popover-container:has(.all-notifications:empty) .popover-region-content-container {
+    display: grid;
+    height: calc(100% - 84px);
+    overflow: hidden;
+    place-items: center;
+}
+
+body.minerva-app #nav-notification-popover-container:has(.all-notifications:empty) .empty-message {
+    display: block;
+    max-width: 270px;
+    margin: 0;
+    padding: 0 18px;
+    color: var(--minerva-muted);
+    font-size: .88rem;
+    line-height: 1.45;
+}
+
+// Finish the empty-state popover with a rounded "show all" action.
+body.minerva-app #nav-notification-popover-container .popover-region-footer-container {
+    display: flex;
+    min-height: 40px;
+    padding: 4px 8px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-color: var(--minerva-line);
+    border-radius: 0 0 10px 10px;
+}
+
+body.minerva-app #nav-notification-popover-container .popover-region-footer-container a {
+    display: inline-flex;
+    min-height: 30px;
+    padding: 5px 13px;
+    align-items: center;
+    border-radius: 7px;
+    color: var(--minerva-primary);
+    font-size: .84rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+// The message drawer's close icon inherits a light colour from Moodle's
+// drawer header. Give it a dedicated, always-visible control.
+body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"] {
+    position: absolute !important;
+    z-index: 3;
+    top: 10px;
+    right: 10px;
+    display: grid !important;
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    place-items: center;
+    border: 1px solid #b9d2f1;
+    border-radius: 8px;
+    background: #edf5ff !important;
+    color: #0759d7 !important;
+    box-shadow: none;
+}
+
+body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"] .icon {
+    display: none;
+}
+
+body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"]::before {
+    color: #0759d7;
+    content: "\00d7";
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1;
+}
+
+body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"]:hover,
+body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"]:focus-visible {
+    border-color: #0759d7;
+    background: #dcecff !important;
+}
+
+// Reserve a column for the close control so the message search group does not
+// extend beneath it.
+body.minerva-app [data-region="right-hand-drawer"] .header-container {
+    box-sizing: border-box;
+    padding-right: 48px;
 }
 @media (max-width: 979px) {
     body#page-message-output-popup-notifications .notification-area .control-area,

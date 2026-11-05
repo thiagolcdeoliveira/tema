@@ -260,10 +260,11 @@ body.minerva-app#page-course-management #action_bar :is(form, .input-group, .for
 
 // A single 24px drawing grid prevents emoji baselines and icon shrinkage.
 .minerva-icon {
-    display: inline-block;
+    display: inline-grid;
     width: 20px;
     height: 20px;
     flex: 0 0 20px;
+    place-items: center;
     background-color: currentColor;
     -webkit-mask: var(--minerva-icon) center / contain no-repeat;
     mask: var(--minerva-icon) center / contain no-repeat;
@@ -318,9 +319,10 @@ body.minerva-app#page-course-management #action_bar :is(form, .input-group, .for
     line-height: 20px;
 }
 .minerva-sidebar-icon.minerva-icon {
-    display: block;
+    display: grid;
     height: 20px;
     margin: 0;
+    align-self: center;
 }
 .minerva-sidebar-footer a,
 .minerva-course-facts > span,

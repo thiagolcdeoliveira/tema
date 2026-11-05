@@ -1978,6 +1978,34 @@ body.pagelayout-admin .secondary-navigation .nav-link {
     display: none;
 }
 
+// Moodle's first administration group is rendered as a bare list, whereas
+// every following group carries an h4 title. Supply the missing group title so
+// the first card follows the same visual hierarchy.
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row:first-child > .col > ul::before {
+    display: block;
+    margin: 0 0 29px;
+    color: var(--minerva-ink);
+    content: "Geral";
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row:first-child > .col > ul {
+    position: relative;
+}
+
+#page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row:first-child > .col > ul::after {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    width: 30px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--minerva-accent);
+    content: "";
+}
+
 #page-admin-search #region-main .tab-content > .tab-pane > .container-fluid > .row h4 {
     margin: 0 0 14px;
     font-size: 1rem;
@@ -2073,6 +2101,96 @@ body.pagelayout-admin .secondary-navigation .nav-link {
     #page-admin-search #region-main .tab-content > .tab-pane > .container-fluid {
         grid-template-columns: 1fr;
         gap: 12px;
+    }
+}
+
+// The administration search page has no page copy: its native header contains
+// only the search control. Keep that control in a compact toolbar instead of
+// leaving a large, mostly empty header card below the hero.
+body#page-admin-search #page-header {
+    min-height: 0;
+    margin-bottom: 16px;
+    padding: 12px 18px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 5px 18px rgba(16, 35, 71, .04);
+}
+
+body#page-admin-search #page-header > .w-100 > .d-flex {
+    min-height: 44px;
+    align-items: center !important;
+    justify-content: flex-end;
+    flex-wrap: nowrap !important;
+}
+
+// Moodle emits empty navigation and context rows in this header. On the search
+// page they reserve vertical space even though the search field is the only
+// visible control.
+body#page-admin-search #page-header > .w-100 > .d-flex.flex-wrap,
+body#page-admin-search #page-header .me-auto.d-flex.flex-column,
+body#page-admin-search #page-header .header-extras-container:empty {
+    display: none !important;
+}
+
+body#page-admin-search #page-header .page-header-headings,
+body#page-admin-search #page-header .breadcrumb-nav,
+body#page-admin-search #page-header .header-actions-container:empty {
+    display: none;
+}
+
+body#page-admin-search #page-header .header-actions-container {
+    width: min(100%, 430px);
+    margin: 0 0 0 auto !important;
+}
+
+body#page-admin-search #page-header .simplesearchform,
+body#page-admin-search #page-header .simplesearchform form,
+body#page-admin-search #page-header .simplesearchform .input-group {
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+body#page-admin-search #page-header .simplesearchform .form-control,
+body#page-admin-search #page-header .simplesearchform .btn {
+    height: 44px;
+    min-height: 42px;
+}
+
+body#page-admin-search #page-header .simplesearchform .input-group {
+    align-items: stretch;
+    gap: 0;
+}
+
+body#page-admin-search #page-header .simplesearchform .form-control {
+    border: 1px solid #a9c6e8 !important;
+    border-radius: 8px 0 0 8px;
+    box-shadow: none;
+}
+
+body#page-admin-search #page-header .simplesearchform .form-control:focus {
+    position: relative;
+    z-index: 1;
+    border-color: #0759d7 !important;
+    box-shadow: 0 0 0 2px rgba(7, 89, 215, .14);
+}
+
+body#page-admin-search #page-header .simplesearchform .btn {
+    display: grid;
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    place-items: center;
+    border-radius: 0 8px 8px 0;
+}
+
+@media (max-width: 767.98px) {
+    body#page-admin-search #page-header {
+        padding: 10px 12px;
+    }
+
+    body#page-admin-search #page-header .header-actions-container {
+        width: 100%;
     }
 }
 
@@ -2610,8 +2728,8 @@ body.pagelayout-login .minerva-login-message p {
 
 body.pagelayout-login #page.minerva-login-main {
     min-height: 0;
-    overflow-y: auto;
-    padding: 30px clamp(28px, 4vw, 68px) 40px;
+    overflow: hidden;
+    padding: 22px clamp(28px, 4vw, 68px) 26px;
     flex-direction: column;
     align-items: stretch;
     background: var(--login-panel);
@@ -2620,7 +2738,7 @@ body.pagelayout-login #page.minerva-login-main {
 
 .minerva-login-tools {
     display: flex;
-    min-height: 46px;
+    min-height: 38px;
     align-items: center;
     justify-content: flex-end;
     gap: 14px;
@@ -2688,7 +2806,7 @@ body.pagelayout-login .minerva-login-card {
 }
 
 body.pagelayout-login .minerva-login-card-heading {
-    margin-bottom: 30px;
+    margin: 0 0 20px;
 }
 
 .minerva-login-card-heading > span {
@@ -2724,25 +2842,7 @@ body.pagelayout-login .login-form-password {
 
 body.pagelayout-login .login-form-username::before,
 body.pagelayout-login .login-form-password::before {
-    position: absolute;
-    z-index: 1;
-    top: 19px;
-    left: 17px;
-    width: 18px;
-    height: 18px;
-    content: "";
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
-    pointer-events: none;
-}
-
-body.pagelayout-login .login-form-username::before {
-    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2399b7df" stroke-width="2" stroke-linecap="round"%3E%3Ccircle cx="12" cy="7" r="4"/%3E%3Cpath d="M4 21v-2a8 8 0 0 1 16 0v2Z"/%3E%3C/svg%3E');
-}
-
-body.pagelayout-login .login-form-password::before {
-    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2399b7df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Crect x="5" y="10" width="14" height="11" rx="2"/%3E%3Cpath d="M8 10V7a4 4 0 0 1 8 0v3"/%3E%3C/svg%3E');
+    display: none;
 }
 
 body.pagelayout-login .minerva-login-card .form-control {
@@ -2753,6 +2853,23 @@ body.pagelayout-login .minerva-login-card .form-control {
     background: var(--login-field);
     color: var(--login-text);
     font-size: .92rem;
+}
+
+// Keep field icons aligned to the input itself. The label is part of Moodle's
+// field wrapper, so an absolutely positioned icon there drifts above the box.
+body.pagelayout-login .login-form-username .form-control,
+body.pagelayout-login .login-form-password .form-control {
+    background-position: 17px center;
+    background-repeat: no-repeat;
+    background-size: 18px 18px;
+}
+
+body.pagelayout-login .login-form-username .form-control {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2399b7df" stroke-width="2" stroke-linecap="round"%3E%3Ccircle cx="12" cy="7" r="4"/%3E%3Cpath d="M4 21v-2a8 8 0 0 1 16 0v2Z"/%3E%3C/svg%3E');
+}
+
+body.pagelayout-login .login-form-password .form-control {
+    background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%2399b7df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"%3E%3Crect x="5" y="10" width="14" height="11" rx="2"/%3E%3Cpath d="M8 10V7a4 4 0 0 1 8 0v3"/%3E%3C/svg%3E');
 }
 
 body.pagelayout-login .minerva-login-card .form-control::placeholder {
@@ -2811,11 +2928,107 @@ body.pagelayout-login .minerva-login-card .login-divider {
     border-top-color: var(--login-line);
 }
 
-body.pagelayout-login .minerva-login-card .login-heading:not(:first-child) {
-    color: var(--login-muted);
+// Core's sign-out confirmation is rendered as a Bootstrap card. Give it the
+// same colour system as the login panel so its copy remains legible in dark
+// mode (and continues to adapt in light mode).
+body.pagelayout-login .minerva-login-card .card {
+    border-color: var(--login-field-border);
+    border-radius: 10px;
+    background: var(--login-field);
+    color: var(--login-text);
+    box-shadow: none;
+}
+
+body.pagelayout-login .minerva-login-card .card-header,
+body.pagelayout-login .minerva-login-card .card-footer {
+    border-color: var(--login-line);
+    background: var(--login-tool);
+}
+
+body.pagelayout-login .minerva-login-card .card-body,
+body.pagelayout-login .minerva-login-card .card-body p,
+body.pagelayout-login .minerva-login-card .card-title,
+body.pagelayout-login .minerva-login-card .card h1,
+body.pagelayout-login .minerva-login-card .card h2,
+body.pagelayout-login .minerva-login-card .card h3 {
+    color: var(--login-text) !important;
+}
+
+body.pagelayout-login .minerva-login-card .card .btn-secondary {
+    border-color: var(--login-field-border);
+    background: var(--login-tool);
+    color: var(--login-text);
+}
+
+body.pagelayout-login .minerva-login-card .card .btn-secondary:hover {
+    background: var(--login-field);
+    color: var(--login-text);
+}
+
+// $OUTPUT->confirm() (used by the logout prompt) renders a Bootstrap modal,
+// not a card. Keep its body and copy readable on the dark login screen.
+body.pagelayout-login .minerva-login-card .modal-content {
+    border: 1px solid var(--login-field-border);
+    border-radius: 10px;
+    background: var(--login-field);
+    color: var(--login-text);
+    box-shadow: none;
+}
+
+body.pagelayout-login .minerva-login-card .modal-header,
+body.pagelayout-login .minerva-login-card .modal-footer {
+    border-color: var(--login-line);
+    background: var(--login-tool);
+}
+
+body.pagelayout-login .minerva-login-card .modal-header :is(h1, h2, h3, h4, h5, h6),
+body.pagelayout-login .minerva-login-card .modal-body,
+body.pagelayout-login .minerva-login-card .modal-body p {
+    color: var(--login-text) !important;
+}
+
+body.pagelayout-login .minerva-login-card .modal-footer .btn-secondary {
+    border-color: var(--login-field-border);
+    background: var(--login-tool);
+    color: var(--login-text);
+}
+
+// Moodle renders this contextual greeting inside the form. It needs an
+// explicit light colour because the core login style is designed for a white
+// background and becomes nearly invisible in the dark panel.
+body.pagelayout-login .minerva-login-card .login-heading {
+    display: block !important;
+    margin: 0 0 16px;
+    color: var(--login-text) !important;
     font-size: .85rem;
     font-weight: 600;
-    text-align: center;
+    text-align: left;
+}
+
+body.pagelayout-login .minerva-login-card .login-heading h1,
+body.pagelayout-login .minerva-login-card .login-heading h2,
+body.pagelayout-login .minerva-login-card .login-heading h3 {
+    margin: 0 0 4px;
+    color: var(--login-text) !important;
+    font-size: 1.35rem;
+    font-weight: 750;
+}
+
+body.pagelayout-login .minerva-login-card .login-heading p,
+body.pagelayout-login .minerva-login-card .login-heading small,
+body.pagelayout-login .minerva-login-card .login-heading span {
+    color: var(--login-muted) !important;
+}
+
+// This Moodle installation renders the welcome message as a direct h1 and
+// paragraph (rather than as .login-heading). Override Bootstrap's dark text
+// utility so it stays readable against the dark login panel.
+body.pagelayout-login .minerva-login-card .loginform > h1.h2 {
+    color: var(--login-text) !important;
+}
+
+body.pagelayout-login .minerva-login-card .loginform > p.text-muted {
+    color: var(--login-muted) !important;
 }
 
 body.pagelayout-login .minerva-login-card #loginguestbtn {
@@ -2883,7 +3096,7 @@ body.pagelayout-login .minerva-login-support {
     }
 
     body.pagelayout-login #page.minerva-login-main {
-        overflow: visible;
+        overflow: hidden;
         padding: 24px 26px 30px;
     }
 
@@ -3905,13 +4118,27 @@ a.minerva-stat-card:focus-visible {
     gap: 14px;
 }
 
-.minerva-stat-icon {
+body.minerva-app .minerva-stat-icon {
+    position: relative;
     width: 54px;
     height: 54px;
     flex-basis: 54px;
+    place-items: center;
+    line-height: 0;
 }
 
-.minerva-stat-icon img { width: 31px; height: 31px; }
+body.minerva-app .minerva-stat-icon img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: 58%;
+    height: 58%;
+    margin: 0;
+    object-fit: contain;
+    object-position: center;
+    transform: translate(-50%, -50%);
+}
 .minerva-stat-card strong { font-size: 1.58rem; }
 .minerva-stat-card div > span { margin-top: 7px; font-size: .9rem; font-weight: 600; line-height: 1.25; }
 
@@ -3920,10 +4147,17 @@ a.minerva-stat-card::after {
     right: 12px;
     width: 30px;
     height: 30px;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     color: #0759d7;
-    background: #e2efff;
-    font-size: 1.1rem;
-    font-weight: 800;
+    background-color: #e2efff;
+    content: "\2192";
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1;
 }
 
 @media (max-width: 1199.98px) {
