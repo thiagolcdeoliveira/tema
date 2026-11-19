@@ -5,7 +5,7 @@
     --minerva-primary-deep: #061f4c;
     --minerva-accent: #21c688;
     --minerva-surface: #fff;
-    --minerva-canvas: #f3f8ff;
+    --minerva-canvas: #f8f9fa;
     --minerva-ink: #09214d;
     --minerva-muted: #587096;
     --minerva-line: #d8e5f7;
@@ -139,7 +139,24 @@ body.minerva-app { background: var(--minerva-canvas); }
 .minerva-sidebar-nav .minerva-sidebar-extra-link { display: flex; align-items: center; gap: 10px; }
 .minerva-sidebar-nav .minerva-sidebar-extra-link::before { display: none; }
 .minerva-sidebar-icon { display: inline-grid; width: 20px; flex: 0 0 20px; place-items: center; font-size: 1.3rem; line-height: 1; }
-.minerva-sidebar-footer a { color: var(--minerva-ink) !important; font-size: .86rem; }
+.minerva-sidebar-footer { padding-inline: 0; }
+.minerva-sidebar-footer a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 49px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 9px;
+    color: var(--minerva-ink) !important;
+    background: transparent;
+    box-shadow: none;
+    font-size: .86rem;
+    font-weight: 650;
+    line-height: 1.4;
+}
 
 // One banner component supplies the same structure and artwork everywhere.
 .minerva-municipal-hero {
@@ -906,16 +923,12 @@ body#page-badges-mybadges #id_clearsearch {
     background: #f3f8ff;
     box-shadow: none;
 }
-body#page-user-contactsitesupport .minerva-sidebar-footer a.active { color: var(--minerva-primary); font-weight: 800; }
 body:is(#page-user-contactsitesupport, #page-theme-minerva-validate) .minerva-sidebar-nav .nav-item:first-child .nav-link.active {
     color: var(--minerva-ink) !important;
     background: transparent;
     box-shadow: none;
 }
 body#page-user-contactsitesupport .minerva-sidebar-footer a.active {
-    display: block;
-    padding: 10px 12px;
-    border-radius: 9px;
     color: #fff !important;
     background: var(--minerva-primary);
 }

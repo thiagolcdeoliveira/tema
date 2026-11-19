@@ -3,6 +3,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['lessbadgedetails'] = 'Less details';
+
 $string['pluginname'] = 'Minerva';
 $string['choosereadme'] = 'Minerva is a custom child theme based on Boost.';
 $string['configtitle'] = 'Minerva';
@@ -89,7 +91,14 @@ $string['issuedbadges'] = 'Issued badges';
 $string['completedcoursecount'] = 'Completed courses';
 $string['enrolledcoursecount'] = 'Enrolled courses';
 $string['myissuedbadges'] = 'My verifiable achievements';
-$string['badgepdfnote'] = 'This installation issues Moodle badges. PDF certificates are not enabled.';
+$string['badgepdfnote'] = 'This section verifies Moodle badges. PDF certificates have their own verification code and page.';
+$string['pdfcertificates'] = 'PDF certificates';
+$string['pdfcertificateshelp'] = 'Open the course certificate to issue or download your PDF. Each issued certificate has a verification code.';
+$string['pdfnotissued'] = 'Not issued yet';
+$string['pdfvalidationcode'] = 'Certificate code';
+$string['verifypdfcertificate'] = 'Verify certificate';
+$string['openpdfcertificate'] = 'Open certificate';
+$string['nopdfcertificates'] = 'Your certificates will appear here when they become available in courses you are enrolled in.';
 $string['nobadgesissued'] = 'No badges issued yet';
 $string['nobadgeshelp'] = 'When an achievement is issued, it will appear here with its date and validation code.';
 $string['nativebadgemanagement'] = 'Moodle badge search and management';

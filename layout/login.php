@@ -3,13 +3,12 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$minervapreviouslanguage = force_current_language('pt_br');
-
 $passwordrecovery = $PAGE->url->get_path() === '/login/forgot_password.php';
 $bodyattributes = $OUTPUT->body_attributes($passwordrecovery ?
     ['minerva-login-body', 'minerva-password-recovery'] : ['minerva-login-body']);
 
 $templatecontext = [
+    'loginlanguagemenu' => (new \core\output\language_menu($PAGE))->export_for_action_menu($OUTPUT),
     'sitename' => format_string($SITE->shortname, true, [
         'context' => context_course::instance(SITEID),
         'escape' => false,
@@ -19,8 +18,4 @@ $templatecontext = [
     'passwordrecovery' => $passwordrecovery,
 ];
 
-try {
-    echo $OUTPUT->render_from_template('theme_minerva/login', $templatecontext);
-} finally {
-    force_current_language($minervapreviouslanguage);
-}
+echo $OUTPUT->render_from_template('theme_minerva/login', $templatecontext);

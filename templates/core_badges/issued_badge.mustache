@@ -1,0 +1,315 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template core_badges/issued_badge
+
+    Display an issued badge.
+
+    Context variables required for this template:
+    * coursefullname - Course name (only available if it's a course badge).
+    * sitefullname - Site name (only available if it's a site badge).
+    * badgeimage - Badge image.
+    * expireddate - Date (in the past) when the badge expired. If expiredate is defined, this field will be empty [optional].
+    * expireddateformatted - Formatted expired date [optional].
+    * expiredate - Date (in the future) when the badge will expire. If expireddate is defined, this field will be empty [optional].
+    * badgename - Badge name.
+    * badgedescription - Badge description.
+    * badgeissuedon - Date where the badge was issued on by the user [optional].
+    * recipientname - User awarded with the badge [optional].
+    * recipientnotification.message - Message to be displayed if there is some issue with the recipient [optional].
+    * criteria - HTML code with the criteria to display.
+    * issuedby - Badge issuer.
+    * issuedbyemailobfuscated - Badge issuer email link obfuscated.
+    * hasotherfields - Wheter the badge has other fields or not.
+    * language - Badge language [optional].
+    * version - Badge version [optional].
+    * imagecaption - Badge image caption [optional].
+    * endorsement - Badge endorsement data, with id, badgeid, issuername... [optional].
+    * hasrelatedbadges - Whether the badge has related badges or not.
+    * relatedbadges - Array of related badges (if hasrelatedbadges is set to true).
+    * hasalignments - Whether the badge has alignments or not.
+    * alignments - Array of alignments (if hasalignments is set to true).
+    * hostedurl - The URL where the badge is hosted [optional].
+
+    Example context (json):
+    {
+        "coursefullname": "Learn Moodle 3.11 Basics",
+        "badgeimage": "https://moodlesite/pluginfile/badges/123.jpg",
+        "expiredate": 1656972000,
+        "badgename": "Lean Moodle 3.11 Basics helper",
+        "badgedescription":"This badge is awarded to people who have provided outstanding support to other participants in the MOOC",
+        "badgeissuedon": 1625491897,
+        "recipientname": "Judit Cortes",
+        "recipientnotification": {
+            "message": "This user cannot be verified as a recipient of this badge."
+        },
+        "criteria": "Complete <strong>ALL</strong> of the listed requirements.<ul><li>This badge has to be awarded by a user with the following role:<ul><li>Teacher</li></ul></li><li>The following activity has to be completed:<ul><li><strong>View video</strong></li></ul></li><li>The following badge has to be earned:<ul><li><strong>Lean Moodle 3.11 Basics participant</strong></li></ul></li></ul>",
+        "issuedby": "Moodle HQ",
+        "issuedbyemailobfuscated": "<a href=\"mailto:xxxxx\">Moodle HQ</a>",
+        "hasotherfields": true,
+        "language": "English",
+        "version": "1.0beta",
+        "imagecaption": "This is a nice picture from my cat",
+        "endorsement": {
+            "id": "2",
+            "badgeid": "13",
+            "issuername": "Endorsement",
+            "issuerurl": "http://endorsement.cat",
+            "issueremail": "<a href=\"mailto:xxxx\">endorsement@moodle.invalid</a>",
+            "claimid": "http://claim.cat",
+            "claimcomment": "This is an endorsement comment.",
+            "dateissued": "1625491680"
+        },
+        "hasrelatedbadges": true,
+        "relatedbadges": [
+            {
+                "id": "12",
+                "name": "Lean Moodle 3.11 Basics participant",
+                "version": "",
+                "language": "en",
+                "type": "2",
+                "url": "http://xxxxx/badges/overview.php?id=12"
+            }
+        ],
+        "hasalignments": true,
+        "alignments": [
+            {
+                "id": "3",
+                "badgeid": "13",
+                "targetname": "Skill 1",
+                "targeturl": "http://skill1.cat",
+                "targetdescription": "This is the description for \"Skill 1\"",
+                "targetframework": "Framework name",
+                "targetcode": "S001"
+            },
+            {
+                "id": "2",
+                "badgeid": "13",
+                "targetname": "Alignment1",
+                "targeturl": "http://alignment1.cat",
+                "targetdescription": "This is the description for alignament1",
+                "targetframework": "Framework name",
+                "targetcode": "A1001"
+            }
+        ],
+        "hostedurl": "http://externalbackpack/badge?id=ABC"
+    }
+}}
+
+<div id="badge" class="minerva-issued-badge">
+<div class="minerva-issued-layout">
+    <div id="badge-image-col" class="minerva-issued-artwork">
+        <img src="{{badgeimage}}" alt="{{#imagecaption}}{{imagecaption}}{{/imagecaption}}{{^imagecaption}}{{badgename}}{{/imagecaption}}" width="300" class="minerva-issued-image"/>
+        {{#expireddateformatted}}
+            <span class="expireimage">
+                {{# pix }} i/expired, core, {{# str }} expireddate, badges, {{expireddateformatted}} {{/ str }}{{/ pix }}
+            </span>
+        {{/expireddateformatted}}
+        {{#downloadurl}}
+            <form action="{{downloadurl}}" method="post" id="downloadbadgeform">
+                <button type="submit" class="btn btn-primary w-100">{{#str}}download{{/str}}</button>
+            </form>
+        {{/downloadurl}}
+        {{#addtobackpackurl}}
+            <form action="{{addtobackpackurl}}" method="post" id="addtobackpackform">
+                <button type="submit" class="btn btn-secondary w-100">{{#str}}addtobackpack, badges{{/str}}</button>
+            </form>
+        {{/addtobackpackurl}}
+    </div>
+
+    <div id="badge-details-col" class="minerva-issued-details">
+        <section class="minerva-issued-panel" aria-labelledby="minerva-issued-title">
+        <h2 id="minerva-issued-title" class="minerva-issued-title">{{badgename}}</h2>
+        {{#recipientnotification}}
+            {{> core/notification_warning}}
+        {{/recipientnotification}}
+        <dl class="minerva-issued-facts">
+            {{#recipientname}}
+            <dt>{{#str}}recipient, core_badges{{/str}}</dt>
+            <dd id="badge-awardedto">{{recipientname}}</dd>
+            {{/recipientname}}
+            {{#badgeissuedon}}
+            <dt>{{#str}}validationissued, theme_minerva{{/str}}</dt>
+            <dd>{{#userdate}}{{badgeissuedon}}, {{#str}}strftimedatetime, langconfig{{/str}}{{/userdate}}</dd>
+            {{/badgeissuedon}}
+            {{#issuedby}}
+            <dt>{{#str}}issuerdetails, core_badges{{/str}}</dt>
+            <dd>{{#issuedbyemailobfuscated}}{{{issuedbyemailobfuscated}}}{{/issuedbyemailobfuscated}}{{^issuedbyemailobfuscated}}{{issuedby}}{{/issuedbyemailobfuscated}}</dd>
+            {{/issuedby}}
+            {{#expiredate}}
+            <dt>{{#str}}expirydate, core_badges{{/str}}</dt>
+            <dd>{{#userdate}}{{expiredate}}, {{#str}}strftimedatetime, langconfig{{/str}}{{/userdate}}</dd>
+            {{/expiredate}}
+            {{#expireddate}}
+            <dt>{{#str}}expired, core_badges{{/str}}</dt>
+            <dd>{{#userdate}}{{expireddate}}, {{#str}}strftimedatetime, langconfig{{/str}}{{/userdate}}</dd>
+            {{/expireddate}}
+            {{#coursefullname}}
+            <dt>{{#str}}course{{/str}}</dt><dd>{{coursefullname}}</dd>
+            {{/coursefullname}}
+            {{#hostedurl}}
+            <dt>{{#str}}hostedurl, core_badges{{/str}}</dt>
+            <dd><a href="{{.}}" target="_blank" rel="noopener" aria-label="{{#str}}hostedurldescription, core_badges{{/str}}">{{.}}</a></dd>
+            {{/hostedurl}}
+        </dl>
+        </section>
+
+        <section class="minerva-issued-panel" aria-labelledby="minerva-issued-description">
+            <h3 id="minerva-issued-description">{{#str}}description, core_badges{{/str}}</h3>
+            <div class="minerva-issued-description">{{{badgedescription}}}</div>
+            {{#badgetag}}{{> core_tag/taglist}}{{/badgetag}}
+        </section>
+
+        <section id="badge-criteria" class="minerva-issued-panel" aria-labelledby="minerva-issued-criteria">
+            <h3 id="minerva-issued-criteria">{{#str}}bcriteria, core_badges{{/str}}</h3>
+            {{{criteria}}}
+        </section>
+
+        {{#hasotherfields}}
+        <div id="badge-other-fields" class="minerva-issued-panel">
+            <a data-bs-toggle="collapse" href="#collapseOtherDetails" role="button" aria-expanded="false" aria-controls="collapseOtherDetails">
+                <span class="minerva-badge-more">{{#str}}moredetails, core_badges{{/str}}</span>
+                <span class="minerva-badge-less">{{#str}}lessbadgedetails, theme_minerva{{/str}}</span>
+            </a>
+            <div class="collapse" id="collapseOtherDetails">
+                <div class="container ms-0">
+                    {{#version}}
+                        <dl>
+                            <dt>
+                                {{#str}}version, core_badges{{/str}}
+                            </dt>
+                            <dd>
+                                {{version}}
+                            </dd>
+                        </dl>
+                    {{/version}}
+
+                    {{#language}}
+                        <dl>
+                            <dt>
+                                {{#str}}language, core_badges{{/str}}
+                            </dt>
+                            <dd>
+                                {{language}}
+                            </dd>
+                        </dl>
+                    {{/language}}
+
+                    {{#imagecaption}}
+                        <dl>
+                            <dt>
+                                {{#str}}imagecaption, core_badges{{/str}}
+                            </dt>
+                            <dd>
+                                {{imagecaption}}
+                            </dd>
+                        </dl>
+                    {{/imagecaption}}
+                </div>
+
+            {{#endorsement}}
+                <h4>{{#str}}endorsement, core_badges{{/str}}</h4>
+                <div class="container ms-0">
+                    <dl>
+                        <dt>
+                            {{#str}}issuername, core_badges{{/str}}
+                        </dt>
+                        <dd>
+                            {{issuername}}
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt>
+                            {{#str}}issueremail, core_badges{{/str}}
+                        </dt>
+                        <dd>
+                            {{{issueremail}}}
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt>
+                            {{#str}}issuerurl, core_badges{{/str}}
+                        </dt>
+                        <dd>
+                            <a href="{{issuerurl}}" target="_blank">{{issuerurl}}</a>
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt>
+                            {{#str}}dateawarded, core_badges{{/str}}
+                        </dt>
+                        <dd>
+                            {{#userdate}}{{dateissued}}, {{#str}} strftimedatetime, langconfig {{/str}}{{/userdate}}
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt>
+                            {{#str}}claimid, core_badges{{/str}}
+                        </dt>
+                        <dd>
+                            <a href="{{claimid}}" target="_blank">{{claimid}}</a>
+                        </dd>
+                    </dl>
+
+                    <dl>
+                        <dt>
+                            {{#str}}claimcomment, core_badges{{/str}}
+                        </dt>
+                        <dd>
+                            {{claimcomment}}
+                        </dd>
+                    </dl>
+                </div>
+            {{/endorsement}}
+
+            {{#hasrelatedbadges}}
+                <h4>{{#str}}relatedbages, core_badges{{/str}}</h4>
+                <ul>
+            {{/hasrelatedbadges}}
+            {{#relatedbadges}}
+                <li>
+                {{#url}}<a href="{{url}}" target="_blank">{{/url}}
+                    {{name}}
+                {{#url}}</a>{{/url}}
+                </li>
+            {{/relatedbadges}}
+            {{#hasrelatedbadges}}
+                </ul>
+            {{/hasrelatedbadges}}
+
+            {{#hasalignments}}
+                <h4>{{#str}}alignment, core_badges{{/str}}</h4>
+                <ul>
+            {{/hasalignments}}
+            {{#alignments}}
+                <li>
+                    <a href="{{targeturl}}" target="_blank">{{targetname}}</a>
+                </li>
+            {{/alignments}}
+            {{#hasalignments}}
+                </ul>
+            {{/hasalignments}}
+            </div>
+        </div>
+        {{/hasotherfields}}
+    </div>
+</div>
+</div>

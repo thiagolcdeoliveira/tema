@@ -46,7 +46,7 @@ try {
                 <button type="button" data-login-theme="dark" aria-label="{{#str}}logindarkmode, theme_minerva{{/str}}" title="{{#str}}logindarkmode, theme_minerva{{/str}}"><span class="minerva-icon minerva-icon--moon" aria-hidden="true"></span></button>
                 <button type="button" data-login-theme="light" aria-label="{{#str}}loginlightmode, theme_minerva{{/str}}" title="{{#str}}loginlightmode, theme_minerva{{/str}}"><span class="minerva-icon minerva-icon--sun" aria-hidden="true"></span></button>
             </div>
-            <div class="minerva-login-language"></div>
+            <div class="minerva-login-language">{{#loginlanguagemenu}}<div class="login-languagemenu d-flex justify-content-center">{{>core/action_menu}}</div>{{/loginlanguagemenu}}</div>
         </div>
         <div id="page-content" class="minerva-login-content">
             <div id="region-main-box">
@@ -88,12 +88,6 @@ require(['theme_boost/loader'], function() {
         button.addEventListener('click', function() { setMode(button.dataset.loginTheme); });
     });
     setMode(mode);
-
-    var language = document.querySelector('.login-languagemenu');
-    var languageSlot = document.querySelector('.minerva-login-language');
-    if (language && languageSlot) {
-        languageSlot.appendChild(language);
-    }
 
 })();
 {{/js}}

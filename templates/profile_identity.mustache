@@ -1,0 +1,13 @@
+{{! @template theme_minerva/profile_identity }}
+<div class="minerva-profile-summary">
+    {{{profileavatar}}}
+    <div class="minerva-profile-identity">
+        <div class="minerva-profile-name-row">{{{profileheadings}}}{{{profilebuttons}}}</div>
+        {{#profilemetadata}}<ul class="minerva-profile-meta">{{{profilemetadata}}}</ul>{{/profilemetadata}}
+        {{#profileextra}}<ul class="minerva-profile-extra">{{{profileextra}}}</ul>{{/profileextra}}
+    </div>
+    <div class="minerva-profile-actions">
+        {{#pageheadingbutton}}<div class="minerva-profile-page-actions">{{{pageheadingbutton}}}</div>{{/pageheadingbutton}}
+        {{{profileedit}}}
+    </div>
+</div>

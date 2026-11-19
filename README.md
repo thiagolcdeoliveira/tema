@@ -22,7 +22,7 @@ As verificações e os limites da revisão estão registrados em `../dev/MINERVA
 Recursos das versões anteriores:
 
 - painel com banner de maior contraste, texto interno reposicionado e indicadores com hierarquia e setas mais visíveis;
-- interface do tema apresentada em português brasileiro sem alterar permanentemente a preferência de idioma do usuário;
+- interface do tema segue o idioma selecionado no Moodle, incluindo português brasileiro e inglês;
 
 - catálogo com banner municipal, categorias reais e cartões de curso com ação destacada;
 - relatório de notas com cabeçalho do curso, resumo de nota/progresso reais e tabela nativa preservada;

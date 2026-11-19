@@ -7,6 +7,7 @@ $code = optional_param('code', '', PARAM_ALPHANUM);
 $PAGE->set_url(new moodle_url('/theme/minerva/validate.php', $code ? ['code' => $code] : []));
 $PAGE->set_context(context_system::instance());
 $PAGE->set_pagelayout('standard');
+$PAGE->add_body_class('minerva-badge-validation-page');
 $PAGE->set_title(get_string('validationtitle', 'theme_minerva'));
 $PAGE->set_heading(get_string('validationtitle', 'theme_minerva'));
 

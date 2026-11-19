@@ -3,11 +3,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-// This municipal theme is presented in Brazilian Portuguese even when a
-// browser or profile requests another language. Restore the preference after
-// rendering so the theme does not change the user's session permanently.
-$minervapreviouslanguage = force_current_language('pt_br');
-
 global $DB, $COURSE;
 
 require_once($CFG->libdir . '/behat/lib.php');
@@ -47,6 +42,14 @@ $forceblockdraweropen = $OUTPUT->firstview_fakeblocks();
 $secondarynavigation = false;
 $overflow = '';
 if ($PAGE->has_secondary_navigation()) {
+    // The catalogue's Category tab returns to its landing page. Individual
+    // category cards retain their native URLs and filtering.
+    if ($PAGE->pagelayout === 'coursecategory' || $PAGE->context->contextlevel === CONTEXT_COURSECAT) {
+        $categorytab = $PAGE->secondarynav->find('categorymain', navigation_node::TYPE_CONTAINER);
+        if ($categorytab) {
+            $categorytab->action = new moodle_url('/course/index.php');
+        }
+    }
     $tablistnav = $PAGE->has_tablist_secondary_navigation();
     $moremenu = new \core\navigation\output\more_menu($PAGE->secondarynav, 'nav-tabs', true, $tablistnav);
     $secondarynavigation = $moremenu->export_for_template($OUTPUT);
@@ -64,11 +67,37 @@ $regionmainsettingsmenu = $buildregionmainsettings ? $OUTPUT->region_main_settin
 $headercontent = $PAGE->activityheader->export_for_template($renderer);
 
 $pagepath = $PAGE->url->get_path();
+if ($pagepath === '/admin/settings.php' && $PAGE->url->get_param('section') === 'frontpagesettings') {
+    $extraclasses[] = 'minerva-frontpage-settings';
+    $bodyattributes = $OUTPUT->body_attributes($extraclasses);
+}
+if ($pagepath === '/mod/assign/view.php' && $headercontent) {
+    $headercontent['minervaassignment'] = true;
+}
+$isforumsettings = $pagepath !== '/mod/forum/view.php' &&
+    (strpos($pagepath, '/mod/forum/') === 0 || strpos($PAGE->pagetype, 'mod-forum-') === 0);
+$isassignmentsettings = ($pagepath === '/course/modedit.php' && strpos($PAGE->pagetype, 'mod-assign-') === 0) ||
+    $pagepath === '/mod/assign/overrides.php';
+if ($isforumsettings || $isassignmentsettings) {
+    $extraclasses[] = $isforumsettings ? 'minerva-forum-settings' : 'minerva-assignment-settings';
+    $bodyattributes = $OUTPUT->body_attributes($extraclasses);
+    if ($headercontent && empty($headercontent['completion']) &&
+            empty($headercontent['additional_items'])) {
+        $headercontent['minervaempty'] = true;
+    }
+}
 // Messaging and other Moodle pages may request the mydashboard layout. Only
 // the actual dashboard route may render the custom dashboard content.
 $ismydashboard = $PAGE->pagelayout === 'mydashboard' &&
     in_array($pagepath, ['/my/', '/my/index.php'], true);
 $iscoursecategory = $PAGE->pagelayout === 'coursecategory';
+// All category destinations, including the links under More, share the same
+// navigation surface. Use their context instead of listing individual routes.
+$iscatalogpage = $iscoursecategory || $PAGE->context->contextlevel === CONTEXT_COURSECAT;
+if ($iscatalogpage) {
+    $extraclasses[] = 'minerva-catalog-page';
+    $bodyattributes = $OUTPUT->body_attributes($extraclasses);
+}
 $iscoursecategoryroot = $iscoursecategory && !(int)$PAGE->url->get_param('categoryid');
 $catalogcourses = [];
 $catalogcategories = [];
@@ -475,7 +504,35 @@ if ($pagepath === '/badges/mybadges.php' && isloggedin() && !isguestuser()) {
             ];
         }
     }
+    $pdfenabled = \core_plugin_manager::instance()->get_plugin_info('mod_customcert');
+    $pdfrows = [];
+    if ($pdfenabled && $pdfenabled->is_enabled()) {
+        foreach (enrol_get_users_courses($USER->id, true, 'id,fullname,shortname') as $pdfcourse) {
+            $modinfo = get_fast_modinfo($pdfcourse, $USER->id);
+            foreach ($modinfo->get_instances_of('customcert') as $pdfcm) {
+                if (!$pdfcm->uservisible || !has_capability('mod/customcert:receiveissue', $pdfcm->context)) {
+                    continue;
+                }
+                $issue = $DB->get_record('customcert_issues', ['customcertid' => $pdfcm->instance,
+                    'userid' => $USER->id]);
+                $pdfrows[] = [
+                    'name' => format_string($pdfcm->name, true, ['context' => $pdfcm->context]),
+                    'course' => format_string($pdfcourse->fullname),
+                    'url' => $pdfcm->url->out(false),
+                    'issued' => (bool)$issue,
+                    'date' => $issue ? userdate($issue->timecreated,
+                        get_string('strftimedatefullshort', 'langconfig')) : '',
+                    'code' => $issue ? $issue->code : '',
+                    'validationurl' => $issue ? (new moodle_url('/mod/customcert/verify_certificate.php',
+                        ['contextid' => $pdfcm->context->id, 'code' => $issue->code]))->out(false) : '',
+                ];
+            }
+        }
+    }
     $certificateoverview = [
+        'pdfenabled' => $pdfenabled && $pdfenabled->is_enabled(),
+        'haspdfcertificates' => !empty($pdfrows),
+        'pdfcertificates' => $pdfrows,
         'issuedcount' => $issuedcount,
         'completedcount' => $completedcount,
         'enrolledcount' => $enrolledcount,
@@ -487,7 +544,50 @@ if ($pagepath === '/badges/mybadges.php' && isloggedin() && !isguestuser()) {
     ];
 }
 
+// The sidebar has destinations that are not part of Moodle's primary menu.
+// Do not inherit a broad primary selection (for example Site administration
+// on the course catalogue) when one of those destinations is open.
+$sidebaractive = [
+    'sidebarcatalogactive' => $iscatalogpage || $pagepath === '/course/search.php',
+    'sidebarbadgesactive' => strpos($pagepath, '/badges/') === 0,
+    'sidebarcalendaractive' => strpos($pagepath, '/calendar/') === 0,
+    'sidebarsupportactive' => $pagepath === '/user/contactsitesupport.php',
+    'sidebarvalidationactive' => $pagepath === '/theme/minerva/validate.php',
+];
+$sidebarprimarymenu = $primarymenu['moremenu'];
+foreach ($sidebarprimarymenu['nodearray'] ?? [] as $index => $node) {
+    $node = (array)$node;
+    if (in_array(true, $sidebaractive, true)) {
+        $node['isactive'] = false;
+    } else if (($node['key'] ?? '') === 'siteadminnode') {
+        $node['isactive'] = strpos($pagepath, '/admin/') === 0;
+    } else if (($node['key'] ?? '') === 'myhome') {
+        $node['isactive'] = in_array($pagepath, ['/my/', '/my/index.php'], true);
+    } else if (($node['key'] ?? '') === 'home') {
+        $node['isactive'] = in_array($pagepath, ['/', '/index.php'], true);
+    }
+    $sidebarprimarymenu['nodearray'][$index] = $node;
+}
+
+$initialheader = false;
+$adminsearchform = false;
+if ($pagepath === '/admin/search.php' && $secondarynavigation) {
+    $fragment = new \theme_minerva\output\html_fragment($OUTPUT->full_header());
+    $form = $fragment->first('.//form[.//input[@name="query" and not(@type="hidden")]]');
+    $header = $fragment->first('.//header[@id="page-header"]');
+    if ($form && $header) {
+        $adminsearchform = $fragment->html($form);
+        $form->parentNode->removeChild($form);
+        $header->setAttribute('class', $header->getAttribute('class') . ' minerva-admin-search-relocated');
+        $initialheader = $fragment->contents();
+    }
+}
+
 $templatecontext = [
+    'catalogtoolbar' => $pagepath === '/course/index.php' ?
+        theme_minerva_core_course_renderer::catalogue_toolbar($PAGE) : '',
+    'initialheader' => $initialheader,
+    'adminsearchform' => $adminsearchform,
     'sitename' => format_string($SITE->shortname, true, [
         'context' => context_course::instance(SITEID),
         'escape' => false,
@@ -499,7 +599,7 @@ $templatecontext = [
     'courseindexopen' => $courseindexopen,
     'blockdraweropen' => $blockdraweropen,
     'courseindex' => $courseindex,
-    'primarymoremenu' => $primarymenu['moremenu'],
+    'primarymoremenu' => $sidebarprimarymenu,
     'secondarymoremenu' => $secondarynavigation ?: false,
     'coursesectiontabs' => $coursesectiontabs,
     'hascoursesectiontabs' => !empty($coursesectiontabs),
@@ -515,6 +615,7 @@ $templatecontext = [
     'addblockbutton' => $addblockbutton,
     'ismydashboard' => $ismydashboard,
     'iscoursecategory' => $iscoursecategory,
+    'iscatalogpage' => $iscatalogpage,
     'iscoursecategoryroot' => $iscoursecategoryroot && !empty($catalogcourses),
     'catalogcourses' => $catalogcourses,
     'catalogcategories' => $catalogcategories,
@@ -523,11 +624,6 @@ $templatecontext = [
     'municipalhero' => $municipalhero,
     'pagesection' => $pagesection,
     'certificateoverview' => $certificateoverview,
-    'sidebarcatalogactive' => $iscoursecategory || $pagepath === '/course/search.php',
-    'sidebarbadgesactive' => strpos($pagepath, '/badges/') === 0,
-    'sidebarcalendaractive' => strpos($pagepath, '/calendar/') === 0,
-    'sidebarsupportactive' => $pagepath === '/user/contactsitesupport.php',
-    'sidebarvalidationactive' => $pagepath === '/theme/minerva/validate.php',
     'cataloghero' => $cataloghero,
     'dashboardhero' => $dashboardhero,
     'dashboardname' => fullname($USER),
@@ -543,9 +639,6 @@ $templatecontext = [
     'coursehelp' => $coursehelp,
     'hascoursemodules' => !empty($coursemodules),
 ];
+$templatecontext += $sidebaractive;
 
-try {
-    echo $OUTPUT->render_from_template('theme_minerva/drawers', $templatecontext);
-} finally {
-    force_current_language($minervapreviouslanguage);
-}
+echo $OUTPUT->render_from_template('theme_minerva/drawers', $templatecontext);

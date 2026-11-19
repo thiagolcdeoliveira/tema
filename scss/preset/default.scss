@@ -2775,7 +2775,7 @@ body.pagelayout-login .toggle-sensitive-btn:focus-visible {
     outline-offset: 2px;
 }
 
-.minerva-login-language .login-languagemenu a {
+.minerva-login-language .login-languagemenu .dropdown > .dropdown-toggle {
     display: inline-flex;
     min-height: 38px;
     padding: 8px 12px;
@@ -4524,7 +4524,7 @@ body.single-section-page .minerva-course-sections .course-section-header:not(:ha
 // The top-level catalogue uses real course data rather than the lazy category
 // tree's text-only previews. Keep Moodle's native search form in place.
 #page-course-index-category #region-main:has(.minerva-catalog-list) .course_category_tree,
-#page-course-index-category #region-main:has(.minerva-catalog-list) #action_bar .navitem:first-child {
+#page-course-index-category #region-main:has(.minerva-catalog-list) #action_bar .navitem:has(.urlselect) {
     display: none;
 }
 

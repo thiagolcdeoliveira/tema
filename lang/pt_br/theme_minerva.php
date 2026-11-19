@@ -3,6 +3,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+$string['lessbadgedetails'] = 'Menos detalhes';
+
 $string['pluginname'] = 'Minerva';
 $string['choosereadme'] = 'Minerva é um tema personalizado, filho do Boost.';
 $string['configtitle'] = 'Minerva';
@@ -89,7 +91,14 @@ $string['issuedbadges'] = 'Emblemas emitidos';
 $string['completedcoursecount'] = 'Cursos concluídos';
 $string['enrolledcoursecount'] = 'Cursos inscritos';
 $string['myissuedbadges'] = 'Minhas conquistas verificáveis';
-$string['badgepdfnote'] = 'Esta instalação emite emblemas Moodle. Certificados PDF não estão habilitados.';
+$string['badgepdfnote'] = 'Esta seção valida emblemas Moodle. Os certificados em PDF possuem seu próprio código e página de validação.';
+$string['pdfcertificates'] = 'Certificados em PDF';
+$string['pdfcertificateshelp'] = 'Abra o certificado do curso para emitir ou baixar seu PDF. Cada certificado emitido possui um código de validação.';
+$string['pdfnotissued'] = 'Ainda não emitido';
+$string['pdfvalidationcode'] = 'Código do certificado';
+$string['verifypdfcertificate'] = 'Validar certificado';
+$string['openpdfcertificate'] = 'Abrir certificado';
+$string['nopdfcertificates'] = 'Seus certificados aparecerão aqui quando forem liberados nos cursos em que você está inscrito.';
 $string['nobadgesissued'] = 'Nenhum emblema emitido até agora';
 $string['nobadgeshelp'] = 'Quando uma conquista for emitida, ela aparecerá aqui com data e código de validação.';
 $string['nativebadgemanagement'] = 'Pesquisa e gerenciamento de emblemas do Moodle';

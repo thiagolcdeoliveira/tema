@@ -1,0 +1,14 @@
+{{!
+    @template theme_minerva/assignment_header
+    Native assignment heading and activity information in a single card.
+}}
+<span id="maincontent" tabindex="-1"></span>
+<div class="activity-header minerva-assignment-header" data-for="page-activity-header">
+    {{#title}}<h2>{{{title}}}</h2>{{/title}}
+    {{#completion}}{{{completion}}}{{/completion}}
+</div>
+{{#additional_items}}
+    <nav aria-label="{{#str}}additionalcustomnav, core{{/str}}">
+        {{> core/url_select}}
+    </nav>
+{{/additional_items}}
