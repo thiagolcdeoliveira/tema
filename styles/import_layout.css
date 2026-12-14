@@ -1,0 +1,140 @@
+body.minerva-app#page-backup-import #region-main .tertiary-navigation {
+    width: 100%;
+    margin-inline: 0 !important;
+    padding: 0 0 20px !important;
+    box-sizing: border-box;
+}
+body.minerva-app#page-backup-import #region-main .tertiary-navigation .row,
+body.minerva-app#page-backup-import #region-main .tertiary-navigation .row > * {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-backup-import #region-main .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-backup-import .backup_progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 24px;
+    line-height: 1.8;
+}
+/* The processing indicator can still wrap the final return button. */
+body.minerva-app#page-backup-import .wibbler:has(.continuebutton) {
+    width: min(500px, 100%);
+    min-height: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none;
+}
+body.minerva-app#page-backup-import .wibbler:has(.continuebutton) > .wibble {
+    display: none;
+}
+body.minerva-app#page-backup-import .continuebutton {
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+}
+body.minerva-app#page-backup-import .continuebutton .btn {
+    min-height: 44px;
+    margin: 0;
+}
+body.minerva-app#page-backup-import .import-course-selector .backup-section {
+    margin: 0;
+    padding: 24px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: var(--minerva-surface) !important;
+    color: var(--minerva-ink);
+}
+body.minerva-app#page-backup-import .import-course-selector .backup-section > .header {
+    margin: 0 0 20px;
+    font-size: 18px;
+    line-height: 1.5;
+}
+body.minerva-app#page-backup-import .import-course-selector .detail-pair { display: block; }
+body.minerva-app#page-backup-import .import-course-selector :is(.detail-pair-label, .detail-pair-value) {
+    width: 100%;
+    max-width: none;
+    float: none;
+    padding: 0 !important;
+    margin-inline: 0;
+}
+body.minerva-app#page-backup-import .import-course-selector .detail-pair-label { margin-bottom: 12px !important; }
+body.minerva-app#page-backup-import .import-course-selector .detail-pair-label:empty { display: none; }
+body.minerva-app#page-backup-import .ics-totalresults { margin-bottom: 16px; color: var(--minerva-muted); }
+body.minerva-app#page-backup-import .ics-results {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #8aaed9 #edf3fb;
+}
+body.minerva-app#page-backup-import .ics-results table { width: 100%; margin: 0; }
+body.minerva-app#page-backup-import #region-main .ics-results table {
+    border: 0 !important;
+}
+/* The empty selection heading is a td.header; it must remain a table cell. */
+body.minerva-app#page-backup-import #region-main .ics-results thead tr > :is(th, td) {
+    display: table-cell !important;
+    border-top: 0 !important;
+    border-bottom: 1px solid var(--minerva-line) !important;
+    margin: 0 !important;
+    border-radius: 0;
+    vertical-align: middle;
+}
+body.minerva-app#page-backup-import .ics-results :is(th, td) {
+    padding: 16px;
+    vertical-align: middle;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+body.minerva-app#page-backup-import .ics-results :is(th, td):first-child { width: 48px; }
+body.minerva-app#page-backup-import .ics-results label { margin: 0; }
+body.minerva-app#page-backup-import .ics-search { margin-top: 24px; gap: 12px; }
+body.minerva-app#page-backup-import .ics-search input[type="text"] {
+    width: min(420px, 100%);
+    max-width: 100%;
+    min-height: 44px;
+}
+body.minerva-app#page-backup-import .ics-search .btn { margin: 0 !important; min-height: 44px; }
+body.minerva-app#page-backup-import .import-course-selector .backup-section > .mt-3 { margin-top: 24px !important; }
+body.minerva-app#page-backup-import .import-course-selector .backup-section > .mt-3 .detail-pair-value {
+    display: flex;
+    justify-content: flex-end;
+}
+body.minerva-app#page-backup-import .import-course-selector .backup-section > .mt-3 .btn { min-height: 44px; }
+html[data-minerva-theme="dark"] body.minerva-app#page-backup-import .ics-results thead :is(tr, th, td) {
+    background: #060f1a !important;
+    color: #e7efff;
+    border-color: var(--minerva-line);
+    --bs-table-bg: #060f1a;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-backup-import .ics-results tbody tr > :is(th, td) {
+    background: var(--minerva-surface) !important;
+    border-color: var(--minerva-line);
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-backup-import .ics-results tbody tr:hover > :is(th, td) {
+    background: #173858 !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-backup-import .ics-results { scrollbar-color: #507eaf #102a49; }
+html[data-minerva-theme="dark"] body.minerva-app#page-backup-import .mform :is(.backup-section, .grouped_settings.section_level, .grouped_settings.subsection_level) {
+    background: #060f1a !important;
+    color: var(--minerva-ink);
+    border: 0 !important;
+    border-radius: 10px;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-backup-import .mform .grouped_settings img.icon {
+    filter: brightness(0) invert(1);
+    opacity: .9;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-backup-import .mform .grouped_settings :is(i.icon, span.icon) {
+    color: #e7efff;
+}
+@media (max-width: 575.98px) {
+    body.minerva-app#page-backup-import .import-course-selector .backup-section { padding: 20px; }
+}

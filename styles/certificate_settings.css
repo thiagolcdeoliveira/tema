@@ -1,0 +1,53 @@
+body.minerva-app#page-mod-customcert-mod #region-main {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding: 28px !important;
+    border: 1px solid var(--minerva-line) !important;
+    border-radius: 12px;
+    background: var(--minerva-surface) !important;
+    box-shadow: none !important;
+}
+body.minerva-app#page-mod-customcert-mod #region-main > .activity-header {
+    background: var(--minerva-surface);
+    color: var(--minerva-ink);
+    border-color: var(--minerva-line);
+}
+body.minerva-app#page-mod-customcert-mod #region-main > [role="main"],
+body.minerva-app#page-mod-customcert-mod #region-main > div:has(> form.mform) {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+body.minerva-app#page-mod-customcert-mod #region-main .mform,
+body.minerva-app#page-mod-customcert-mod #region-main .mform > fieldset {
+    width: 100%;
+    max-width: none;
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+body.minerva-app#page-mod-customcert-mod #region-main div:has(> form.mform) > h2 {
+    float: left;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 40px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 24px;
+}
+body.minerva-app#page-mod-customcert-mod .mform .collapsible-actions {
+    min-height: 40px;
+    margin: 0 0 20px;
+}
+@media (max-width: 767px) {
+    body.minerva-app#page-mod-customcert-mod #region-main {
+        padding: 20px !important;
+    }
+}

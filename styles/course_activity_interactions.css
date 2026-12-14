@@ -1,0 +1,52 @@
+body.minerva-app #page .course-content .activity-item {
+    transition: background-color 160ms ease;
+}
+body.minerva-app #page .course-content .activity-item:focus-within {
+    outline: none !important;
+}
+body.minerva-app #page .course-content .activity-item :is(.activity-name-area a, .activityinstance > a),
+body.minerva-app #page .course-content .activity-item :is(.activity-name-area a, .activityinstance > a) * {
+    text-decoration: none !important;
+}
+body.minerva-app #page .course-content .activity-item :is(.activity-name-area a, .activityinstance > a):focus {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+body.minerva-app #page .course-content .activity-item:not(:has(.delegated-section)):has(:is(.activity-name-area a, .activityinstance > a):hover) {
+    background-color: #f0f6ff !important;
+}
+body.minerva-app #page .course-content .activity-item:not(:has(.delegated-section)):has(:is(.activity-name-area a, .activityinstance > a):active) {
+    background-color: #dfecfc !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .course-content .activity-item:not(:has(.delegated-section)):has(:is(.activity-name-area a, .activityinstance > a):hover) {
+    background-color: #122e4d !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .course-content .activity-item:not(:has(.delegated-section)):has(:is(.activity-name-area a, .activityinstance > a):active) {
+    background-color: #1a3c60 !important;
+}
+body.minerva-app #page .course-content li.modtype_customcert .activity-item:has(:is(.activity-name-area a, .activityinstance > a):hover) {
+    --minerva-certificate-group-bg: #e0edff;
+    background-color: var(--minerva-certificate-group-bg) !important;
+}
+body.minerva-app #page .course-content li.modtype_customcert .activity-item:has(:is(.activity-name-area a, .activityinstance > a):active) {
+    --minerva-certificate-group-bg: #cbdffd;
+    background-color: var(--minerva-certificate-group-bg) !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .course-content li.modtype_customcert .activity-item:has(:is(.activity-name-area a, .activityinstance > a):hover) {
+    --minerva-certificate-group-bg: #193959;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .course-content li.modtype_customcert .activity-item:has(:is(.activity-name-area a, .activityinstance > a):active) {
+    --minerva-certificate-group-bg: #224b73;
+}
+body.minerva-app #page .course-content .activity-item .activity-availability {
+    transition: background-color 160ms ease;
+}
+body.minerva-app #page .course-content .activity-item:not(:has(.delegated-section)):has(:is(.activity-name-area a, .activityinstance > a):focus-visible) {
+    box-shadow: inset 0 0 0 2px var(--minerva-primary);
+}
+@media (prefers-reduced-motion: reduce) {
+    body.minerva-app #page .course-content :is(.activity-item, .activity-availability) {
+        transition: none;
+    }
+}

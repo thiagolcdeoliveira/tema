@@ -1,0 +1,41 @@
+body.minerva-app#page-grade-report-grader-preferences #region-main .tertiary-navigation {
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 0 0 20px !important;
+    border-bottom: 1px solid var(--minerva-line);
+}
+body.minerva-app#page-grade-report-grader-preferences .tertiary-navigation.full-width-bottom-border::before,
+body.minerva-app#page-grade-report-grader-preferences .tertiary-navigation.full-width-bottom-border::after,
+body.minerva-app#page-grade-report-grader-preferences .tertiary-navigation .navitem-divider {
+    display: none !important;
+}
+body.minerva-app#page-grade-report-grader-preferences .tertiary-navigation :is(.row, .navitem) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app#page-grade-report-grader-preferences .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0;
+}
+body.minerva-app#page-grade-report-grader-preferences #siteconfiglink {
+    float: left;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    line-height: 24px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+body.minerva-app#page-grade-report-grader-preferences #siteconfiglink a {
+    text-decoration: none !important;
+    font-weight: 700;
+}
+body.minerva-app#page-grade-report-grader-preferences #siteconfiglink + .box {
+    padding-top: 0 !important;
+    margin-top: 0;
+    clear: none;
+}
+body.minerva-app#page-grade-report-grader-preferences .mform .collapsible-actions {
+    margin: 0 0 20px;
+    min-height: 24px;
+}

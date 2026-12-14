@@ -1,0 +1,13 @@
+{{!
+    Keep the native multiselect setting's array values and empty-selection marker.
+}}
+<div id="{{id}}" class="minerva-supported-activities" role="group" aria-label="{{#str}}gradepenalty_enabledmodules, grades{{/str}}">
+    {{^readonly}}<input type="hidden" name="{{name}}[xxxxx]" value="1">{{/readonly}}
+    {{#options}}
+        <label class="minerva-supported-activity">
+            <input class="form-check-input" type="checkbox" name="{{fieldname}}[]" value="{{value}}"
+                {{#selected}}checked{{/selected}} {{#readonly}}disabled{{/readonly}}>
+            <span>{{name}}</span>
+        </label>
+    {{/options}}
+</div>

@@ -1,0 +1,107 @@
+body.minerva-app:is(.path-grade-import, .path-grade-export) #region-main .tertiary-navigation {
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 0 0 20px !important;
+    border-bottom: 1px solid var(--minerva-line);
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .tertiary-navigation.full-width-bottom-border::before,
+body.minerva-app:is(.path-grade-import, .path-grade-export) .tertiary-navigation.full-width-bottom-border::after,
+body.minerva-app:is(.path-grade-import, .path-grade-export) .tertiary-navigation .navitem-divider {
+    display: none !important;
+}
+body.minerva-app.path-grade-export #region-main .tertiary-navigation {
+    width: calc(100% - 40px);
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .tertiary-navigation :is(.row, .navitem) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .tertiary-navigation > .d-flex {
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) #region-main .mform {
+    width: 100%;
+    margin: 24px 0 0;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .mform > fieldset {
+    padding: 24px !important;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .mform .felement > fieldset {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .mform .fitem.row {
+    margin: 0 0 24px !important;
+    align-items: start;
+    row-gap: 10px;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .mform .col-form-label {
+    text-align: left;
+    padding-left: 0;
+    padding-top: 10px;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .mform .felement {
+    min-width: 0;
+    padding-right: 0;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .mform .felement > .d-flex {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .mform .form-check {
+    margin: 0;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .mform select {
+    min-height: 44px;
+    max-width: 100%;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .filepicker-filelist {
+    margin-top: 16px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) .fp-restrictions {
+    margin-top: 12px;
+    line-height: 1.7;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) #sticky-footer .fitem.row {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 auto;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) #sticky-footer .femptylabel > .col-form-label {
+    display: none !important;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) #sticky-footer .felement {
+    width: auto !important;
+    max-width: none;
+    flex: 0 0 auto;
+    padding: 0 !important;
+}
+body.minerva-app:is(.path-grade-import, .path-grade-export) #sticky-footer input[type="submit"] {
+    width: auto !important;
+    max-width: none;
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+}
+@media (max-width: 767px) {
+    body.minerva-app:is(.path-grade-import, .path-grade-export) .mform > fieldset {
+        padding: 20px !important;
+    }
+    body.minerva-app:is(.path-grade-import, .path-grade-export) .mform .felement {
+        padding-left: 0;
+    }
+}
+
+
+
+
+

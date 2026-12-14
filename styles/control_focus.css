@@ -1,0 +1,164 @@
+/* Pointer clicks do not need a white ring; keyboard navigation keeps a blue one. */
+body.minerva-app :is(button, input[type="button"], input[type="submit"], .btn, .dropdown-toggle, [role="button"], [role="combobox"]):focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+body.minerva-app :is(button, input[type="button"], input[type="submit"], .btn, .dropdown-toggle, [role="button"], [role="combobox"]):focus-visible {
+    outline: 2px solid var(--minerva-primary, #0863db) !important;
+    outline-offset: 3px;
+}
+body.minerva-app :is(.btn, .dropdown-toggle):is(:focus, :active, .show) {
+    border-color: var(--minerva-line, #294363) !important;
+}
+body.minerva-app .tertiary-navigation .dropdown-toggle {
+    border-color: transparent !important;
+}
+body.minerva-app #page .minerva-catalog-course {
+    transition: background-color 160ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+body.minerva-app #page .minerva-catalog-course:focus-within {
+    outline: none !important;
+}
+body.minerva-app #page .minerva-catalog-course a,
+body.minerva-app #page .minerva-catalog-course a * {
+    text-decoration: none !important;
+}
+body.minerva-app #page .minerva-catalog-course a:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+body.minerva-app #page .minerva-catalog-course h2 a:focus {
+    background: transparent !important;
+}
+body.minerva-app #page .minerva-catalog-course :is(h2 a, p) {
+    transition: color 160ms ease;
+}
+body.minerva-app #page .minerva-catalog-course:hover {
+    background-color: #f0f6ff !important;
+}
+body.minerva-app #page .minerva-catalog-course:has(a:active) {
+    background-color: #dfecfc !important;
+}
+body.minerva-app #page .minerva-catalog-course:hover h2 a {
+    color: #245d9a !important;
+}
+body.minerva-app #page .minerva-catalog-course:has(a:active) h2 a {
+    color: #3977bf !important;
+}
+body.minerva-app #page .minerva-catalog-course:has(a:active) p {
+    color: #567ba6;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .minerva-catalog-course:hover {
+    background-color: #122e4d !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .minerva-catalog-course:has(a:active) {
+    background-color: #1a3c60 !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .minerva-catalog-course:hover h2 a {
+    color: #9fccff !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .minerva-catalog-course:has(a:active) h2 a {
+    color: #c5e0ff !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app #page .minerva-catalog-course:has(a:active) p {
+    color: #e4efff;
+}
+body.minerva-app #page .minerva-catalog-course:has(a:focus-visible) {
+    box-shadow: inset 0 0 0 2px var(--minerva-primary);
+}
+body.minerva-app #page :is(.minerva-course-meta, .minerva-course-progress-card) > a:focus {
+    outline: none;
+    box-shadow: none;
+    background-color: #0863db;
+}
+body.minerva-app #page :is(.minerva-course-meta, .minerva-course-progress-card) > a:focus-visible {
+    outline: 2px solid var(--minerva-primary);
+    outline-offset: 3px;
+}
+body.minerva-app .activity-navigation :is(.float-start, .float-end) > a.btn {
+    border-color: transparent !important;
+    background: transparent !important;
+    transition: color 160ms ease;
+}
+body.minerva-app .activity-navigation :is(.float-start, .float-end) > a.btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+body.minerva-app .activity-navigation :is(.float-start, .float-end) > a.btn:active {
+    color: #438beb !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app .activity-navigation :is(.float-start, .float-end) > a.btn:active {
+    color: #bedcff !important;
+}
+body.minerva-app .activity-navigation :is(.float-start, .float-end) > a.btn:focus-visible {
+    outline: 2px solid var(--minerva-primary, #0863db) !important;
+    outline-offset: 2px;
+}
+body.minerva-app .secondary-navigation .nav-link {
+    transition: background-color 160ms ease, color 160ms ease;
+}
+body.minerva-app .secondary-navigation .nav-link:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border-top-color: transparent !important;
+    border-inline-color: transparent !important;
+    background-color: transparent !important;
+}
+body.minerva-app .secondary-navigation .nav-link:not(.active):focus {
+    border-bottom-color: transparent !important;
+}
+body.minerva-app .secondary-navigation .nav-link:hover {
+    background-color: #eaf3ff !important;
+}
+body.minerva-app .secondary-navigation .nav-link:active {
+    background-color: #dbeaff !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app .secondary-navigation .nav-link:hover {
+    background-color: #153459 !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app .secondary-navigation .nav-link:active {
+    background-color: #1b4169 !important;
+}
+body.minerva-app .secondary-navigation .nav-link:focus-visible {
+    outline: none !important;
+    box-shadow: inset 0 0 0 2px var(--minerva-primary, #0863db) !important;
+}
+body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a) {
+    transition: background-color 160ms ease, color 160ms ease;
+}
+body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a):focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a):hover {
+    background-color: #eaf3ff !important;
+}
+body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a):active {
+    background-color: #dbeaff !important;
+}
+body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a).active:hover {
+    background-color: #1675ed !important;
+}
+body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a).active:active {
+    background-color: #3186ef !important;
+}
+/* Keep keyboard focus inside the link so the sidebar cannot clip it. */
+body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a):focus-visible {
+    outline: none !important;
+    box-shadow: inset 0 0 0 2px var(--minerva-primary, #0863db) !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a):not(.active):hover {
+    background-color: #153459 !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a):not(.active):active {
+    background-color: #1b4169 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.minerva-app #page .minerva-catalog-course,
+    body.minerva-app #page .minerva-catalog-course :is(h2 a, p),
+    body.minerva-app .activity-navigation :is(.float-start, .float-end) > a.btn,
+    body.minerva-app .secondary-navigation .nav-link,
+    body.minerva-app :is(.minerva-sidebar-nav .nav-link, .minerva-sidebar-footer a) {
+        transition: none;
+    }
+}

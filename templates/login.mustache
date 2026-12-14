@@ -7,7 +7,7 @@
 {{> theme_boost/head }}
 <script>
 try {
-    document.documentElement.dataset.minervaLoginTheme = localStorage.getItem('minerva-login-theme') || 'dark';
+    document.documentElement.dataset.minervaLoginTheme = localStorage.getItem('minerva-theme') || localStorage.getItem('minerva-login-theme') || 'dark';
 } catch (e) {
     document.documentElement.dataset.minervaLoginTheme = 'dark';
 }
@@ -82,7 +82,10 @@ require(['theme_boost/loader'], function() {
         buttons.forEach(function(button) {
             button.setAttribute('aria-pressed', button.dataset.loginTheme === mode ? 'true' : 'false');
         });
-        try { localStorage.setItem('minerva-login-theme', mode); } catch (e) { /* Storage may be disabled. */ }
+        try {
+            localStorage.setItem('minerva-login-theme', mode);
+            localStorage.setItem('minerva-theme', mode);
+        } catch (e) { /* Storage may be disabled. */ }
     }
     buttons.forEach(function(button) {
         button.addEventListener('click', function() { setMode(button.dataset.loginTheme); });

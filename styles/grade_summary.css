@@ -1,0 +1,18 @@
+body.minerva-app.path-grade-report-summary #region-main .tertiary-navigation {
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 0 0 20px !important;
+    border-bottom: 1px solid var(--minerva-line);
+}
+body.minerva-app.path-grade-report-summary .tertiary-navigation.full-width-bottom-border::before,
+body.minerva-app.path-grade-report-summary .tertiary-navigation.full-width-bottom-border::after,
+body.minerva-app.path-grade-report-summary .tertiary-navigation .navitem-divider {
+    display: none !important;
+}
+body.minerva-app.path-grade-report-summary .tertiary-navigation :is(.row, .navitem) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app.path-grade-report-summary .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0;
+}

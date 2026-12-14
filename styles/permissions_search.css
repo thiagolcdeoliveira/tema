@@ -1,0 +1,24 @@
+body.minerva-app .minerva-placeholder-label {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+body.minerva-app:is(#page-admin-roles-permissions, #page-admin-roles-check) :is(#permissionscapabilitysearch, #reportuser_searchtext) {
+    margin-inline: 0 !important;
+}
+body.minerva-app:is(#page-admin-roles-permissions, #page-admin-roles-check) :is(#permissionscapabilitysearch, #reportuser_searchtext)::placeholder {
+    color: var(--minerva-muted);
+    opacity: .75;
+    font-weight: 400;
+}
+body.minerva-app#page-admin-roles-permissions .capabilitysearchui,
+body.minerva-app#page-admin-roles-check #reportuser_wrapper > .d-flex {
+    justify-content: flex-start;
+    margin-inline: 0 !important;
+}

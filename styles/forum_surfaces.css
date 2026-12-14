@@ -1,0 +1,17 @@
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-forum-view #region-main > .activity-header {
+    background: var(--minerva-surface) !important;
+    color: var(--minerva-ink);
+    border-color: var(--minerva-line);
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-forum-view #region-main .activity-header :is(.activity-information, .activity-details, .activity-description, .generalbox, .no-overflow) {
+    background: transparent !important;
+    color: inherit;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-forum-subscribers #region-main table thead :is(tr, th, td) {
+    background: #060f1a !important;
+    color: var(--minerva-ink) !important;
+    border-color: var(--minerva-line);
+    --bs-table-bg: #060f1a;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}

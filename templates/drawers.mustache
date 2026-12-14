@@ -1,6 +1,12 @@
 {{! @template theme_minerva/drawers }}
 {{> theme_boost/head }}
 <script>
+try {
+    document.documentElement.dataset.minervaTheme = localStorage.getItem('minerva-theme') === 'dark' ? 'dark' : 'light';
+} catch (e) {
+    document.documentElement.dataset.minervaTheme = 'light';
+}
+document.documentElement.dataset.bsTheme = document.documentElement.dataset.minervaTheme;
 document.documentElement.dataset.minervaSidebarSection =
     {{#ismydashboard}}window.location.hash === '#minerva-tracks' ? 'tracks' : ''{{/ismydashboard}}{{^ismydashboard}}''{{/ismydashboard}};
 </script>
@@ -74,11 +80,68 @@ document.documentElement.dataset.minervaSidebarSection =
     <button class="minerva-menu-toggle d-lg-none" type="button" aria-controls="minerva-app-navigation" aria-expanded="false" aria-label="Abrir menu Minerva"><span class="minerva-icon minerva-icon--menu" aria-hidden="true"></span></button>
     <button class="minerva-menu-backdrop d-lg-none" type="button" tabindex="-1" aria-label="Fechar menu Minerva"></button>
 
-    <form class="minerva-top-search d-none d-lg-flex" action="{{config.wwwroot}}/course/search.php" method="get">
-        <span class="minerva-icon minerva-icon--search" aria-hidden="true"></span>
-        <input type="search" name="q" placeholder="{{#str}}searchplaceholder, theme_minerva{{/str}}" aria-label="{{#str}}searchcourses{{/str}}">
-    </form>
-    {{> theme_boost/navbar }}
+    {{> theme_minerva/navbar }}
+    <script>
+    (function() {
+        var buttons = document.querySelectorAll('.minerva-appearance-toggle [data-minerva-theme]');
+        function syncEditor(frame) {
+            try {
+                var doc = frame.contentDocument;
+                if (!doc || !doc.head) { return; }
+                doc.documentElement.dataset.minervaEditorTheme = document.documentElement.dataset.minervaTheme;
+                doc.documentElement.dataset.bsTheme = document.documentElement.dataset.minervaTheme;
+                if (!doc.getElementById('minerva-editor-appearance')) {
+                    var style = doc.createElement('style');
+                    style.id = 'minerva-editor-appearance';
+                    style.textContent = 'html[data-minerva-editor-theme="dark"] body {background:#102a49!important;color:#e7efff!important;color-scheme:dark}' +
+                        'html[data-minerva-editor-theme="dark"] a {color:#80baff!important}' +
+                        'html[data-minerva-editor-theme="dark"] td,html[data-minerva-editor-theme="dark"] th {border-color:#6581a5}' +
+                        'html[data-minerva-editor-theme="light"],html[data-minerva-editor-theme="light"] body {background:#fff!important;color:#09254a!important;color-scheme:light}' +
+                        'html[data-minerva-editor-theme="light"] a {color:#0863db!important}';
+                    doc.head.appendChild(style);
+                }
+            } catch (e) { /* Embedded content on other origins keeps its own appearance. */ }
+        }
+        function syncEditors() {
+            document.querySelectorAll('.tox-tinymce, .tox-silver-sink').forEach(function(container) {
+                container.dataset.bsTheme = document.documentElement.dataset.minervaTheme;
+            });
+            document.querySelectorAll('.tox-edit-area__iframe').forEach(syncEditor);
+        }
+        function setAppearance(value, save) {
+            var mode = value === 'dark' ? 'dark' : 'light';
+            document.documentElement.dataset.minervaTheme = mode;
+            document.documentElement.dataset.bsTheme = mode;
+            buttons.forEach(function(button) {
+                button.setAttribute('aria-pressed', button.dataset.minervaTheme === mode ? 'true' : 'false');
+            });
+            syncEditors();
+            if (save) {
+                try {
+                    localStorage.setItem('minerva-theme', mode);
+                    localStorage.setItem('minerva-login-theme', mode);
+                } catch (e) { /* The current page still switches with storage disabled. */ }
+            }
+        }
+        buttons.forEach(function(button) {
+            button.addEventListener('click', function() { setAppearance(button.dataset.minervaTheme, true); });
+        });
+        window.addEventListener('storage', function(event) {
+            if (event.key === 'minerva-theme') { setAppearance(event.newValue, false); }
+        });
+        document.addEventListener('load', function(event) {
+            if (event.target.matches && event.target.matches('.tox-edit-area__iframe')) { syncEditor(event.target); }
+        }, true);
+        new MutationObserver(function(changes) {
+            if (changes.some(function(change) {
+                return Array.from(change.addedNodes).some(function(node) {
+                    return node.nodeType === 1 && (node.matches('.tox-edit-area__iframe') || node.querySelector('.tox-edit-area__iframe'));
+                });
+            })) { syncEditors(); }
+        }).observe(document.body, {childList: true, subtree: true});
+        setAppearance(document.documentElement.dataset.minervaTheme, false);
+    }());
+    </script>
     {{#courseindex}}
         {{< theme_boost/drawer }}
             {{$id}}theme_boost-drawers-courseindex{{/id}}
@@ -137,12 +200,12 @@ document.documentElement.dataset.minervaSidebarSection =
                     <section class="minerva-course-hero">
                         <img class="minerva-course-hero-image" src="{{imageurl}}" alt="">
                         <div class="minerva-course-hero-copy">
-                            <span>{{category}}</span>
+                            <div class="minerva-course-category"><small>{{#str}}category{{/str}}</small><strong>{{category}}</strong></div>
                             <h1>{{name}}</h1>
                             <p>{{summary}}</p>
                             <div class="minerva-course-facts">
-                                <span><i class="minerva-icon minerva-icon--book" aria-hidden="true"></i> {{activities}} {{#str}}courseactivities, theme_minerva{{/str}}</span>
-                                <span><i class="minerva-icon minerva-icon--grid" aria-hidden="true"></i> {{modules}} {{#str}}coursemodules, theme_minerva{{/str}}</span>
+                                <div class="minerva-course-fact"><i class="minerva-icon minerva-icon--book" aria-hidden="true"></i><div><strong>{{activities}}</strong><small>{{#str}}courseactivities, theme_minerva{{/str}}</small></div></div>
+                                <div class="minerva-course-fact"><i class="minerva-icon minerva-icon--grid" aria-hidden="true"></i><div><strong>{{modules}}</strong><small>{{#str}}coursemodules, theme_minerva{{/str}}</small></div></div>
                             </div>
                         </div>
                         <aside class="minerva-course-progress-card">
@@ -154,17 +217,28 @@ document.documentElement.dataset.minervaSidebarSection =
                     </section>
                 {{/coursehero}}
             {{/iscoursepage}}
-            {{#secondarymoremenu}}<div class="secondary-navigation d-print-none{{#adminsearchform}} minerva-admin-navigation{{/adminsearchform}}{{#catalogtoolbar}} minerva-catalog-navigation{{/catalogtoolbar}}">{{> core/moremenu}}{{#adminsearchform}}<div class="minerva-admin-search">{{{adminsearchform}}}</div>{{/adminsearchform}}{{#catalogtoolbar}}{{{catalogtoolbar}}}{{/catalogtoolbar}}</div>{{/secondarymoremenu}}
+            {{#secondarymoremenu}}
+                <div class="secondary-navigation d-print-none{{#adminsearchform}} minerva-admin-navigation{{/adminsearchform}}{{#catalogtoolbar}} minerva-catalog-navigation{{/catalogtoolbar}}{{#coursebulkaction}} minerva-course-menu{{/coursebulkaction}}">
+                    {{> core/moremenu}}
+                    {{#adminsearchform}}<div class="minerva-admin-search">{{{adminsearchform}}}</div>{{/adminsearchform}}
+                    {{#catalogtoolbar}}{{{catalogtoolbar}}}{{/catalogtoolbar}}
+                    {{{coursebulkaction}}}
+                </div>
+            {{/secondarymoremenu}}
             {{^secondarymoremenu}}{{#catalogtoolbar}}{{{catalogtoolbar}}}{{/catalogtoolbar}}{{/secondarymoremenu}}
             {{#hascoursesectiontabs}}
-                <nav class="secondary-navigation minerva-section-tabs d-print-none" aria-label="{{#str}}coursenavigation, theme_minerva{{/str}}">
+                <nav class="secondary-navigation minerva-section-tabs d-print-none{{#coursebulkaction}} minerva-course-menu{{/coursebulkaction}}" aria-label="{{#str}}coursenavigation, theme_minerva{{/str}}">
                     <ul class="nav nav-tabs">
                         {{#coursesectiontabs}}
                             <li class="nav-item"><a class="nav-link {{#active}}active{{/active}}" href="{{url}}" {{#active}}aria-current="page"{{/active}}>{{label}}</a></li>
                         {{/coursesectiontabs}}
                     </ul>
+                    {{{coursebulkaction}}}
                 </nav>
             {{/hascoursesectiontabs}}
+            {{^secondarymoremenu}}{{^hascoursesectiontabs}}{{#coursebulkaction}}
+                <div class="secondary-navigation minerva-course-menu d-print-none">{{{coursebulkaction}}}</div>
+            {{/coursebulkaction}}{{/hascoursesectiontabs}}{{/secondarymoremenu}}
             {{#pagesection}}<header class="minerva-page-section-heading"><div><h2>{{title}}</h2><p>{{description}}</p></div>{{#sidebarbadgesactive}}<a class="btn btn-outline-primary" href="{{config.wwwroot}}/theme/minerva/validate.php">{{#str}}validationtitle, theme_minerva{{/str}} &rarr;</a>{{/sidebarbadgesactive}}</header>{{/pagesection}}
             <div id="page-content" class="pb-3 d-print-block">
                 <div id="region-main-box">
@@ -246,7 +320,7 @@ document.documentElement.dataset.minervaSidebarSection =
                                             <h2>{{#str}}coursemodules, theme_minerva{{/str}}</h2>
                                             <nav>
                                                 {{#coursemodules}}
-                                                    <a href="{{url}}" class="{{#active}}active{{/active}}">
+                                                    <a href="{{url}}" class="{{#active}}active{{/active}}" {{#active}}aria-current="page"{{/active}}>
                                                         <span class="minerva-module-number">{{number}}</span>
                                                         <span class="minerva-module-label"><strong>{{name}}</strong><small>{{activitycount}} {{activitylabel}}</small></span>
                                                         <span aria-hidden="true">&rsaquo;</span>
@@ -255,8 +329,12 @@ document.documentElement.dataset.minervaSidebarSection =
                                             </nav>
                                         </aside>
                                     {{/hascoursemodules}}
-                                    <div class="minerva-course-sections">
-                                        {{#activecoursemodulename}}<h2 class="minerva-current-module-title">{{activecoursemodulename}}</h2>{{/activecoursemodulename}}
+                                    <div class="minerva-course-sections" data-collapse-title="{{#str}}coursecollapsealltitle, theme_minerva{{/str}}" data-expand-title="{{#str}}courseexpandalltitle, theme_minerva{{/str}}">
+                                        {{#hascourseheaderactions}}
+                                            <div class="d-flex flex-wrap justify-content-end gap-2 mb-2 d-print-none">
+                                                {{#courseheaderactions}}{{{.}}}{{/courseheaderactions}}
+                                            </div>
+                                        {{/hascourseheaderactions}}
                                         {{{output.main_content}}}
                                     </div>
                                     <aside class="minerva-course-side">
@@ -273,6 +351,9 @@ document.documentElement.dataset.minervaSidebarSection =
                                             <span class="minerva-course-help-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--support"></i></span>
                                             <div><h2>{{#str}}courseneedhelp, theme_minerva{{/str}}</h2><p>{{#str}}coursehelpdescription, theme_minerva{{/str}}</p><a href="{{coursehelp.url}}">{{coursehelp.action}} &rarr;</a></div>
                                         </section>
+                                        {{#courseedittip}}
+                                            {{> theme_minerva/course_edit_tip}}
+                                        {{/courseedittip}}
                                     </aside>
                                 </div>
                             {{/iscoursepage}}
@@ -358,6 +439,66 @@ document.documentElement.dataset.minervaSidebarSection =
 </body>
 </html>
 {{#js}}
+(function() {
+    var sections = document.querySelector('.minerva-course-sections');
+    if (!sections) { return; }
+    sections.addEventListener('click', function(event) {
+        var target = event.target;
+        if (event.defaultPrevented || target.closest('a, button, input, label, select, textarea, [role="button"], [contenteditable]')) {
+            return;
+        }
+
+        var header = target.closest('.course-section-header');
+        if (header) {
+            header.querySelector('[data-for="sectiontoggler"]')?.click();
+            return;
+        }
+
+        if (document.body.classList.contains('bulkenabled') ||
+            target.closest('summary, audio, video, [data-action], [role="link"], .dragicon, .activity.dragging')) {
+            return;
+        }
+
+        var card = target.closest('[data-region="activity-card"]');
+        var link = card?.querySelector(':scope > .activity-grid > .activity-name-area a.aalink[href]');
+        var selection = window.getSelection();
+        if (link && !(selection?.type === 'Range' && card.contains(selection.anchorNode))) {
+            link.dispatchEvent(new MouseEvent('click', event));
+        }
+    });
+
+    function updateCollapseTitle() {
+        var button = sections.querySelector('button.section-collapsemenu');
+        if (!button) { return; }
+        var list = button.closest('[id^="course-format-"]')?.querySelector('[data-for="course_sectionlist"]');
+        var togglers = list ? Array.from(list.children).filter(function(section) {
+            return section.classList.contains('course-section') && section.getClientRects().length;
+        }).map(function(section) {
+            return section.querySelector(':scope > .section-item > .course-section-header [data-for="sectiontoggler"]');
+        }).filter(Boolean) : [];
+        var hasExpanded = togglers.length ? togglers.some(function(toggler) {
+            return toggler.getAttribute('aria-expanded') === 'true';
+        }) : button.getAttribute('aria-expanded') === 'true';
+        button.classList.toggle('collapsed', !hasExpanded);
+        if (button.getAttribute('aria-expanded') !== String(hasExpanded)) {
+            button.setAttribute('aria-expanded', String(hasExpanded));
+        }
+        var label = hasExpanded ?
+            sections.dataset.collapseTitle : sections.dataset.expandTitle;
+        if (button.title !== label) { button.title = label; }
+        if (button.getAttribute('aria-label') !== label) { button.setAttribute('aria-label', label); }
+    }
+    updateCollapseTitle();
+    // Refresh before Moodle reads the action, including activation by keyboard.
+    function prepareCollapseAction(event) {
+        if (event.target.closest('button.section-collapsemenu')) { updateCollapseTitle(); }
+    }
+    sections.addEventListener('click', prepareCollapseAction, true);
+    sections.addEventListener('keydown', prepareCollapseAction, true);
+    new MutationObserver(updateCollapseTitle).observe(sections, {
+        attributes: true, attributeFilter: ['aria-expanded'], childList: true, subtree: true
+    });
+})();
 // Overflow items are nested outside Bootstrap's direct tab siblings. Keep the
 // administration selection tied to the visible pane, including after resizing.
 (function() {
@@ -406,27 +547,50 @@ document.documentElement.dataset.minervaSidebarSection =
     new MutationObserver(syncAdministrationSelection).observe(navigation, {childList: true, subtree: true});
     syncAdministrationSelection();
 }());
-// Keep the course overflow menu below its trigger on activities and grade pages.
+// Let native actions escape their horizontally scrolling table without moving
+// them out of Moodle's DOM (which would break delegated menu handlers).
 (function() {
-    if (document.body.id !== 'page-course-overview' && !document.body.classList.contains('path-grade')) { return; }
-    document.querySelectorAll('.secondary-navigation [data-bs-toggle="dropdown"]').forEach(function(toggle) {
-        toggle.setAttribute('data-bs-config', JSON.stringify({popperConfig: {
-            modifiers: [
-                {name: 'flip', enabled: false},
-                {name: 'preventOverflow', options: {mainAxis: true, altAxis: false}}
-            ]
-        }}));
-        var menu = toggle.parentElement.querySelector('.dropdown-menu');
-        if (!menu) { return; }
-        function fitMenu() {
-            menu.style.setProperty('--minerva-menu-height', Math.max(140,
-                window.innerHeight - toggle.getBoundingClientRect().bottom - 16) + 'px');
-        }
-        toggle.addEventListener('show.bs.dropdown', fitMenu);
-        window.addEventListener('resize', fitMenu);
-        fitMenu();
-    });
+    var list = document.getElementById('customfield_catlist') ||
+        (document.body.id === 'page-grade-report-grader-index' && document.querySelector('.gradeparent')) ||
+        (document.body.classList.contains('minerva-default-dashboard') && document.getElementById('block-region-content'));
+    if (!list) { return; }
+    function configureFieldMenus() {
+        list.querySelectorAll('[data-bs-toggle="dropdown"]').forEach(function(toggle) {
+            toggle.setAttribute('data-bs-config', JSON.stringify({popperConfig: {
+                strategy: 'fixed',
+                modifiers: [
+                    {name: 'preventOverflow', options: {boundary: 'viewport', rootBoundary: 'viewport', altAxis: true}},
+                    {name: 'flip', options: {boundary: 'viewport', rootBoundary: 'viewport'}}
+                ]
+            }}));
+            if (toggle.dataset.minervaFieldMenu) { return; }
+            toggle.dataset.minervaFieldMenu = 'true';
+            var menu = toggle.parentElement.querySelector('.dropdown-menu');
+            if (!menu || typeof menu.showPopover !== 'function') { return; }
+            // Keep the menu in its native DOM for Moodle's action handlers, while
+            // the browser's top layer lets it escape every scrolling ancestor.
+            toggle.addEventListener('show.bs.dropdown', function() {
+                menu.setAttribute('popover', 'manual');
+                menu.showPopover();
+            });
+            toggle.addEventListener('hidden.bs.dropdown', function() {
+                if (menu.matches(':popover-open')) { menu.hidePopover(); }
+                menu.removeAttribute('popover');
+            });
+        });
+    }
+    configureFieldMenus();
+    new MutationObserver(configureFieldMenus).observe(list, {childList: true, subtree: true});
 }());
+// Keep the course overflow menu below its trigger on activities and grade pages.
+if (document.body.id === 'page-course-overview' || document.body.classList.contains('path-grade')) {
+    document.querySelectorAll('.secondary-navigation [data-region="morebutton"] > [data-bs-toggle="dropdown"]')
+        .forEach(function(toggle) {
+            toggle.setAttribute('data-bs-config', JSON.stringify({popperConfig: {
+                modifiers: [{name: 'flip', enabled: false}]
+            }}));
+        });
+}
 M.util.js_pending('theme_boost/loader');
 require(['theme_boost/loader', 'theme_boost/drawer'], function(Loader, Drawer) {
     Drawer.init();

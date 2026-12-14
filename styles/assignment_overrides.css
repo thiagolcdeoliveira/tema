@@ -1,0 +1,78 @@
+/* User and group override listings share the same native table structure. */
+body.minerva-app#page-mod-assign-overrides #region-main .tertiary-navigation {
+    margin: 20px 0 24px;
+    padding: 0;
+}
+body.minerva-app#page-mod-assign-overrides #region-main .tertiary-navigation > .d-flex {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+body.minerva-app#page-mod-assign-overrides #region-main .tertiary-navigation :is(.btn, .form-select) {
+    min-height: 44px;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides table {
+    width: 100%;
+    margin: 0;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides :is(th, td) {
+    padding: 16px 20px;
+    vertical-align: top;
+    line-height: 1.65;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides td.colname {
+    width: 24%;
+    min-width: 200px;
+    font-weight: 600;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides td.colsetting {
+    width: 23%;
+    min-width: 180px;
+    color: var(--minerva-muted);
+    font-weight: 600;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides td.colvalue {
+    min-width: 260px;
+    overflow-wrap: anywhere;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides td.colvalue > :last-child {
+    margin-bottom: 0;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides td.colaction {
+    width: 1%;
+    min-width: 145px;
+    white-space: nowrap;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides td.colaction a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin: 0 4px 4px 0;
+    border: 1px solid var(--minerva-line);
+    border-radius: 8px;
+    text-decoration: none;
+    vertical-align: middle;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides td.colaction a .icon {
+    margin: 0;
+}
+body.minerva-app#page-mod-assign-overrides #assignoverrides td.colaction a:hover {
+    background: var(--minerva-canvas);
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-overrides #assignoverrides thead :is(th, td) {
+    background: #060f1a !important;
+    color: #e7efff;
+    border-color: var(--minerva-line);
+    --bs-table-bg: #060f1a;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-overrides #assignoverrides tbody :is(th, td) {
+    background: var(--minerva-surface) !important;
+    border-color: var(--minerva-line);
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}

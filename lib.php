@@ -18,9 +18,11 @@ function theme_minerva_get_main_scss_content(theme_config $theme): string {
     $minervapreset = $CFG->dirroot . '/theme/minerva/scss/preset/default.scss';
     $standard = $CFG->dirroot . '/theme/minerva/scss/preset/standard.scss';
     $native = $CFG->dirroot . '/theme/minerva/scss/preset/native.scss';
+    $appearance = $CFG->dirroot . '/theme/minerva/scss/preset/appearance.scss';
 
     return file_get_contents($boostpreset) . PHP_EOL . file_get_contents($minervapreset) .
-        PHP_EOL . file_get_contents($standard) . PHP_EOL . file_get_contents($native);
+        PHP_EOL . file_get_contents($standard) . PHP_EOL . file_get_contents($native) .
+        PHP_EOL . file_get_contents($appearance);
 }
 
 /**

@@ -1,0 +1,20 @@
+{{#name}}
+<section class="groupinfobox card minerva-group-details">
+    {{#pictureurl}}
+    <div class="group-image"><img class="grouppicture" src="{{{pictureurl}}}" alt="{{name}}"></div>
+    {{/pictureurl}}
+    <dl class="minerva-group-fields">
+        <div>
+            <dt>{{#str}}groupname, group{{/str}}</dt>
+            <dd class="minerva-group-name">{{{name}}}</dd>
+        </div>
+        <div>
+            <dt>{{#str}}description{{/str}}</dt>
+            <dd class="group-description">{{{description}}}</dd>
+        </div>
+    </dl>
+    {{#editurl}}
+    <div class="group-edit"><a href="{{editurl}}" aria-label="{{#str}}editgroupprofile{{/str}}" title="{{#str}}editgroupprofile{{/str}}">{{#pix}}t/edit, core, {{#str}}editgroupprofile{{/str}}{{/pix}}</a></div>
+    {{/editurl}}
+</section>
+{{/name}}

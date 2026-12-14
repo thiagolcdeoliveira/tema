@@ -1,0 +1,92 @@
+body.minerva-app#page-grade-report-overview-index #region-main {
+    padding: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+body.minerva-app#page-grade-report-overview-index .tertiary-navigation {
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 0 0 20px !important;
+}
+body.minerva-app#page-grade-report-overview-index .tertiary-navigation :is(.row, .navitem) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app#page-grade-report-overview-index .tertiary-navigation .navitem-divider {
+    display: none !important;
+}
+body.minerva-app#page-grade-report-overview-index .user-heading {
+    gap: 16px;
+    padding: 24px;
+    margin: 0 0 24px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: var(--minerva-surface);
+}
+body.minerva-app#page-grade-report-overview-index .user-heading:has(~ #graded_users_selector) {
+    margin-bottom: 0;
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+body.minerva-app#page-grade-report-overview-index .user-heading :is(h2, .h4, .d-flex) {
+    margin: 0 !important;
+    align-items: center;
+}
+body.minerva-app#page-grade-report-overview-index .user-heading h2 a {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+}
+body.minerva-app#page-grade-report-overview-index .user-heading :is(img.userpicture, .userinitials) {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+body.minerva-app#page-grade-report-overview-index .user-heading .userinitials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+body.minerva-app#page-grade-report-overview-index #graded_users_selector {
+    margin: 0 0 28px;
+    padding: 0 24px 24px;
+    border: 1px solid var(--minerva-line);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    background: var(--minerva-surface);
+}
+body.minerva-app#page-grade-report-overview-index #graded_users_selector form {
+    gap: 12px;
+    align-items: center !important;
+    margin: 0;
+}
+body.minerva-app#page-grade-report-overview-index #graded_users_selector :is(label, select) {
+    margin: 0 !important;
+}
+body.minerva-app#page-grade-report-overview-index #graded_users_selector select {
+    min-height: 44px;
+    width: min(340px, 100%);
+    max-width: 100%;
+}
+body.minerva-app#page-grade-report-overview-index #graded_users_selector ~ :is(br, p[style*="page-break-after"]) {
+    display: none;
+}
+body.minerva-app#page-grade-report-overview-index #region-main table {
+    width: 100%;
+    margin: 0;
+}
+body.minerva-app#page-grade-report-overview-index #region-main :is(th, td) {
+    padding: 16px 20px;
+    vertical-align: middle;
+    line-height: 1.6;
+}
+@media (max-width: 767.98px) {
+    body.minerva-app#page-grade-report-overview-index .user-heading { padding: 20px; }
+    body.minerva-app#page-grade-report-overview-index .user-heading h2 a { font-size: 20px; }
+    body.minerva-app#page-grade-report-overview-index #graded_users_selector { padding: 0 20px 20px; }
+}

@@ -1,0 +1,101 @@
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) #region-main .activity-details {
+    background: transparent !important;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) #region-main .activity-description p {
+    line-height: 1.7;
+    margin-bottom: 16px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .logselecform {
+    margin: 24px 0;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .logselecform > .d-flex {
+    gap: 12px !important;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .logselecform select {
+    flex: 1 1 180px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .logselecform input[type="submit"] {
+    margin-top: 16px;
+    min-height: 44px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .pagination {
+    margin-block: 24px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .reportlog {
+    width: 100%;
+    margin-bottom: 0;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .reportlog :is(th, td) {
+    padding: 16px;
+    vertical-align: top;
+    line-height: 1.6;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .reportlog .c0 {
+    min-width: 150px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .reportlog :is(.c1, .c2, .c3, .c5) {
+    min-width: 160px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .reportlog .c6 {
+    min-width: 300px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) :is(.minerva-native-table-scroll, .table-responsive, .no-overflow) {
+    scrollbar-width: thin;
+    scrollbar-color: #8aaed9 #edf3fb;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .reportlog thead :is(th, td) {
+    color: #e7efff;
+    background: #060f1a !important;
+    border-color: var(--minerva-line);
+    --bs-table-bg: #060f1a;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .reportlog tbody tr:hover > :is(th, td) {
+    background: #173858 !important;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) :is(.minerva-native-table-scroll, .table-responsive, .no-overflow) {
+    scrollbar-color: #507eaf #102a49;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .dataformatselector {
+    margin: 24px 0 !important;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .dataformatselector > .d-flex {
+    align-items: center !important;
+    gap: 12px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .dataformatselector :is(label, select) {
+    margin: 0 !important;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .dataformatselector select {
+    width: min(360px, 100%);
+    max-width: 100%;
+    min-height: 44px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) .dataformatselector button {
+    min-height: 44px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) :is(.minerva-native-table-scroll, .table-responsive, .no-overflow)::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) :is(.minerva-native-table-scroll, .table-responsive, .no-overflow)::-webkit-scrollbar-track {
+    background: #edf3fb;
+    border-radius: 10px;
+}
+body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) :is(.minerva-native-table-scroll, .table-responsive, .no-overflow)::-webkit-scrollbar-thumb {
+    background: #8aaed9;
+    border: 2px solid #edf3fb;
+    border-radius: 10px;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) :is(.minerva-native-table-scroll, .table-responsive, .no-overflow)::-webkit-scrollbar-track {
+    background: #102a49;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-report-log-index, #page-admin-report-log-index) :is(.minerva-native-table-scroll, .table-responsive, .no-overflow)::-webkit-scrollbar-thumb {
+    background: #507eaf;
+    border-color: #102a49;
+}

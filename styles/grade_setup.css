@@ -1,0 +1,65 @@
+body.minerva-app#page-grade-edit-tree-index #region-main .tertiary-navigation {
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 0 0 20px !important;
+    border-bottom: 1px solid var(--minerva-line);
+}
+body.minerva-app#page-grade-edit-tree-index .tertiary-navigation.full-width-bottom-border::before,
+body.minerva-app#page-grade-edit-tree-index .tertiary-navigation.full-width-bottom-border::after,
+body.minerva-app#page-grade-edit-tree-index .tertiary-navigation .navitem-divider {
+    display: none !important;
+}
+body.minerva-app#page-grade-edit-tree-index .tertiary-navigation :is(.row, .navitem) {
+    margin-block: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app#page-grade-edit-tree-index .gradetreebox {
+    padding: 0 !important;
+    margin: 0;
+    border: 0;
+    background: transparent !important;
+    box-shadow: none;
+}
+body.minerva-app#page-grade-edit-tree-index .gradetree-wrapper {
+    width: 100%;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0;
+    box-shadow: none;
+}
+body.minerva-app#page-grade-edit-tree-index .gradetree-wrapper :is(form, .table-responsive) {
+    width: 100%;
+    max-width: 100%;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-edit-tree-index #grade_edit_tree_table,
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-edit-tree-index #grade_edit_tree_table :is(tr, th, td) {
+    background: #0c203b !important;
+    color: var(--minerva-ink) !important;
+    border-color: var(--minerva-line) !important;
+    box-shadow: none;
+    --bs-table-bg: #0c203b;
+    --bs-table-accent-bg: transparent;
+    --bs-table-bg-type: transparent;
+    --bs-table-bg-state: transparent;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-edit-tree-index #grade_edit_tree_table thead :is(tr, th, td) {
+    background: #060f1a !important;
+    --bs-table-bg: #060f1a;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-edit-tree-index #grade_edit_tree_table :is(tr.category, tr.categoryitem) > :is(th, td) {
+    background: #102a49 !important;
+    --bs-table-bg: #102a49;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-edit-tree-index #grade_edit_tree_table tr.item:hover > :is(th, td) {
+    background: #193956 !important;
+    --bs-table-bg: #193956;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-edit-tree-index #grade_edit_tree_table .icon {
+    color: #bdd9fa;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-edit-tree-index #grade_edit_tree_table img.icon {
+    filter: brightness(0) invert(1);
+}
+body.minerva-app#page-grade-edit-tree-index .gradetreebox .table-responsive {
+    scrollbar-color: var(--minerva-primary) var(--minerva-surface);
+}

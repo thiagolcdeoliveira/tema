@@ -10,6 +10,12 @@ require_once($CFG->dirroot . '/course/lib.php');
 require_once($CFG->libdir . '/completionlib.php');
 require_once($CFG->libdir . '/enrollib.php');
 
+// Minerva keeps activity navigation in the page content. Do not generate
+// Moodle's additional fixed navigation footer over that content.
+if ($PAGE->cm !== null) {
+    $PAGE->set_show_navigation_footer(false);
+}
+
 $addblockbutton = $OUTPUT->addblockbutton();
 
 if (isloggedin()) {
@@ -22,7 +28,15 @@ if (isloggedin()) {
     $blockdraweropen = false;
 }
 
+$pagepath = $PAGE->url->get_path();
+$isactivitysettings = $pagepath === '/course/modedit.php';
 $extraclasses = ['uses-drawers', 'minerva-app'];
+if ($isactivitysettings) {
+    $extraclasses[] = 'minerva-activity-settings';
+}
+if ($pagepath === '/my/indexsys.php') {
+    $extraclasses[] = 'minerva-default-dashboard';
+}
 $blockshtml = $OUTPUT->blocks('side-pre');
 $hasblocks = (strpos($blockshtml, 'data-block=') !== false || !empty($addblockbutton));
 if (!$hasblocks) {
@@ -66,18 +80,40 @@ $buildregionmainsettings = !$PAGE->include_region_main_settings_in_header_action
 $regionmainsettingsmenu = $buildregionmainsettings ? $OUTPUT->region_main_settings_menu() : false;
 $headercontent = $PAGE->activityheader->export_for_template($renderer);
 
-$pagepath = $PAGE->url->get_path();
 if ($pagepath === '/admin/settings.php' && $PAGE->url->get_param('section') === 'frontpagesettings') {
     $extraclasses[] = 'minerva-frontpage-settings';
     $bodyattributes = $OUTPUT->body_attributes($extraclasses);
 }
 if ($pagepath === '/mod/assign/view.php' && $headercontent) {
     $headercontent['minervaassignment'] = true;
+    if ($PAGE->pagetype === 'mod-assign-view') {
+        foreach ($PAGE->get_header_actions() as $action) {
+            if (strpos($action, 'toggle-manual-completion') !== false) {
+                $fragment = new \theme_minerva\output\html_fragment($action);
+                $button = $fragment->first('.//button[@data-action="toggle-manual-completion"]');
+                if ($button) {
+                    $label = trim($button->textContent);
+                    $button->setAttribute('title', $label);
+                    if (!$button->hasAttribute('aria-label')) {
+                        $button->setAttribute('aria-label', $label);
+                    }
+                }
+                $headercontent['assignmentcompletion'] = $fragment->contents();
+                break;
+            }
+        }
+    }
 }
 $isforumsettings = $pagepath !== '/mod/forum/view.php' &&
     (strpos($pagepath, '/mod/forum/') === 0 || strpos($PAGE->pagetype, 'mod-forum-') === 0);
-$isassignmentsettings = ($pagepath === '/course/modedit.php' && strpos($PAGE->pagetype, 'mod-assign-') === 0) ||
-    $pagepath === '/mod/assign/overrides.php';
+$isassignmentsettings = ($isactivitysettings && strpos($PAGE->pagetype, 'mod-assign-') === 0) ||
+    in_array($pagepath, ['/mod/assign/overrides.php', '/mod/assign/overrideedit.php'], true);
+$iscertificatesettings = ($isactivitysettings && $PAGE->pagetype === 'mod-customcert-mod') ||
+    in_array($pagepath, ['/mod/customcert/edit.php', '/mod/customcert/edit_element.php', '/mod/customcert/verify_certificate.php'], true);
+if (($isactivitysettings || $iscertificatesettings) && $headercontent && empty($headercontent['completion']) &&
+        empty($headercontent['additional_items']) && empty($headercontent['description'])) {
+    $headercontent['minervaempty'] = true;
+}
 if ($isforumsettings || $isassignmentsettings) {
     $extraclasses[] = $isforumsettings ? 'minerva-forum-settings' : 'minerva-assignment-settings';
     $bodyattributes = $OUTPUT->body_attributes($extraclasses);
@@ -98,13 +134,23 @@ if ($iscatalogpage) {
     $extraclasses[] = 'minerva-catalog-page';
     $bodyattributes = $OUTPUT->body_attributes($extraclasses);
 }
-$iscoursecategoryroot = $iscoursecategory && !(int)$PAGE->url->get_param('categoryid');
+$iscoursecategoryroot = $pagepath === '/course/index.php' && $iscoursecategory &&
+    !(int)$PAGE->url->get_param('categoryid');
 $catalogcourses = [];
 $catalogcategories = [];
 $dashboardcourses = [];
 $dashboardfeatured = [];
 $dashboardstats = [];
 $iscoursepage = $PAGE->pagelayout === 'course' && !empty($COURSE->id) && (int)$COURSE->id !== SITEID;
+$courseheaderactions = $iscoursepage ? $PAGE->get_header_actions() : [];
+$coursebulkaction = '';
+foreach ($courseheaderactions as $index => $action) {
+    if (str_contains($action, 'data-for="enableBulk"')) {
+        $coursebulkaction = $action;
+        unset($courseheaderactions[$index]);
+        break;
+    }
+}
 $iscoursesection = $iscoursepage && $PAGE->url->get_path() === '/course/section.php';
 $coursesectiontabs = [];
 if ($iscoursesection) {
@@ -277,8 +323,6 @@ if ($ismydashboard && isloggedin() && !isguestuser()) {
 }
 
 if ($iscoursepage && isloggedin() && !isguestuser()) {
-    $courseprogress = \core_completion\progress::get_course_progress_percentage($COURSE, $USER->id);
-    $courseprogress = $courseprogress === null ? 0 : (int)round($courseprogress);
     $modinfo = get_fast_modinfo($COURSE);
     $sectionactivities = $modinfo->get_sections();
     $completionstates = $DB->get_records_sql_menu(
@@ -291,7 +335,6 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
     $activitycount = 0;
     $completedcount = 0;
     $continueurl = '';
-    $firstsection = true;
     $currentsectionid = $PAGE->url->get_path() === '/course/section.php' ?
         (int)$PAGE->url->get_param('id') : 0;
     foreach ($modinfo->get_section_info_all() as $sectionnumber => $sectioninfo) {
@@ -327,7 +370,7 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
                 ];
             }
         }
-        $isactivesection = $currentsectionid ? $currentsectionid === (int)$sectioninfo->id : $firstsection;
+        $isactivesection = $currentsectionid > 0 && $currentsectionid === (int)$sectioninfo->id;
         $sectionname = format_string(get_section_name($COURSE, $sectioninfo));
         if ($isactivesection && $iscoursesection) {
             $activecoursemodulename = $sectionname;
@@ -341,7 +384,6 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
                 get_string('courseactivities', 'theme_minerva'),
             'active' => $isactivesection,
         ];
-        $firstsection = false;
     }
     if (!$coursehelp) {
         $coursehelp = [
@@ -349,6 +391,7 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
             'action' => get_string('coursecontactsupport', 'theme_minerva'),
         ];
     }
+    $courseprogress = $activitycount ? (int)floor(100 * $completedcount / $activitycount) : 0;
     $coursehero = [
         'title' => format_string($COURSE->fullname),
         'description' => shorten_text(trim(strip_tags(format_text($COURSE->summary, $COURSE->summaryformat))), 190),
@@ -373,7 +416,8 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
 // Extend the shared banner to Moodle's native account, communication, learning,
 // reporting and management pages. These pages keep their own forms and actions.
 $expandedarea = theme_minerva_get_page_area($pagepath, $PAGE->pagelayout);
-$expandedintro = $expandedarea ? get_string('area' . $expandedarea . 'intro', 'theme_minerva') : '';
+$expandedintro = $expandedarea ? get_string(
+    $pagepath === '/tag/search.php' ? 'tagsearchintro' : 'area' . $expandedarea . 'intro', 'theme_minerva') : '';
 $expandedtitle = format_string($PAGE->title);
 if ($expandedarea) {
     // Moodle appends the site name to many browser titles. Keep the subject,
@@ -437,10 +481,8 @@ if ($municipalhero && $expandedarea) {
 }
 if ($municipalhero) {
     if ($pagepath === '/user/index.php') {
-        $pagesection = [
-            'title' => get_string('tabparticipants', 'theme_minerva'),
-            'description' => get_string('participantintro', 'theme_minerva'),
-        ];
+        // The participants renderer combines this heading with its native action bar.
+        $pagesection = false;
     } else if (strpos($pagepath, '/badges/') === 0 && $pagepath !== '/badges/mybadges.php') {
         $pagesection = [
             'title' => get_string('completedcourses', 'theme_minerva'),
@@ -631,12 +673,17 @@ $templatecontext = [
     'dashboardfeatured' => $dashboardfeatured,
     'dashboardstats' => $dashboardstats,
     'iscoursepage' => $iscoursepage,
+    'courseheaderactions' => array_values($courseheaderactions),
+    'hascourseheaderactions' => !empty($courseheaderactions),
     'isnotificationpage' => $pagepath === '/message/output/popup/notifications.php',
     'coursehero' => $coursehero,
     'coursemodules' => $coursemodules,
     'coursematerials' => $coursematerials,
     'hascoursematerials' => !empty($coursematerials),
     'coursehelp' => $coursehelp,
+    'courseedittip' => !empty($coursehero) && $PAGE->user_allowed_editing() &&
+        has_capability('moodle/course:manageactivities', $PAGE->context),
+    'coursebulkaction' => $coursebulkaction,
     'hascoursemodules' => !empty($coursemodules),
 ];
 $templatecontext += $sidebaractive;

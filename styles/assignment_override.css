@@ -1,0 +1,96 @@
+/* Keep the override form's own sections, without redundant surrounding cards. */
+body.minerva-app#page-mod-assign-overrideedit .secondary-navigation {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0 !important;
+    box-sizing: border-box;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main,
+body.minerva-app#page-mod-assign-overrideedit #region-main > [role="main"] {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main > .activity-header:not(:has(*)) {
+    display: none;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main > .activity-header {
+    color: var(--minerva-ink);
+    background: var(--minerva-surface);
+    border-color: var(--minerva-line);
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main > .minerva-native-activity-title {
+    margin-bottom: 20px;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform,
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform > fieldset {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-inline: 0;
+    box-sizing: border-box;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform > fieldset {
+    padding: 24px;
+    margin-bottom: 24px;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .fcontainer > .fitem.row,
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform > .fitem.row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 24px;
+    margin: 0 0 24px !important;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .fitem.row > :is(.col-form-label, .felement) {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .col-form-label {
+    text-align: left;
+    line-height: 1.5;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .felement > .fgroup {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .fitem:has(.tox) {
+    align-items: start;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .fitem:has(.tox) > .col-form-label {
+    padding-top: 12px;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .form-autocomplete-selection {
+    margin-bottom: 8px;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .form-autocomplete-input {
+    position: relative;
+    width: min(420px, 100%);
+    max-width: 100%;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform .form-autocomplete-input input {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 36px;
+}
+body.minerva-app#page-mod-assign-overrideedit #region-main .mform [data-groupname="buttonbar"] .d-flex {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+@media (max-width: 991.98px) {
+    body.minerva-app#page-mod-assign-overrideedit #region-main .mform > fieldset { padding: 20px; }
+    body.minerva-app#page-mod-assign-overrideedit #region-main .mform .fcontainer > .fitem.row,
+    body.minerva-app#page-mod-assign-overrideedit #region-main .mform > .fitem.row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

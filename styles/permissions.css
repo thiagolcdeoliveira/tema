@@ -1,0 +1,113 @@
+body.minerva-app#page-admin-roles-permissions #region-main .tertiary-navigation {
+    margin: 0 0 24px;
+    padding: 0;
+}
+body.minerva-app#page-admin-roles-permissions #region-main .tertiary-navigation .navitem {
+    margin: 0;
+    padding: 0;
+}
+body.minerva-app#page-admin-roles-permissions #region-main .tertiary-navigation [role="combobox"] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+body.minerva-app#page-admin-roles-permissions #region-main .capbox {
+    width: 100%;
+    max-width: none;
+    padding: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #8aaed9 #edf3fb;
+}
+body.minerva-app#page-admin-roles-permissions #region-main h2 {
+    margin-bottom: 24px;
+}
+body.minerva-app#page-admin-roles-permissions .advancedoverride {
+    margin: 0 0 24px;
+}
+body.minerva-app#page-admin-roles-permissions .advancedoverride .singleselect form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+}
+body.minerva-app#page-admin-roles-permissions .advancedoverride label {
+    margin: 0;
+    font-weight: 600;
+}
+body.minerva-app#page-admin-roles-permissions .advancedoverride select {
+    min-height: 44px;
+    width: min(360px, 100%);
+}
+body.minerva-app#page-admin-roles-permissions .capbox div:has(> #permissionscapabilitysearch) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    width: 100% !important;
+}
+body.minerva-app#page-admin-roles-permissions #permissionscapabilitysearch {
+    margin: 0 !important;
+    width: min(360px, 100%);
+    min-height: 44px;
+}
+body.minerva-app#page-admin-roles-permissions .capbox label { margin-bottom: 0; }
+body.minerva-app#page-admin-roles-permissions #permissions {
+    width: 100%;
+    margin: 0;
+}
+body.minerva-app#page-admin-roles-permissions #permissions :is(th, td) {
+    padding: 16px;
+    vertical-align: middle;
+    line-height: 1.6;
+}
+body.minerva-app#page-admin-roles-permissions #permissions th.name { width: 42%; }
+body.minerva-app#page-admin-roles-permissions #permissions .cap-name {
+    display: block;
+    margin-top: 6px;
+    color: var(--minerva-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+body.minerva-app#page-admin-roles-permissions #permissions :is(.allowed, .forbidden) {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 12px 4px 0;
+}
+body.minerva-app#page-admin-roles-permissions #permissions :is(.allowedroles, .forbiddenroles) { min-width: 160px; }
+body.minerva-app#page-admin-roles-permissions #permissions :is(.allowmore, .prohibitmore) {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 4px 0;
+}
+body.minerva-app#page-admin-roles-permissions #permissions :is(.allowlink, .prohibitlink, .preventlink, .unprohibitlink) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 28px;
+    border-radius: 7px;
+}
+body.minerva-app#page-admin-roles-permissions #permissions .icon { margin: 0; }
+html[data-minerva-theme="dark"] body.minerva-app#page-admin-roles-permissions #permissions thead th {
+    background: #060f1a !important;
+    color: var(--minerva-ink);
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-admin-roles-permissions #permissions tbody tr.rolecap > :is(th, td) {
+    background: var(--minerva-surface) !important;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-admin-roles-permissions #permissions tbody tr.rolecap:hover > :is(th, td) {
+    background: #173858 !important;
+}
+body.minerva-app#page-admin-roles-permissions .backlink { margin-top: 24px; }
+html[data-minerva-theme="dark"] body.minerva-app#page-admin-roles-permissions .capbox {
+    scrollbar-color: #507eaf #102a49;
+}

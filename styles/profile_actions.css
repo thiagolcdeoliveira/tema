@@ -1,0 +1,56 @@
+#page-header.minerva-profile-header-ready .minerva-profile-summary {
+    grid-template-columns: 156px minmax(0, 1fr) auto;
+}
+
+.minerva-profile-menu {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+}
+
+#minerva-profile-menu-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    place-items: center;
+}
+
+#minerva-profile-menu-toggle .icon {
+    margin: 0;
+}
+
+.minerva-profile-menu .dropdown-menu {
+    width: max-content;
+    max-width: calc(100vw - 4rem);
+    border-color: var(--minerva-line);
+    background-color: var(--minerva-surface);
+    box-shadow: var(--minerva-shadow);
+}
+
+.minerva-profile-menu :is(.singlebutton, form) {
+    display: block;
+    margin: 0;
+}
+
+.minerva-profile-menu .dropdown-item {
+    padding: .625rem 1rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    #page-header.minerva-profile-header-ready .minerva-profile-summary {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    #page-header.minerva-profile-header-ready .minerva-profile-identity {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .minerva-profile-menu {
+        grid-column: 2;
+    }
+}

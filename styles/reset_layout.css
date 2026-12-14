@@ -1,0 +1,48 @@
+body.minerva-app#page-course-reset #region-main .tertiary-navigation {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0 !important;
+    padding: 0 0 20px !important;
+    box-sizing: border-box;
+}
+body.minerva-app#page-course-reset #region-main .tertiary-navigation :is(.row, .row > *) {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-course-reset #region-main .tertiary-navigation .navitem {
+    padding: 0;
+    margin: 0;
+}
+body.minerva-app#page-course-reset #region-main .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-course-reset #region-main .mform {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-course-reset #region-main #fgroup_id_buttonar {
+    display: block;
+    margin: 32px 0 16px !important;
+}
+body.minerva-app#page-course-reset #region-main #fgroup_id_buttonar > .col-form-label {
+    display: none;
+}
+body.minerva-app#page-course-reset #region-main #fgroup_id_buttonar > .felement {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+body.minerva-app#page-course-reset #region-main #fgroup_id_buttonar .felement > div > .d-flex {
+    justify-content: center;
+    gap: 16px !important;
+}
+body.minerva-app#page-course-reset #region-main #fgroup_id_buttonar .fitem {
+    margin: 0 !important;
+}
+body.minerva-app#page-course-reset #region-main #fgroup_id_buttonar .btn {
+    min-height: 44px;
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+    margin: 0 !important;
+}

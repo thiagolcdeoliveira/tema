@@ -1,0 +1,19 @@
+body.minerva-app:is(#page-grade-report-grader-index, #page-grade-report-singleview-index) .tertiary-navigation > .d-flex {
+    flex-wrap: wrap;
+    align-items: center !important;
+    gap: 12px 20px;
+}
+body.minerva-app:is(#page-grade-report-grader-index, #page-grade-report-singleview-index) .tertiary-navigation .minerva-grader-edit {
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    order: 5;
+}
+body.minerva-app:is(#page-grade-report-grader-index, #page-grade-report-singleview-index) .minerva-grader-edit :is(form, .singlebutton) {
+    margin: 0 !important;
+}
+body.minerva-app:is(#page-grade-report-grader-index, #page-grade-report-singleview-index) .minerva-grader-edit .btn {
+    min-height: 44px;
+    margin: 0 !important;
+}

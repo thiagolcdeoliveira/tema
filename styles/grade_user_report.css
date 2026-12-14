@@ -1,0 +1,94 @@
+body.minerva-app#page-grade-report-user-index .secondary-navigation {
+    margin: 0 0 24px !important;
+    border: 1px solid var(--minerva-line) !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+body.minerva-app#page-grade-report-user-index .secondary-navigation :is(.more-nav, .nav-tabs) {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+body.minerva-app#page-grade-report-user-index #region-main,
+body.minerva-app#page-grade-report-user-index #region-main [role="main"] {
+    padding: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+body.minerva-app#page-grade-report-user-index #region-main .tertiary-navigation {
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 0 0 20px !important;
+}
+body.minerva-app#page-grade-report-user-index .tertiary-navigation :is(.row, .navitem) {
+    margin-block: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app#page-grade-report-user-index #region-main .tertiary-navigation-selector .select-menu > .btn {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none;
+    font-size: 22px;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--minerva-ink);
+}
+body.minerva-app#page-grade-report-user-index :is(.minerva-grade-summary, .user-report-container, .user-heading) {
+    background: var(--minerva-surface) !important;
+    border-color: var(--minerva-line);
+}
+body.minerva-app#page-grade-report-user-index .minerva-grade-summary {
+    margin-bottom: 24px;
+}
+body.minerva-app#page-grade-report-user-index #region-main .user-report-container,
+html[data-minerva-theme="dark"] body.minerva-app#page-course-user #region-main .grade-report-user .user-report-container {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) .user-grade tbody tr,
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) .user-grade tbody tr.spacer {
+    background: #0c203b !important;
+    border-color: var(--minerva-line) !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) #region-main table.user-grade {
+    background: #0c203b !important;
+}
+html:not([data-minerva-theme="dark"]) body.minerva-app#page-grade-report-user-index #region-main .user-grade tbody .column-itemname:not(.category) {
+    background: var(--minerva-surface) !important;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) #region-main .user-grade .toggle-category {
+    background: #1d4167 !important;
+    color: #bdd9fa !important;
+    border-color: var(--minerva-line) !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-report-user-index .minerva-grade-avatar {
+    background: #1d4167;
+    color: #d8eaff;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-grade-report-user-index .minerva-grade-stat strong {
+    color: #83bdff;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) .user-grade :is(th, td) {
+    background: #0c203b !important;
+    color: var(--minerva-ink) !important;
+    border-color: var(--minerva-line) !important;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) .user-grade thead :is(th, td) {
+    background: #060f1a !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) .user-grade .category {
+    background: #102a49 !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) .user-grade .icon {
+    color: #bdd9fa;
+}
+html[data-minerva-theme="dark"] body.minerva-app:is(#page-grade-report-user-index, #page-course-user) .user-grade img.icon {
+    filter: brightness(0) invert(1);
+}

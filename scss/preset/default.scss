@@ -479,7 +479,7 @@ h1, h2, h3, h4 {
     border: 0;
 }
 
-.course-content .activity-item:hover {
+.course-content .activity-item:not(:has(.delegated-section)):hover {
     background: #f1f6ff;
 }
 
@@ -1009,12 +1009,11 @@ body.page-mycourses .block_myoverview .dashboard-card .course-info-container .te
 // Minerva dashboard. The markup is theme-owned so this visual layer remains
 // portable when the theme is installed in another Moodle instance.
 .minerva-top-search {
-    position: fixed;
-    z-index: 1040;
-    top: 14px;
-    left: 246px;
-    width: min(410px, calc(100vw - 650px));
-    height: 44px;
+    flex: 1 1 620px;
+    min-width: 0;
+    max-width: 620px;
+    height: 48px;
+    margin-inline-end: 16px;
     padding: 0 15px;
     align-items: center;
     gap: 10px;
@@ -1029,7 +1028,8 @@ body.page-mycourses .block_myoverview .dashboard-card .course-info-container .te
 }
 
 .minerva-top-search input {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     border: 0;
     outline: 0;
     color: var(--minerva-ink);
@@ -1277,6 +1277,7 @@ body.page-mycourses .block_myoverview .dashboard-card .course-info-container .te
     display: grid;
     padding-bottom: 12px;
     color: var(--minerva-ink) !important;
+    background-color: var(--minerva-surface);
     text-decoration: none !important;
 }
 
@@ -1318,7 +1319,7 @@ body.page-mycourses .block_myoverview .dashboard-card .course-info-container .te
     border: 1px solid var(--minerva-line);
     border-radius: 10px;
     color: var(--minerva-ink) !important;
-    background: #fff;
+    background-color: color-mix(in srgb, var(--minerva-primary) 3%, var(--minerva-surface));
     text-decoration: none !important;
 }
 
@@ -1358,6 +1359,10 @@ body.page-mycourses .block_myoverview .dashboard-card .course-info-container .te
 
 body.editing.pagelayout-mydashboard .minerva-dashboard-native {
     display: block;
+}
+
+body.pagelayout-mydashboard #page.drawers .minerva-dashboard-native > [role="main"] {
+    padding-inline: 0;
 }
 
 @media (max-width: 1100px) {
@@ -1609,10 +1614,6 @@ body.pagelayout-frontpage .coursebox .summary p {
 }
 
 @media (max-width: 1199.98px) {
-    .minerva-top-search {
-        width: clamp(220px, 27vw, 320px);
-    }
-
     body.pagelayout-frontpage .frontpage-course-list-all {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2454,7 +2455,7 @@ body.pagelayout-course .course-content .course-section .activity-item {
     background: #fff;
 }
 
-body.pagelayout-course .course-content .course-section .activity-item:hover {
+body.pagelayout-course .course-content .course-section .activity-item:not(:has(.delegated-section)):hover {
     background: #f7faff;
 }
 
@@ -3354,12 +3355,33 @@ body.pagelayout-course .minerva-course-module-nav a.active .minerva-module-numbe
 .minerva-course-materials > a {
     display: flex;
     min-width: 0;
-    padding: 9px 0;
+    padding: 9px 8px;
     align-items: center;
     gap: 9px;
-    border-top: 1px solid #edf2f8;
+    border-radius: 8px;
     color: var(--minerva-ink) !important;
     text-decoration: none;
+    transition: background-color 140ms ease-out;
+
+    &:is(:focus, .focus) {
+        outline: none;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    &:is(:hover, :focus-visible) { background-color: var(--minerva-material-hover, #eaf3ff); }
+
+    &:focus-visible {
+        outline: 2px solid var(--minerva-primary);
+        outline-offset: -2px;
+    }
+
+    &:active {
+        background-color: var(--minerva-material-active, #d6e8ff);
+        transition-duration: 80ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 
 .minerva-course-materials > a > span:first-child {
@@ -3418,6 +3440,74 @@ body.pagelayout-course .minerva-course-module-nav a.active .minerva-module-numbe
     color: var(--minerva-muted);
     font-size: .68rem;
     line-height: 1.4;
+}
+
+.minerva-course-help.minerva-course-tip {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 0 12px;
+}
+
+.minerva-course-tip-slides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+
+    // Both descriptions size the same row so the controls stay put.
+    > [data-course-tip] {
+        grid-row: 1;
+        grid-column: 1;
+    }
+    > [aria-hidden="true"]:not([data-tip-leaving]) { visibility: hidden; }
+
+    &[data-tip-sliding] {
+        mask-image: linear-gradient(to right, transparent, #000 10px, #000 calc(100% - 10px), transparent);
+    }
+}
+
+.minerva-course-tip-controls {
+    --minerva-tip-dot-inactive: #526b8b;
+    --minerva-tip-dot-active: #4c87d2;
+
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    button {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        margin: 0;
+        place-items: center;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--minerva-tip-dot-inactive);
+        font-size: 1.2rem;
+        line-height: 1;
+    }
+
+    button[data-tip-step]:active > span { color: var(--minerva-tip-dot-active); }
+
+    .minerva-course-tip-dots {
+        display: flex;
+
+        button::before {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--minerva-tip-dot-inactive);
+            content: "";
+        }
+        button[aria-current="true"]::before { background: var(--minerva-tip-dot-active); }
+    }
+}
+
+html[data-minerva-theme="dark"] .minerva-course-tip-controls {
+    --minerva-tip-dot-active: var(--minerva-primary);
 }
 
 .minerva-course-help a {
@@ -4027,7 +4117,6 @@ a.minerva-stat-card {
     color: var(--minerva-ink) !important;
     text-decoration: none;
     cursor: pointer;
-    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
 a.minerva-stat-card::after {
@@ -4059,17 +4148,6 @@ a.minerva-stat-card:hover::after {
         height: 19px;
         font-size: .78rem;
     }
-}
-
-a.minerva-stat-card:hover {
-    transform: translateY(-2px);
-    border-color: #afcdf6;
-    box-shadow: 0 10px 23px rgba(16, 35, 71, .1);
-}
-
-a.minerva-stat-card:focus-visible {
-    outline: 2px solid var(--minerva-primary);
-    outline-offset: 3px;
 }
 
 // Dashboard: keep banner copy inside the image and readable at every width.
@@ -4174,16 +4252,6 @@ a.minerva-stat-card::after {
     .minerva-stat-card strong { font-size: 1.32rem; }
     .minerva-stat-card div > span { font-size: .78rem; }
     a.minerva-stat-card::after { top: 8px; right: 8px; width: 24px; height: 24px; font-size: .95rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    a.minerva-stat-card {
-        transition: none;
-    }
-
-    a.minerva-stat-card:hover {
-        transform: none;
-    }
 }
 
 // Restore the course tabs when Moodle omits secondary navigation on a section.
@@ -4361,7 +4429,7 @@ body.single-section-page .minerva-course-sections .course-section-header:not(:ha
 }
 
 #page-course-index-category .course_category_tree {
-    margin-top: 22px;
+    margin-top: 16px;
 }
 
 #page-course-index-category .course_category_tree .collapsible-actions {
@@ -4379,7 +4447,7 @@ body.single-section-page .minerva-course-sections .course-section-header:not(:ha
     padding: 13px 16px;
     border: 1px solid var(--minerva-line);
     border-radius: 12px;
-    background: #fff;
+    background: var(--minerva-surface);
     box-shadow: 0 6px 20px rgba(16, 35, 71, .05);
 }
 
@@ -4406,7 +4474,7 @@ body.single-section-page .minerva-course-sections .course-section-header:not(:ha
 #page-course-index-category .course_category_tree .courses {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
 }
 
 #page-course-index-category .course_category_tree .courses > .coursebox {
@@ -4420,7 +4488,7 @@ body.single-section-page .minerva-course-sections .course-section-header:not(:ha
     flex-direction: column;
     border: 1px solid var(--minerva-line);
     border-radius: 11px;
-    background: #f8faff;
+    background: var(--minerva-surface);
     box-shadow: none;
     transition: transform .18s ease, box-shadow .18s ease;
 }
@@ -4446,6 +4514,7 @@ body.single-section-page .minerva-course-sections .course-section-header:not(:ha
     margin: 0;
     font-size: .9rem;
     line-height: 1.35;
+    overflow-wrap: anywhere;
 }
 
 #page-course-index-category .course_category_tree .coursebox .coursename a {
@@ -4470,23 +4539,50 @@ body.single-section-page .minerva-course-sections .course-section-header:not(:ha
     z-index: 2;
 }
 
-#page-course-index-category .course_category_tree .coursebox:has(.courseimage) {
+#page-course-index-category .course_category_tree .coursebox:not(.collapsed) {
     display: grid;
     min-height: 0;
-    padding: 0 0 14px;
+    padding: 0 0 16px;
     grid-template-areas: "image" "title" "summary";
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 145px auto 1fr;
-    background: #fff;
-}
 
-#page-course-index-category .course_category_tree .coursebox:has(.courseimage) > .info {
-    grid-area: title;
-    padding: 13px 14px 5px;
-}
+    &:not(:has(.courseimage))::before {
+        grid-area: image;
+        background: var(--minerva-canvas) url([[pix:theme|login-hero]]) center / cover no-repeat;
+        content: "";
+    }
 
-#page-course-index-category .course_category_tree .coursebox:has(.courseimage) > .content,
-#page-course-index-category .course_category_tree .coursebox:has(.courseimage) > .content > .d-flex {
-    display: contents !important;
+    &::after { display: none; }
+
+    > .info {
+        grid-area: title;
+        padding: 14px 16px 8px;
+    }
+
+    > .content,
+    > .content > .d-flex {
+        display: contents !important;
+    }
+
+    > .content > .d-flex > .flex-grow-1 {
+        display: grid;
+        min-width: 0;
+        padding: 0 16px;
+        grid-area: summary;
+        align-content: start;
+        gap: 8px;
+        font-size: .875rem;
+        overflow-wrap: anywhere;
+
+        > :is(.summary, .teachers, .coursecat, .customfields-container) { margin: 0; }
+    }
+
+    .coursefile {
+        grid-column: 1;
+        max-width: none;
+        margin: 8px 16px 0;
+    }
 }
 
 #page-course-index-category .course_category_tree .coursebox .courseimage {
@@ -4505,21 +4601,17 @@ body.single-section-page .minerva-course-sections .course-section-header:not(:ha
     object-fit: cover;
 }
 
-#page-course-index-category .course_category_tree .coursebox:has(.courseimage) .flex-grow-1 {
-    min-width: 0;
-    padding: 0 14px;
-    grid-area: summary;
-}
-
 #page-course-index-category .course_category_tree .coursebox .summary {
     color: var(--minerva-muted);
-    font-size: .75rem;
+    font-size: .8125rem;
     line-height: 1.45;
 }
 
 #page-course-index-category .course_category_tree .coursebox .summary p {
     margin: 0;
 }
+
+#page-course-index-category .course_category_tree .coursebox .summary p + p { margin-top: 6px; }
 
 // The top-level catalogue uses real course data rather than the lazy category
 // tree's text-only previews. Keep Moodle's native search form in place.

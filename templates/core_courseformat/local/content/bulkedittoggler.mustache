@@ -1,0 +1,19 @@
+{{! The native bulk editing trigger in the course menu. }}
+<button
+    type="button"
+    id="bulk-enable-{{uniqid}}"
+    class="bulkEnable btn"
+    data-for="enableBulk"
+    data-coursename="{{coursename}}"
+    {{#sectiontitle}}data-sectiontitle="{{.}}"{{/sectiontitle}}
+    {{#sectionname}}data-sectionname="{{.}}"{{/sectionname}}
+>
+    {{#pix}} i/bulk_edit, core {{/pix}}{{#str}} bulkedit, core_courseformat {{/str}}
+</button>
+{{$ core_courseformat/local/content/bulkedittoggler-js}}
+{{#js}}
+require(['core_courseformat/local/content/bulkedittoggler'], function(component) {
+    component.init('#bulk-enable-{{uniqid}}');
+});
+{{/js}}
+{{/ core_courseformat/local/content/bulkedittoggler-js}}

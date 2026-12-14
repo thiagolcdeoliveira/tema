@@ -1,0 +1,104 @@
+body.minerva-app.path-enrol #region-main:has(.generalbox table) {
+    padding: 32px !important;
+}
+body.minerva-app.path-enrol #region-main:has(.generalbox table) .tertiary-navigation {
+    width: 100%;
+    padding: 0 0 24px !important;
+    margin: 0 !important;
+}
+body.minerva-app.path-enrol #region-main:has(.generalbox table) .tertiary-navigation :is(.row, .navitem) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app.path-enrol #region-main:has(.generalbox table) .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0;
+}
+body.minerva-app.path-enrol #region-main .generalbox:has(table) {
+    width: 100%;
+    max-width: none;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+body.minerva-app.path-enrol #region-main .generalbox table {
+    width: 100%;
+    margin: 0;
+}
+body.minerva-app.path-enrol #region-main .generalbox :is(th, td) {
+    padding: 16px;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+body.minerva-app.path-enrol #region-main .generalbox :is(th, td):first-child {
+    width: 40%;
+    text-align: left;
+}
+body.minerva-app.path-enrol #region-main .generalbox :is(th, td):not(:first-child) {
+    text-align: center;
+}
+body.minerva-app.path-enrol #region-main .generalbox td :is(a.action-icon, .action-icon a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-inline: 2px;
+    border-radius: 8px;
+}
+body.minerva-app.path-enrol #region-main .generalbox td a .icon {
+    margin: 0;
+    line-height: 1;
+}
+body.minerva-app.path-enrol #region-main .generalbox .urlselect {
+    margin-top: 24px;
+}
+body.minerva-app.path-enrol #region-main .generalbox .urlselect form {
+    gap: 12px;
+    margin: 0;
+}
+body.minerva-app.path-enrol #region-main .generalbox .urlselect label {
+    margin: 0;
+    padding: 0;
+}
+body.minerva-app.path-enrol #region-main .generalbox .urlselect select {
+    min-height: 44px;
+    width: min(320px, 100%);
+    max-width: 100%;
+    margin: 0 !important;
+}
+body.minerva-app.path-enrol #region-main .generalbox .table-responsive {
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-color: var(--minerva-primary) var(--minerva-surface);
+}
+html[data-minerva-theme="dark"] body.minerva-app.path-enrol #region-main .generalbox table thead :is(tr, th, td) {
+    background: #060f1a !important;
+    color: var(--minerva-ink) !important;
+    border-color: var(--minerva-line) !important;
+    box-shadow: none;
+    --bs-table-bg: #060f1a;
+    --bs-table-accent-bg: transparent;
+}
+html[data-minerva-theme="dark"] body.minerva-app.path-enrol #region-main .generalbox tbody tr:hover > :is(th, td) {
+    background: #173756 !important;
+    color: var(--minerva-ink);
+    --bs-table-accent-bg: transparent;
+}
+@media (max-width: 767.98px) {
+    body.minerva-app.path-enrol #region-main:has(.generalbox table) {
+        padding: 20px !important;
+    }
+    body.minerva-app.path-enrol #region-main .generalbox table {
+        min-width: 620px;
+    }
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-enrol-otherusers #region-main table thead :is(tr, th, td) {
+    background: #060f1a !important;
+    color: var(--minerva-ink) !important;
+    border-color: var(--minerva-line) !important;
+    box-shadow: none;
+    --bs-table-bg: #060f1a;
+    --bs-table-accent-bg: transparent;
+}

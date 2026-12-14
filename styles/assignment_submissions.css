@@ -1,0 +1,121 @@
+/* Submission list: retain paging and quick grading below the table, never over it. */
+body.minerva-app#page-mod-assign-grading #region-main .tertiary-navigation.full-width-bottom-border {
+    padding-bottom: 20px;
+    margin-bottom: 20px !important;
+}
+body.minerva-app#page-mod-assign-grading #region-main .tertiary-navigation :is(.dropdown-toggle, .user-search input, .btn-primary) {
+    box-sizing: border-box;
+    height: 44px;
+    min-height: 44px;
+}
+body.minerva-app#page-mod-assign-grading #region-main .tertiary-navigation .dropdown-toggle[role="combobox"] > .text-truncate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding-right: 12px !important;
+}
+body.minerva-app#page-mod-assign-grading #region-main .tertiary-navigation .dropdown-toggle[role="combobox"] > .text-truncate > span {
+    display: inline !important;
+    font-size: inherit;
+    line-height: 1.5;
+}
+body.minerva-app#page-mod-assign-grading #submissions td > .d-flex:has(> .w-100) {
+    align-items: center;
+}
+body.minerva-app#page-mod-assign-grading {
+    --sticky-footer-total-height: 0px !important;
+}
+body.minerva-app#page-mod-assign-grading #sticky-footer.stickyfooter {
+    position: static !important;
+    inset: auto !important;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 20px 0 0;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+}
+body.minerva-app#page-mod-assign-grading #sticky-footer:not(:has(select, button, .pagination)) {
+    display: none !important;
+}
+body.minerva-app#page-mod-assign-grading #sticky-footer .sticky-footer-content-wrapper {
+    height: auto;
+    max-width: none;
+    transition: none;
+}
+body.minerva-app#page-mod-assign-grading #sticky-footer .sticky-footer-content {
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    height: auto;
+    min-height: 0;
+    padding: 0 !important;
+    justify-content: space-between !important;
+}
+body.minerva-app#page-mod-assign-grading #sticky-footer label {
+    color: var(--minerva-ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-shadow: none;
+    filter: none;
+    transform: none;
+    opacity: 1;
+    -webkit-text-stroke: 0;
+}
+body.minerva-app#page-mod-assign-grading #region-main :is(.gradingtable, .no-overflow, .table-responsive, .minerva-native-table-scroll) {
+    scrollbar-width: thin;
+    scrollbar-color: #8aaed9 #edf3fb;
+}
+body.minerva-app#page-mod-assign-grading #region-main :is(.gradingtable, .no-overflow, .table-responsive, .minerva-native-table-scroll)::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+body.minerva-app#page-mod-assign-grading #region-main :is(.gradingtable, .no-overflow, .table-responsive, .minerva-native-table-scroll)::-webkit-scrollbar-track {
+    background: #edf3fb;
+    border-radius: 10px;
+}
+body.minerva-app#page-mod-assign-grading #region-main :is(.gradingtable, .no-overflow, .table-responsive, .minerva-native-table-scroll)::-webkit-scrollbar-thumb {
+    background: #8aaed9;
+    border: 2px solid #edf3fb;
+    border-radius: 10px;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-grading #region-main > .minerva-assignment-header {
+    background: var(--minerva-surface) !important;
+    border-color: var(--minerva-line);
+    color: var(--minerva-ink);
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-grading #submissions thead :is(th, td) {
+    background: #060f1a !important;
+    color: #e7efff;
+    border-color: var(--minerva-line);
+    --bs-table-bg: #060f1a;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-grading #submissions [class^="submissionstatus"] {
+    background: transparent !important;
+    color: var(--minerva-ink) !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-grading #submissions tbody tr:hover > :is(th, td) {
+    background: #173858 !important;
+    --bs-table-hover-bg: #173858;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-grading #region-main :is(.gradingtable, .no-overflow, .table-responsive, .minerva-native-table-scroll) {
+    scrollbar-color: #507eaf #102a49;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-grading #region-main :is(.gradingtable, .no-overflow, .table-responsive, .minerva-native-table-scroll)::-webkit-scrollbar-track {
+    background: #102a49;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-grading #region-main :is(.gradingtable, .no-overflow, .table-responsive, .minerva-native-table-scroll)::-webkit-scrollbar-thumb {
+    background: #507eaf;
+    border-color: #102a49;
+}

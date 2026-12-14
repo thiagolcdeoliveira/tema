@@ -1,0 +1,199 @@
+body.minerva-app#page-mod-assign-view #region-main .gradingsummary {
+    width: 100%;
+    padding: 0;
+    margin: 0 0 28px;
+}
+body.minerva-app#page-mod-assign-view #region-main div:has(> .gradingsummary) > .tertiary-navigation {
+    width: 100%;
+    padding: 0 !important;
+    margin: 0 0 20px !important;
+}
+body.minerva-app#page-mod-assign-view #region-main div:has(> .gradingsummary) > .tertiary-navigation .navitem {
+    margin: 0;
+    padding: 0;
+}
+body.minerva-app#page-mod-assign-view #region-main div:has(> .submissionstatustable) > .container-fluid.mb-4 {
+    padding: 0;
+    margin: 28px 0 !important;
+}
+body.minerva-app#page-mod-assign-view #region-main div:has(> .submissionstatustable) > .container-fluid.mb-4 .d-flex {
+    gap: 12px !important;
+}
+body.minerva-app#page-mod-assign-view #region-main :is(.gradingsummary, .submissionstatustable) > h3 {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0 0 16px;
+}
+body.minerva-app#page-mod-assign-view #region-main :is(.gradingsummarytable, .submissionsummarytable) {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+}
+body.minerva-app#page-mod-assign-view #region-main :is(.gradingsummarytable, .submissionsummarytable) table {
+    width: 100%;
+    margin: 0;
+}
+body.minerva-app#page-mod-assign-view #region-main :is(.gradingsummarytable, .submissionsummarytable) :is(th, td) {
+    padding: 16px;
+    vertical-align: middle;
+    text-align: left;
+    line-height: 1.6;
+}
+body.minerva-app#page-mod-assign-view #region-main :is(.gradingsummarytable, .submissionsummarytable) tr > :first-child {
+    width: 240px;
+}
+body.minerva-app#page-mod-assign-view #region-main .submissionsummarytable td :is(p:last-child, .no-overflow) {
+    margin-bottom: 0;
+}
+body.minerva-app#page-mod-assign-view #region-main .submissionstatustable {
+    margin-bottom: 0;
+}
+@media (max-width: 575.98px) {
+    body.minerva-app#page-mod-assign-view #region-main :is(.gradingsummarytable, .submissionsummarytable) :is(th, td) {
+        padding: 12px;
+        overflow-wrap: anywhere;
+    }
+    body.minerva-app#page-mod-assign-view #region-main :is(.gradingsummarytable, .submissionsummarytable) tr > :first-child {
+        width: 40%;
+    }
+}
+body.minerva-app#page-mod-assign-view #region-main > .minerva-assignment-header {
+    padding: 38px !important;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 28px;
+}
+body.minerva-app#page-mod-assign-view .minerva-assignment-header > :is(h2, .activity-information) {
+    grid-column: 1;
+    min-width: 0;
+}
+body.minerva-app#page-mod-assign-view .minerva-assignment-completion {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+}
+body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-action="toggle-manual-completion"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50%;
+    background: #0b200c !important;
+    color: #82c58b !important;
+    font-size: 0;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-toggletype="manual:mark-done"] {
+    background: #e3e8ee !important;
+    color: #8a96a4 !important;
+}
+body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-toggletype="manual:mark-done"]::before {
+    content: "\f00c";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 38px;
+    line-height: 1;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-toggletype="manual:mark-done"] {
+    background: #24354a !important;
+    color: #758397 !important;
+}
+body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-toggletype="manual:mark-done"]:hover {
+    background: #d3dbe5 !important;
+    color: #64758a !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-toggletype="manual:mark-done"]:hover {
+    background: #314962 !important;
+    color: #a9b7ca !important;
+}
+body.minerva-app#page-mod-assign-view .minerva-assignment-completion .btn-subtle-success .fa-check {
+    font-size: 38px;
+    margin: 0;
+    line-height: 1;
+    width: 1em;
+    height: 1em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+html:not([data-minerva-theme="dark"]) body.minerva-app#page-mod-assign-view .minerva-assignment-completion .btn-subtle-success {
+    background: #d9f2df !important;
+    color: #258147 !important;
+}
+@media (max-width: 575.98px) {
+    body.minerva-app#page-mod-assign-view #region-main > .minerva-assignment-header,
+    body.minerva-app#page-mod-assign-view #region-main div:has(> .gradingsummary) {
+        padding: 20px !important;
+    }
+    body.minerva-app#page-mod-assign-view #region-main > .minerva-assignment-header {
+        column-gap: 16px;
+    }
+    body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-action="toggle-manual-completion"] {
+        width: 56px;
+        height: 56px;
+    }
+    body.minerva-app#page-mod-assign-view .minerva-assignment-completion .btn-subtle-success .fa-check {
+        font-size: 28px;
+    }
+    body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-toggletype="manual:mark-done"]::before {
+        font-size: 28px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    body.minerva-app#page-mod-assign-view .minerva-assignment-completion [data-action="toggle-manual-completion"] {
+        transition: none;
+    }
+}
+body.minerva-app#page-mod-assign-view #page-header {
+    padding: 20px 38px;
+    min-height: 0;
+    height: auto;
+}
+body.minerva-app#page-mod-assign-view #page-header > .w-100 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px 24px;
+    font-size: .76rem;
+    line-height: 1.6;
+}
+body.minerva-app#page-mod-assign-view #page-header > .w-100 > .align-items-center:not(:has(.header-action)) {
+    display: none !important;
+}
+body.minerva-app#page-mod-assign-view #page-header #course-header:empty {
+    display: none;
+}
+body.minerva-app#page-mod-assign-view #page-header .breadcrumb {
+    padding: 0;
+    margin: 0 !important;
+    font-size: inherit;
+    line-height: inherit;
+}
+body.minerva-app#page-mod-assign-view #page-header .header-extras-container {
+    margin: 0 !important;
+    text-align: right;
+    font-size: inherit;
+}
+body.minerva-app#page-mod-assign-view #page-header .header-extra {
+    margin: 0 !important;
+}
+body.minerva-app#page-mod-assign-view #page-header .activity-dates {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px 16px;
+    padding: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+@media (max-width: 767.98px) {
+    body.minerva-app#page-mod-assign-view #page-header > .w-100 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body.minerva-app#page-mod-assign-view #page-header {
+        padding: 16px 20px;
+    }
+}

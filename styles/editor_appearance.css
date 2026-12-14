@@ -1,0 +1,36 @@
+/* A live editor can retain oxide-dark after the page switches to light. */
+html[data-minerva-theme="light"] body.minerva-app .tox {
+    --tox-private-background-color: #fff;
+    color-scheme: light;
+    color: #09254a;
+}
+html[data-minerva-theme="light"] body.minerva-app .tox :is(.tox-editor-header, .tox-menubar,
+    .tox-toolbar, .tox-toolbar__primary, .tox-toolbar-overlord, .tox-toolbar__overflow,
+    .tox-statusbar, .tox-edit-area__iframe, .tox-menu, .tox-dialog, .tox-dialog__header,
+    .tox-dialog__body, .tox-dialog__footer, .tox-collection__item) {
+    background: #fff !important;
+    color: #09254a !important;
+    border-color: #cdddf3 !important;
+}
+html[data-minerva-theme="light"] body.minerva-app .tox-tinymce {
+    border-color: #cdddf3 !important;
+}
+html[data-minerva-theme="light"] body.minerva-app .tox :is(.tox-tbtn, .tox-mbtn) {
+    background: transparent !important;
+    color: #09254a !important;
+}
+html[data-minerva-theme="light"] body.minerva-app .tox :is(.tox-tbtn, .tox-mbtn, .tox-collection__item-icon) svg {
+    fill: #09254a !important;
+}
+html[data-minerva-theme="light"] body.minerva-app .tox .tox-tbtn img {
+    filter: none;
+}
+html[data-minerva-theme="light"] body.minerva-app .tox :is(.tox-statusbar__path-item,
+    .tox-statusbar__wordcount, .tox-statusbar a, .tox-collection__item-label, .tox-dialog__title) {
+    color: #09254a !important;
+}
+html[data-minerva-theme="light"] body.minerva-app .tox :is(.tox-tbtn, .tox-mbtn, .tox-collection__item):hover,
+html[data-minerva-theme="light"] body.minerva-app .tox :is(.tox-tbtn--enabled, .tox-tbtn--active,
+    .tox-mbtn--active, .tox-collection__item--active) {
+    background: #e8f1ff !important;
+}

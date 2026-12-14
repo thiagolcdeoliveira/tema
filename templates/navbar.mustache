@@ -1,0 +1,40 @@
+{{! Minerva's top bar uses Moodle's navigation controls in a shared row. }}
+<nav class="navbar fixed-top bg-body navbar-expand" aria-label="{{#str}}sitemenubar, admin{{/str}}">
+    <div class="container-fluid">
+        <a href="{{config.homeurl}}" class="navbar-brand d-none d-md-flex align-items-center m-0 me-4 p-0 aabtn">
+            {{#output.should_display_navbar_logo}}
+                <img src="{{output.get_compact_logo_url}}" class="logo me-1" alt="{{sitename}}">
+            {{/output.should_display_navbar_logo}}
+            {{^output.should_display_navbar_logo}}{{sitename}}{{/output.should_display_navbar_logo}}
+        </a>
+        {{#output.page_heading_menu}}
+            <ul class="navbar-nav d-none d-md-flex my-1 px-1">{{{output.page_heading_menu}}}</ul>
+        {{/output.page_heading_menu}}
+        <form class="minerva-top-search d-none d-lg-flex" action="{{config.wwwroot}}/course/search.php" method="get">
+            <span class="minerva-icon minerva-icon--search" aria-hidden="true"></span>
+            <input type="search" name="q" placeholder="{{#str}}searchplaceholder, theme_minerva{{/str}}" aria-label="{{#str}}searchcourses{{/str}}">
+        </form>
+        <div id="usernavigation" class="navbar-nav ms-auto h-100">
+            {{{output.search_box}}}
+            {{#langmenu}}
+                {{> theme_boost/language_menu }}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/langmenu}}
+            {{#output.colour_mode_menu}}
+                {{{.}}}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/output.colour_mode_menu}}
+            {{{output.edit_switch}}}
+            {{#output.navbar_plugin_output}}
+                {{{.}}}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/output.navbar_plugin_output}}
+            {{#usermenu}}
+                <div class="d-flex align-items-stretch usermenu-container" data-region="usermenu">
+                    {{> core/user_menu }}
+                </div>
+            {{/usermenu}}
+        </div>
+    </div>
+</nav>
+{{> theme_boost/primary-drawer-mobile }}

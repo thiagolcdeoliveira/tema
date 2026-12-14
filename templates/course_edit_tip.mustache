@@ -1,0 +1,102 @@
+{{! Course editing tips, with an extra tip when bulk actions are available. }}
+<section class="minerva-course-side-card minerva-course-help minerva-course-tip"
+         aria-labelledby="minerva-course-tip-title" {{#coursebulkaction}}id="minerva-course-tips"{{/coursebulkaction}}>
+    <span class="minerva-course-help-icon" aria-hidden="true"><i class="minerva-icon minerva-icon--lightbulb"></i></span>
+    <div class="minerva-course-tip-content">
+        <h2 id="minerva-course-tip-title">{{#str}}courseedittiptitle, theme_minerva{{/str}}</h2>
+        {{^coursebulkaction}}
+            <p>{{#str}}courseedittipdescription, theme_minerva{{/str}}</p>
+        {{/coursebulkaction}}
+        {{#coursebulkaction}}
+            <div class="minerva-course-tip-slides" aria-live="polite">
+                <p data-course-tip>{{#str}}courseedittipdescription, theme_minerva{{/str}}</p>
+                <p data-course-tip aria-hidden="true">{{#str}}coursebulktip, theme_minerva{{/str}}</p>
+            </div>
+        {{/coursebulkaction}}
+    </div>
+    {{#coursebulkaction}}
+        <div class="minerva-course-tip-controls">
+            <button type="button" data-tip-step="-1"
+                    aria-label="{{#str}}previous{{/str}}"><span aria-hidden="true">&lsaquo;</span></button>
+            <div class="minerva-course-tip-dots">
+                <button type="button" data-tip-index="0"
+                        aria-current="true" aria-label="{{#str}}editmode{{/str}}"></button>
+                <button type="button" data-tip-index="1"
+                        aria-label="{{#str}}bulkedit, core_courseformat{{/str}}"></button>
+            </div>
+            <button type="button" data-tip-step="1"
+                    aria-label="{{#str}}next{{/str}}"><span aria-hidden="true">&rsaquo;</span></button>
+        </div>
+        {{#js}}
+            (() => {
+                const carousel = document.getElementById('minerva-course-tips');
+                const viewport = carousel.querySelector('.minerva-course-tip-slides');
+                const tips = carousel.querySelectorAll('[data-course-tip]');
+                const dots = carousel.querySelectorAll('[data-tip-index]');
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+                let active = 0;
+                let slideAnimations = [];
+
+                carousel.querySelector('.minerva-course-tip-controls').addEventListener('click', event => {
+                    const button = event.target.closest('button');
+                    if (!button) {
+                        return;
+                    }
+                    const arrow = button.querySelector('span');
+                    if (arrow && !reducedMotion.matches) {
+                        arrow.getAnimations().forEach(animation => animation.cancel());
+                        arrow.animate([
+                            {transform: 'scale(1)', color: 'var(--minerva-tip-dot-active)'},
+                            {transform: 'scale(1.5)', color: 'var(--minerva-tip-dot-active)', offset: 0.28},
+                            {transform: 'scale(.88)', offset: 0.6},
+                            {transform: 'scale(1.06)', offset: 0.8},
+                            {transform: 'scale(1)'}
+                        ], {duration: 380, easing: 'ease-out'});
+                    }
+                    const step = Number(button.dataset.tipStep);
+                    const next = button.dataset.tipIndex === undefined
+                        ? (active + step + tips.length) % tips.length
+                        : Number(button.dataset.tipIndex);
+                    if (next === active) {
+                        return;
+                    }
+
+                    const leaving = tips[active];
+                    const distance = 100 * (step || Math.sign(next - active));
+                    active = next;
+                    slideAnimations.forEach(animation => animation.cancel());
+                    slideAnimations = [];
+                    viewport.toggleAttribute('data-tip-sliding', !reducedMotion.matches);
+                    tips.forEach((tip, index) => {
+                        tip.removeAttribute('data-tip-leaving');
+                        tip.setAttribute('aria-hidden', String(index !== active));
+                        if (index === active) {
+                            dots[index].setAttribute('aria-current', 'true');
+                        } else {
+                            dots[index].removeAttribute('aria-current');
+                        }
+                    });
+
+                    if (!reducedMotion.matches) {
+                        leaving.setAttribute('data-tip-leaving', '');
+                        const options = {duration: 320, easing: 'ease-in-out'};
+                        const exit = leaving.animate([
+                            {transform: 'translateX(0)'}, {transform: `translateX(${distance}%)`}
+                        ], options);
+                        const enter = tips[active].animate([
+                            {transform: `translateX(${-distance}%)`}, {transform: 'translateX(0)'}
+                        ], options);
+                        slideAnimations = [exit, enter];
+                        enter.onfinish = () => {
+                            if (slideAnimations[1] === enter) {
+                                leaving.removeAttribute('data-tip-leaving');
+                                viewport.removeAttribute('data-tip-sliding');
+                                slideAnimations = [];
+                            }
+                        };
+                    }
+                });
+            })();
+        {{/js}}
+    {{/coursebulkaction}}
+</section>

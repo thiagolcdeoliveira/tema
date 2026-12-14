@@ -1,0 +1,32 @@
+body.minerva-app #page #topofscroll > .drawer-toggles {
+    position: sticky;
+    top: calc(var(--minerva-header-height) + 30px);
+    height: 0;
+    z-index: 1025;
+    pointer-events: none;
+}
+body.minerva-app #page-wrapper #page .drawer-left-toggle {
+    top: 0 !important;
+    left: -20px !important;
+    pointer-events: auto;
+}
+body.minerva-app #page #topofscroll > .drawer-toggles .drawer-right-toggle {
+    pointer-events: auto;
+}
+html[data-minerva-theme="dark"] body.minerva-app #theme_boost-drawers-courseindex .courseindex-item:is(.pageitem, .active) {
+    background: #1b416c !important;
+    color: #e7efff !important;
+    border-color: #294363 !important;
+}
+html[data-minerva-theme="dark"] body.minerva-app #theme_boost-drawers-courseindex .courseindex-item:is(.pageitem, .active) .courseindex-link {
+    color: #e7efff !important;
+}
+@media (max-width: 991.98px) {
+    body.minerva-app #page-wrapper #page .drawer-left-toggle {
+        left: -14px !important;
+    }
+    body.minerva-app #page #topofscroll > .drawer-toggles {
+        top: calc(var(--minerva-header-height) + 16px);
+    }
+}
+

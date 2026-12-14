@@ -1,0 +1,101 @@
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) #region-main .tertiary-navigation {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0 !important;
+    padding: 0 0 20px !important;
+    box-sizing: border-box;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) #region-main .tertiary-navigation .row {
+    padding-inline: 0 !important;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) #region-main .tertiary-navigation .row > * {
+    padding-inline: 0 !important;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) #region-main .tertiary-navigation .navitem {
+    margin: 0;
+    padding: 0;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) #region-main .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0 !important;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) #region-main div:has(> form.mform.unresponsive) {
+    padding-inline: 0 !important;
+    padding-right: 16px !important;
+    margin-inline: 0 !important;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) #region-main .mform {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-inline: 0;
+    padding-inline: 0 !important;
+    box-sizing: border-box;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) #region-main .mform > fieldset {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin-inline: 0;
+    box-sizing: border-box;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .fitem:has([data-minerva-backup-actions]) {
+    display: block;
+    margin: 24px 0 32px !important;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .fitem:has([data-minerva-backup-actions]) > .col-form-label {
+    display: none;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .felement:has(> [data-minerva-backup-actions]) {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) [data-minerva-backup-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) [data-minerva-backup-actions] .btn {
+    min-height: 44px;
+    margin: 0;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .minerva-backup-arrow {
+    width: 44px;
+    padding: 0;
+    border-radius: 9px;
+    font-size: 22px;
+    line-height: 1;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .minerva-backup-arrow:disabled {
+    opacity: .35;
+    cursor: default;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .minerva-backup-final {
+    margin-left: auto !important;
+    white-space: normal;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .activity-navigation {
+    margin-top: 32px !important;
+    padding: 16px 0 !important;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .activity-navigation .row {
+    margin-inline: 0;
+    align-items: center;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .activity-navigation .row > div {
+    padding-inline: 0;
+    min-width: 0;
+}
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .activity-navigation .row > div:last-child { text-align: right; }
+body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .activity-navigation .float-end a { text-align: right; }
+@media (max-width: 575.98px) {
+    body.minerva-app:is(#page-backup-backup, #page-backup-import):has(form.mform [name="stage"]) .minerva-backup-final {
+        flex-basis: 100%;
+    }
+}

@@ -1,0 +1,259 @@
+body.minerva-app#page-course-view-participants #region-main,
+body.minerva-app#page-course-view-participants #region-main > [role="main"] {
+    padding: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+body.minerva-app#page-course-view-participants .minerva-participants-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px 28px;
+    padding: 24px;
+    margin: 0 0 24px;
+    background: var(--minerva-surface);
+}
+body.minerva-app#page-course-view-participants .minerva-participants-title h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+body.minerva-app#page-course-view-participants .minerva-participants-title {
+    text-align: right;
+}
+body.minerva-app#page-course-view-participants .minerva-participants-header #action_bar {
+    width: auto;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+body.minerva-app#page-course-view-participants .minerva-participants-header #action_bar > .d-flex {
+    flex-wrap: wrap;
+    align-items: center !important;
+    justify-content: flex-start;
+    gap: 12px 20px;
+}
+body.minerva-app#page-course-view-participants .minerva-participants-header #action_bar .navitem {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+body.minerva-app#page-course-view-participants .minerva-participants-header #action_bar :is(h2, h3, .singlebutton, form) {
+    margin-block: 0 !important;
+}
+body.minerva-app#page-course-view-participants .minerva-participants-header #action_bar .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 16px;
+}
+body.minerva-app#page-course-view-participants .filter-group {
+    width: 100%;
+    margin-inline: 0 !important;
+    margin-bottom: 24px !important;
+    box-sizing: border-box;
+    padding: 24px !important;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filterregion="filter"] fieldset {
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filterregion="filter"] fieldset > .border {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0 !important;
+    margin: 0 !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filterregion="filter"] fieldset > .border > .d-flex:first-child {
+    margin: 0 !important;
+    align-items: center !important;
+    gap: 12px;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filterregion="filter"] label:not(.visually-hidden) {
+    margin: 0 !important;
+    line-height: 1.5;
+}
+body.minerva-app#page-course-view-participants .filter-group .form-select {
+    min-height: 44px;
+    max-width: 100%;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filterregion="actions"] {
+    width: 100%;
+    max-width: none;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 20px;
+    font-size: 0;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filteraction="reset"] {
+    margin-left: auto !important;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filteraction="apply"] {
+    margin-left: 12px !important;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filterregion="actions"] > button {
+    flex: 0 0 auto;
+    width: auto !important;
+    margin-block: 0 !important;
+    margin-right: 0 !important;
+    min-height: 44px;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filteraction="add"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    padding-inline: 0;
+}
+body.minerva-app#page-course-view-participants .filter-group [data-filteraction="add"] :is(.icon, span) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app#page-course-view-participants .filter-group::before {
+    inset-inline: 0;
+}
+body.minerva-app#page-course-view-participants .userlist {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    width: 100%;
+    margin: 0 !important;
+    padding: 24px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 12px;
+    background: var(--minerva-surface);
+    box-sizing: border-box;
+}
+body.minerva-app#page-course-view-participants #participantsform,
+body.minerva-app#page-course-view-participants #participantsform > div {
+    display: contents;
+}
+body.minerva-app#page-course-view-participants .userlist .table-dynamic {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+body.minerva-app#page-course-view-participants .userlist [data-region="participant-count"] {
+    grid-column: 1 / -1;
+    margin: 0 0 20px;
+    text-align: right;
+    font-size: 14px;
+    line-height: 1.5;
+}
+body.minerva-app#page-course-view-participants .userlist .initialbar {
+    margin: 0 0 16px;
+    gap: 12px;
+}
+body.minerva-app#page-course-view-participants .userlist .table-responsive {
+    margin: 24px 0;
+    max-width: 100%;
+    overflow-x: auto !important;
+    scrollbar-color: var(--minerva-primary) var(--minerva-surface);
+}
+body.minerva-app#page-course-view-participants #participantsform > div > br {
+    display: none;
+}
+body.minerva-app#page-course-view-participants .userlist .buttons {
+    grid-column: 1;
+    align-self: center;
+    margin: 24px 0 0;
+}
+body.minerva-app#page-course-view-participants .userlist .buttons > .d-flex {
+    gap: 16px;
+}
+body.minerva-app#page-course-view-participants .userlist .d-flex:has(> #formactionid) {
+    margin: 0 !important;
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+    min-width: 0;
+    max-width: 100%;
+}
+body.minerva-app#page-course-view-participants .userlist #formactionid {
+    max-width: 100%;
+}
+body.minerva-app#page-course-view-participants .userlist .d-flex:has(> #formactionid) label {
+    margin: 0;
+    padding: 0;
+}
+body.minerva-app#page-course-view-participants .userlist > [data-region="wrapper"] {
+    grid-column: 2;
+    align-self: center;
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+}
+body.minerva-app#page-course-view-participants .userlist > [data-region="wrapper"]:not(:has(*)) {
+    display: none !important;
+}
+@media (min-width: 1200px) {
+    body.minerva-app#page-course-view-participants .userlist [data-region="participant-count"] {
+        position: absolute;
+        top: 35px;
+        right: 24px;
+        margin: 0;
+    }
+    body.minerva-app#page-course-view-participants .userlist .firstinitial {
+        padding-right: 220px;
+    }
+}
+@media (max-width: 767.98px) {
+    body.minerva-app#page-course-view-participants .filter-group {
+        padding: 20px !important;
+    }
+    body.minerva-app#page-course-view-participants .filter-group [data-filterregion="filter"] fieldset > .border {
+        position: relative;
+        padding-right: 36px !important;
+        align-items: stretch !important;
+    }
+    body.minerva-app#page-course-view-participants .filter-group [data-filteraction="remove"] {
+        position: absolute;
+        top: 10px;
+        right: 0 !important;
+    }
+    body.minerva-app#page-course-view-participants .filter-group [data-filteraction="add"] {
+        flex-basis: 100%;
+    }
+    body.minerva-app#page-course-view-participants .userlist {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body.minerva-app#page-course-view-participants .userlist > [data-region="wrapper"] {
+        grid-column: 1;
+    }
+    body.minerva-app#page-course-view-participants :is(.minerva-participants-header, .userlist) {
+        padding: 20px;
+    }
+    body.minerva-app#page-course-view-participants .minerva-participants-header #action_bar > .d-flex {
+        justify-content: flex-start;
+    }
+    body.minerva-app#page-course-view-participants .minerva-participants-title {
+        text-align: left;
+    }
+    body.minerva-app#page-course-view-participants .userlist .initialbar {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body.minerva-app#page-course-view-participants .userlist .initialbargroups {
+        display: flex;
+        flex-wrap: wrap !important;
+        justify-content: flex-start !important;
+        gap: 4px;
+        width: 100%;
+        min-width: 0;
+    }
+    body.minerva-app#page-course-view-participants .userlist .initialbargroups .pagination {
+        flex-wrap: wrap;
+        gap: 4px;
+        max-width: 100%;
+        margin: 0;
+    }
+}

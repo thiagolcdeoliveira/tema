@@ -1,0 +1,74 @@
+body.minerva-app#page-backup-restorefile #region-main .tertiary-navigation {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0 !important;
+    padding: 0 0 20px !important;
+    box-sizing: border-box;
+}
+body.minerva-app#page-backup-restorefile #region-main .tertiary-navigation :is(.row, .row > *) {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-backup-restorefile #region-main .tertiary-navigation .navitem {
+    margin: 0;
+    padding: 0;
+}
+body.minerva-app#page-backup-restorefile #region-main .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-backup-restorefile #region-main h3 {
+    margin: 32px 0 12px !important;
+    font-size: 18px;
+    line-height: 1.5;
+}
+body.minerva-app#page-backup-restorefile #region-main .mform {
+    width: 100%;
+    max-width: none;
+    margin: 20px 0 32px;
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-backup-restorefile #region-main .mform .fitem {
+    display: block;
+    margin: 0 0 20px !important;
+}
+body.minerva-app#page-backup-restorefile #region-main .mform .fitem > :is(.col-form-label, .felement) {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding-inline: 0;
+    text-align: left;
+}
+body.minerva-app#page-backup-restorefile #region-main .mform .col-form-label {
+    margin-bottom: 12px;
+}
+body.minerva-app#page-backup-restorefile #region-main .mform .col-form-label:empty {
+    display: none;
+}
+body.minerva-app#page-backup-restorefile #region-main .filepicker-filelist {
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--minerva-line);
+    box-sizing: border-box;
+}
+body.minerva-app#page-backup-restorefile #region-main .backup-files-table {
+    width: 100%;
+    margin: 0;
+}
+body.minerva-app#page-backup-restorefile #region-main :is(.backup-files-table, .generaltable) :is(th, td) {
+    padding: 16px;
+    vertical-align: middle;
+    line-height: 1.6;
+}
+body.minerva-app#page-backup-restorefile #region-main .singlebutton {
+    margin: 16px 0 8px;
+}
+body.minerva-app#page-backup-restorefile #region-main :is(.singlebutton, .mform) .btn {
+    min-height: 44px;
+    margin: 0;
+}
+body.minerva-app#page-backup-restorefile #region-main :is(.table-responsive, .minerva-native-table-scroll) {
+    scrollbar-width: thin;
+    scrollbar-color: #8aaed9 #edf3fb;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-backup-restorefile #region-main :is(.table-responsive, .minerva-native-table-scroll) {
+    scrollbar-color: #507eaf #102a49;
+}

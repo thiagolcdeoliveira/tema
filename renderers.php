@@ -5,6 +5,110 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/badges/renderer.php');
 require_once($CFG->dirroot . '/course/renderer.php');
+require_once($CFG->dirroot . '/webservice/renderer.php');
+require_once($CFG->dirroot . '/admin/tool/task/renderer.php');
+require_once($CFG->dirroot . '/grade/renderer.php');
+require_once($CFG->dirroot . '/tag/classes/renderer.php');
+
+/** Place the native tag search and its actions on one content surface. */
+class theme_minerva_core_tag_renderer extends core_tag_renderer {
+    public function tag_search_page($query = '', $tagcollid = 0) {
+        $tagcloud = core_tag_collection::get_tag_cloud($tagcollid, false, 150, 'name', $query);
+        $hasresults = $tagcloud->get_count() > 0;
+        $actions = $this->page->button;
+        $this->page->set_button('');
+
+        return $this->output->render_from_template('theme_minerva/tag_search', [
+            'actions' => $actions,
+            'searchform' => $this->search_form($query, $tagcollid),
+            'tagcloud' => $hasresults ? $tagcloud->export_for_template($this->output) : null,
+            'filtering' => $query !== '',
+            'emptytext' => $hasresults ? '' : ($query !== '' ? get_string('notagsfound', 'tag', $query) :
+                get_string('tagsearchempty', 'theme_minerva')),
+        ]);
+    }
+}
+
+/** Keep grade editing beside the report filters, in the initial HTML. */
+class theme_minerva_core_grades_renderer extends core_grades_renderer {
+    public function render_action_bar(\core_grades\output\action_bar $actionbar): string {
+        $html = parent::render_action_bar($actionbar);
+        if (!in_array($this->page->pagetype, ['grade-report-grader-index', 'grade-report-singleview-index'], true) ||
+                !$this->page->button) {
+            return $html;
+        }
+        $fragment = new \theme_minerva\output\html_fragment($html);
+        $row = $fragment->first('.//div[contains(concat(" ", @class, " "), " d-flex ")]');
+        if ($row) {
+            $button = new \theme_minerva\output\html_fragment($this->page->button);
+            $slot = $fragment->document->createElement('div');
+            $slot->setAttribute('class', 'navitem minerva-grader-edit');
+            foreach ($button->root->childNodes as $node) {
+                $slot->appendChild($fragment->document->importNode($node, true));
+            }
+            $row->appendChild($slot);
+        }
+        return $fragment->contents();
+    }
+}
+
+/** Keep the scheduled-task title outside the rounded scrolling table. */
+class theme_minerva_tool_task_renderer extends tool_task_renderer {
+    public function scheduled_tasks_table($tasks, $lastchanged = '') {
+        $fragment = new \theme_minerva\output\html_fragment(parent::scheduled_tasks_table($tasks, $lastchanged));
+        $caption = $fragment->first('.//table/caption');
+        if ($caption) {
+            $table = $caption->parentNode;
+            $heading = $fragment->document->createElement('h2');
+            $heading->setAttribute('id', 'minerva-scheduled-tasks-title');
+            $heading->setAttribute('class', 'minerva-scheduled-tasks-title');
+            $heading->appendChild($fragment->document->createTextNode($caption->textContent));
+            $surface = $table;
+            if ($table->parentNode instanceof DOMElement && preg_match('/\b(no-overflow|table-responsive)\b/',
+                    $table->parentNode->getAttribute('class'))) {
+                $surface = $table->parentNode;
+            }
+            $surface->parentNode->insertBefore($heading, $surface);
+            $table->setAttribute('aria-labelledby', 'minerva-scheduled-tasks-title');
+            $table->removeChild($caption);
+        }
+        return $fragment->contents();
+    }
+}
+
+/** Bound the large administrator API reference without changing web services. */
+class theme_minerva_core_webservice_renderer extends core_webservice_renderer {
+    public function documentation_html($functions, $printableformat, $activatedprotocol,
+            $authparams, $parenturl = '/webservice/wsdoc.php') {
+        if ($this->page->url->get_path() !== '/admin/webservice/documentation.php' || $printableformat) {
+            return parent::documentation_html($functions, $printableformat, $activatedprotocol, $authparams, $parenturl);
+        }
+        $query = trim(optional_param('minerva_api_search', '', PARAM_TEXT));
+        if ($query !== '') {
+            $functions = array_filter($functions, static fn($name) =>
+                stripos($name, $query) !== false, ARRAY_FILTER_USE_KEY);
+        }
+        $total = count($functions);
+        $perpage = 20;
+        $page = min(max(0, optional_param('minerva_api_page', 0, PARAM_INT)),
+            max(0, (int) ceil($total / $perpage) - 1));
+        $url = new moodle_url($parenturl, ['minerva_api_search' => $query]);
+        $form = html_writer::tag('label', get_string('search'), ['for' => 'minerva-api-search']);
+        $form .= html_writer::empty_tag('input', ['id' => 'minerva-api-search', 'type' => 'search',
+            'name' => 'minerva_api_search', 'value' => $query, 'class' => 'form-control']);
+        $form .= html_writer::tag('button', get_string('search'), ['type' => 'submit', 'class' => 'btn btn-primary']);
+        $html = html_writer::tag('form', $form, ['action' => (new moodle_url($parenturl))->out(false),
+            'method' => 'get', 'class' => 'minerva-api-search']);
+        $html .= html_writer::div(get_string('apidoccount', 'theme_minerva', (object) [
+            'shown' => min($perpage, max(0, $total - $page * $perpage)), 'total' => $total,
+        ]), 'minerva-api-count');
+        $pagination = $this->output->paging_bar($total, $page, $perpage, $url, 'minerva_api_page');
+        $html .= $pagination;
+        $html .= parent::documentation_html(array_slice($functions, $page * $perpage, $perpage, true),
+            false, $activatedprotocol, $authparams, $parenturl);
+        return $html . $pagination;
+    }
+}
 
 /** Render the catalogue's native toolbar beside its tabs from the first paint. */
 class theme_minerva_core_course_renderer extends core_course_renderer {
@@ -77,6 +181,18 @@ class theme_minerva_core_user_myprofile_renderer extends \core_user\output\mypro
             return $fragment->first('.//li') ? $fragment->contents() : '';
         }
         $html = parent::render_category($category);
+        if ($this->page->pagetype === 'user-profile' && $category->name === 'coursedetails' &&
+                isset($category->nodes['courseprofiles'])) {
+            $fragment = new \theme_minerva\output\html_fragment($html);
+            $heading = $fragment->first('./section/div/h3');
+            $details = $fragment->first('.//li[@data-minerva-profile-node="courseprofiles"]/dl');
+            $courses = $fragment->first('.//li[@data-minerva-profile-node="courseprofiles"]/dl/dd/ul');
+            if ($heading && $details && $courses) {
+                $heading->textContent = $category->nodes['courseprofiles']->title;
+                $details->parentNode->replaceChild($courses, $details);
+                $html = $fragment->contents();
+            }
+        }
         return preg_replace('/^<section\b/', '<section data-minerva-profile-category="' . s($category->name) . '"', $html, 1);
     }
 }

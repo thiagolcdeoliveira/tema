@@ -1,0 +1,17 @@
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-customcert-manage_templates #region-main table thead :is(th, td) {
+    background: #060f1a !important;
+    color: var(--minerva-ink) !important;
+    border-color: var(--minerva-line) !important;
+    --bs-table-bg: #060f1a;
+    --bs-table-color: var(--minerva-ink);
+    box-shadow: none !important;
+}
+body.minerva-app#page-mod-customcert-manage_templates #region-main .singlebutton {
+    display: inline-block;
+    margin-top: 24px;
+    margin-right: 12px;
+    vertical-align: top;
+}
+body.minerva-app#page-mod-customcert-manage_templates #region-main .singlebutton form {
+    margin: 0;
+}

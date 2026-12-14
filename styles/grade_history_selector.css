@@ -1,0 +1,126 @@
+body.minerva-app .moodle-dialogue-base:has(.usp-wrap) {
+    max-width: calc(100vw - 32px);
+}
+body.minerva-app .moodle-dialogue-wrap:has(.usp-wrap) {
+    overflow: hidden;
+    border: 1px solid var(--minerva-line) !important;
+    border-radius: 16px !important;
+    background: var(--minerva-surface) !important;
+    color: var(--minerva-ink);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, .25) !important;
+}
+body.minerva-app .moodle-dialogue-wrap:has(.usp-wrap) .moodle-dialogue-hd {
+    padding: 20px 24px !important;
+    border-bottom: 1px solid var(--minerva-line);
+    background: transparent !important;
+    color: var(--minerva-ink);
+}
+body.minerva-app .moodle-dialogue-wrap:has(.usp-wrap) h1 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--minerva-ink);
+}
+body.minerva-app .moodle-dialogue-wrap:has(.usp-wrap) .moodle-dialogue-bd {
+    padding: 20px 24px 24px !important;
+    background: transparent !important;
+    color: var(--minerva-ink);
+}
+body.minerva-app .gradereport_history_usp .usp-search {
+    text-align: left;
+}
+body.minerva-app .gradereport_history_usp .usp-search form {
+    display: flex;
+    gap: 12px;
+    margin: 0 0 12px;
+}
+body.minerva-app .gradereport_history_usp .usp-search-field {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 10px 12px;
+    min-height: 44px;
+    border: 1px solid var(--minerva-line);
+    border-radius: 8px;
+    background: var(--minerva-surface-2, var(--minerva-surface));
+    color: var(--minerva-ink);
+}
+body.minerva-app .gradereport_history_usp :is(.usp-search-btn, .usp-finish input) {
+    padding: 10px 16px;
+    min-height: 44px;
+    margin: 0;
+    border: 1px solid #0863db;
+    border-radius: 8px;
+    background: #0863db;
+    color: #fff;
+    font-weight: 600;
+}
+body.minerva-app .gradereport_history_usp .usp-results-count {
+    margin: 0 0 16px;
+    color: var(--minerva-muted);
+    line-height: 1.5;
+}
+body.minerva-app .gradereport_history_usp .usp-ajax-content {
+    height: min(375px, 45vh);
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+    background: var(--minerva-surface);
+    scrollbar-color: var(--minerva-primary) var(--minerva-surface);
+}
+body.minerva-app .gradereport_history_usp .usp-user {
+    display: grid;
+    grid-template-columns: 20px 36px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border: 0;
+    border-bottom: 1px solid var(--minerva-line);
+    background: transparent !important;
+    color: var(--minerva-ink);
+}
+body.minerva-app .gradereport_history_usp :is(.usp-checkbox, .usp-picture, .usp-user .details) {
+    float: none;
+    margin: 0;
+    padding: 0;
+}
+body.minerva-app .gradereport_history_usp .usp-picture img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+body.minerva-app .gradereport_history_usp .usp-user .details {
+    line-height: 1.6;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+body.minerva-app .gradereport_history_usp .usp-user .details label {
+    font-weight: 600;
+    color: var(--minerva-ink);
+}
+body.minerva-app .gradereport_history_usp .usp-finish {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 20px;
+}
+body.minerva-app .gradereport_history_usp .usp-loading-lightbox {
+    background: var(--minerva-surface);
+    border-radius: 10px;
+}
+body.minerva-app.path-grade-report-history #region-main .tertiary-navigation {
+    width: 100%;
+    margin: 0 0 24px !important;
+    padding: 0 0 20px !important;
+    border-bottom: 1px solid var(--minerva-line);
+}
+body.minerva-app.path-grade-report-history .tertiary-navigation.full-width-bottom-border::before,
+body.minerva-app.path-grade-report-history .tertiary-navigation.full-width-bottom-border::after,
+body.minerva-app.path-grade-report-history .tertiary-navigation .navitem-divider {
+    display: none !important;
+}
+body.minerva-app.path-grade-report-history .tertiary-navigation :is(.row, .navitem) {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+body.minerva-app.path-grade-report-history .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0;
+}

@@ -1,0 +1,61 @@
+body.minerva-app #page-header:has(.page-header-image) {
+    padding: 14px 55px;
+    min-height: 0;
+    height: auto;
+}
+body.minerva-app #page-header:has(.page-header-image) > .w-100 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 24px;
+    align-items: center;
+    font-size: .76rem;
+    line-height: 1.6;
+}
+body.minerva-app #page-header:has(.page-header-image) > .w-100 > .flex-wrap {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+}
+body.minerva-app #page-header:has(.page-header-image) > .w-100 > .align-items-center {
+    grid-column: 2;
+    grid-row: 1;
+}
+body.minerva-app #page-header:has(.page-header-image) .page-context-header {
+    margin: 0 !important;
+    padding: 0;
+}
+body.minerva-app #page-header:has(.page-header-image) .page-header-headings {
+    display: none;
+}
+body.minerva-app #page-header:has(.page-header-image) .page-header-image {
+    margin: 0 !important;
+    float: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+body.minerva-app #page-header:has(.page-header-image) .page-header-image :is(.activityiconcontainer, .content, img) {
+    width: 28px;
+    height: 28px;
+    max-width: 28px;
+    max-height: 28px;
+    margin: 0 !important;
+}
+body.minerva-app #page-header:has(.page-header-image) .breadcrumb {
+    padding: 0;
+    margin: 0 !important;
+    line-height: 1.6;
+    font-size: inherit;
+}
+body.minerva-app #page-header:has(.page-header-image) .header-extras-container {
+    grid-column: 1 / -1;
+    margin: 0 !important;
+}
+body.minerva-app #page-header:has(.page-header-image) :is(#course-header, .header-actions-container, .header-extras-container):not(:has(*)) {
+    display: none;
+}
+@media (max-width: 767.98px) {
+    body.minerva-app #page-header:has(.page-header-image) {
+        padding-inline: 40px;
+    }
+}

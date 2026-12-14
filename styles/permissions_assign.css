@@ -1,0 +1,61 @@
+body.minerva-app#page-admin-roles-assign #region-main .tertiary-navigation {
+    margin: 0 0 24px;
+    padding: 0;
+}
+body.minerva-app#page-admin-roles-assign #region-main .tertiary-navigation .navitem {
+    margin: 0;
+    padding: 0;
+}
+body.minerva-app#page-admin-roles-assign #region-main .tertiary-navigation .dropdown-toggle {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+body.minerva-app#page-admin-roles-assign #region-main > [role="main"] > h2 {
+    margin: 0 0 24px;
+    line-height: 1.5;
+}
+body.minerva-app#page-admin-roles-assign #region-main > [role="main"] > h3 {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+body.minerva-app#page-admin-roles-assign #assignrole {
+    width: 100%;
+    margin: 0;
+}
+body.minerva-app#page-admin-roles-assign #assignrole :is(th, td) {
+    padding: 16px 20px;
+    vertical-align: middle;
+    line-height: 1.6;
+}
+body.minerva-app#page-admin-roles-assign #assignrole .role {
+    width: 28%;
+    min-width: 140px;
+    font-weight: 600;
+}
+body.minerva-app#page-admin-roles-assign #assignrole .userrole {
+    width: 30%;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+body.minerva-app#page-admin-roles-assign #assignrole thead th:last-child {
+    text-align: center;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-admin-roles-assign #assignrole thead :is(th, td) {
+    background: #060f1a !important;
+    color: #e7efff;
+    border-color: var(--minerva-line);
+    --bs-table-bg: #060f1a;
+    --bs-table-accent-bg: transparent;
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-admin-roles-assign #assignrole tbody tr > :is(th, td) {
+    background: var(--minerva-surface) !important;
+    border-color: var(--minerva-line);
+    box-shadow: none;
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-admin-roles-assign #assignrole tbody tr:hover > :is(th, td) {
+    background: #173858 !important;
+}

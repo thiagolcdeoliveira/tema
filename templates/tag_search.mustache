@@ -1,0 +1,20 @@
+{{! Tag search and its authorized page actions. }}
+<section class="minerva-tag-search" aria-labelledby="minerva-tag-search-title">
+    <div class="minerva-tag-search__toolbar">
+        <div class="minerva-tag-search__field">
+            <h2 id="minerva-tag-search-title">{{#str}}searchtags, tag{{/str}}</h2>
+            <div id="tag-search-box">{{{searchform}}}</div>
+        </div>
+        {{#actions}}
+            <div class="minerva-tag-search__actions">{{{actions}}}</div>
+        {{/actions}}
+    </div>
+    <section id="tag-search-results" aria-labelledby="minerva-tag-results-title">
+        <h3 id="minerva-tag-results-title">
+            {{#filtering}}{{#str}}tagsearchresults, theme_minerva{{/str}}{{/filtering}}
+            {{^filtering}}{{#str}}tagsearchavailable, theme_minerva{{/str}}{{/filtering}}
+        </h3>
+        {{#tagcloud}}{{> core_tag/tagcloud}}{{/tagcloud}}
+        {{#emptytext}}<p class="tag-search-empty">{{emptytext}}</p>{{/emptytext}}
+    </section>
+</section>

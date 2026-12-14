@@ -6,8 +6,18 @@
         {{#profilemetadata}}<ul class="minerva-profile-meta">{{{profilemetadata}}}</ul>{{/profilemetadata}}
         {{#profileextra}}<ul class="minerva-profile-extra">{{{profileextra}}}</ul>{{/profileextra}}
     </div>
-    <div class="minerva-profile-actions">
-        {{#pageheadingbutton}}<div class="minerva-profile-page-actions">{{{pageheadingbutton}}}</div>{{/pageheadingbutton}}
-        {{{profileedit}}}
-    </div>
+    {{#profileactionsmenu}}
+        <div class="dropdown minerva-profile-menu">
+            <button type="button" class="btn btn-outline-primary" id="minerva-profile-menu-toggle"
+                data-bs-toggle="dropdown" aria-expanded="false" aria-controls="minerva-profile-menu-items"
+                aria-label="{{#str}}moreactions, core{{/str}}">
+                {{#pix}}i/menu, core{{/pix}}
+            </button>
+            <div class="dropdown-menu dropdown-menu-end" id="minerva-profile-menu-items"
+                aria-labelledby="minerva-profile-menu-toggle">
+                {{{profileactionsmenu}}}
+            </div>
+        </div>
+    {{/profileactionsmenu}}
+    {{#profileedit}}<div class="minerva-profile-actions">{{{profileedit}}}</div>{{/profileedit}}
 </div>

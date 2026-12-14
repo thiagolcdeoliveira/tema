@@ -1,0 +1,88 @@
+body.minerva-app#page-backup-copy #region-main .tertiary-navigation {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0 !important;
+    padding: 0 0 20px !important;
+    box-sizing: border-box;
+}
+body.minerva-app#page-backup-copy #region-main .tertiary-navigation :is(.row, .row > *) {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-backup-copy #region-main .tertiary-navigation .navitem {
+    padding: 0;
+    margin: 0;
+}
+body.minerva-app#page-backup-copy #region-main .tertiary-navigation .dropdown-toggle {
+    padding-inline: 0 !important;
+}
+body.minerva-app#page-backup-copy #region-main .mform {
+    width: 100%;
+    max-width: none;
+    padding-inline: 0 !important;
+    margin: 0;
+}
+body.minerva-app#page-backup-copy #region-main .mform > .form-text {
+    margin: 0 0 28px !important;
+    line-height: 1.7;
+    font-size: 14px;
+}
+body.minerva-app#page-backup-copy #region-main .mform .fitem.row {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 24px;
+    margin: 0 0 24px !important;
+}
+body.minerva-app#page-backup-copy #region-main .mform .fitem.row > :is(.col-form-label, .felement) {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+    line-height: 1.6;
+}
+body.minerva-app#page-backup-copy #region-main .mform input[name="fullname"] {
+    width: min(640px, 100%);
+}
+body.minerva-app#page-backup-copy #region-main .mform :is(input[name="shortname"], input[name="idnumber"]) {
+    width: min(420px, 100%);
+}
+body.minerva-app#page-backup-copy #region-main .mform :is(input[type="text"], select, .btn) {
+    min-height: 44px;
+    max-width: 100%;
+}
+body.minerva-app#page-backup-copy #region-main .mform .felement .fgroup,
+body.minerva-app#page-backup-copy #region-main .mform .felement > div > .d-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px !important;
+}
+body.minerva-app#page-backup-copy #region-main .mform .form-autocomplete-selection {
+    margin-bottom: 8px;
+}
+body.minerva-app#page-backup-copy #region-main .mform .form-autocomplete-input {
+    position: relative;
+    width: min(420px, 100%);
+}
+body.minerva-app#page-backup-copy #region-main .mform .form-autocomplete-input input {
+    width: 100%;
+    padding-right: 36px;
+}
+body.minerva-app#page-backup-copy #region-main #fgroup_id_buttonar {
+    margin-top: 28px !important;
+}
+body.minerva-app#page-backup-copy #region-main #fgroup_id_buttonar .btn {
+    margin: 0 !important;
+}
+body.minerva-app#page-backup-copy #region-main #fgroup_id_buttonar .felement .fitem {
+    margin: 0 !important;
+}
+@media (max-width: 991.98px) {
+    body.minerva-app#page-backup-copy #region-main .mform .fitem.row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    body.minerva-app#page-backup-copy #region-main #fgroup_id_buttonar > .col-form-label:empty {
+        display: none;
+    }
+}

@@ -1,0 +1,103 @@
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-customcert-edit #region-main table.generaltable thead :is(th, td) {
+    background: #060f1a !important;
+    color: var(--minerva-ink) !important;
+    border-color: var(--minerva-line) !important;
+    --bs-table-bg: #060f1a;
+    --bs-table-color: var(--minerva-ink);
+    box-shadow: none !important;
+}
+body.minerva-app#page-mod-customcert-edit .mform .addpage {
+    border-top: 0 !important;
+    margin-top: 24px;
+    padding-top: 0;
+}
+body.minerva-app#page-mod-customcert-edit #region-main {
+    padding: 28px !important;
+}
+body.minerva-app#page-mod-customcert-edit #region-main > div:has(> form.mform) {
+    width: 100%;
+    max-width: none;
+    padding: 0 !important;
+    margin: 24px 0 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+body.minerva-app#page-mod-customcert-edit .mform .fitem.row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px 24px;
+    margin: 0 0 24px !important;
+}
+body.minerva-app#page-mod-customcert-edit .mform .fitem.row > :is(.col-form-label, .felement) {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+}
+body.minerva-app#page-mod-customcert-edit .mform .col-form-label {
+    padding-top: 10px !important;
+    line-height: 1.5;
+}
+body.minerva-app#page-mod-customcert-edit .mform input[type="text"] {
+    width: min(180px, 100%);
+    min-height: 44px;
+}
+body.minerva-app#page-mod-customcert-edit .mform input[name="name"] {
+    width: min(600px, 100%);
+}
+body.minerva-app#page-mod-customcert-edit .mform :is(.fgroup, .felement > div) {
+    min-width: 0;
+    max-width: 100%;
+}
+body.minerva-app#page-mod-customcert-edit .mform .felement .d-flex {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+body.minerva-app#page-mod-customcert-edit .mform .felement .d-flex > .fitem {
+    margin: 0 !important;
+}
+body.minerva-app#page-mod-customcert-edit .elementstable {
+    width: 100%;
+    margin: 0 0 16px;
+}
+body.minerva-app#page-mod-customcert-edit .elementstable :is(th, td) {
+    padding: 14px 16px;
+    vertical-align: middle;
+}
+body.minerva-app#page-mod-customcert-edit .elementstable .action-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+}
+body.minerva-app#page-mod-customcert-edit .elementstable .action-icon .icon {
+    margin: 0;
+}
+body.minerva-app#page-mod-customcert-edit .addpage {
+    margin-bottom: 24px;
+}
+body.minerva-app#page-mod-customcert-edit .mform > fieldset {
+    margin-top: 28px;
+    padding: 24px !important;
+}
+body.minerva-app#page-mod-customcert-edit #fitem_id_notemplates .alert {
+    margin: 0;
+    padding: 16px;
+    text-align: left;
+    background: var(--minerva-surface);
+    border: 1px solid var(--minerva-line);
+    border-radius: 10px;
+}
+@media (max-width: 767px) {
+    body.minerva-app#page-mod-customcert-edit #region-main {
+        padding: 20px !important;
+    }
+    body.minerva-app#page-mod-customcert-edit .mform .fitem.row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
