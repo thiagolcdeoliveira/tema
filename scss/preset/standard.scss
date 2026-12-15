@@ -1585,6 +1585,10 @@ body#page-message-output-popup-notifications .minerva-notification-toolbar {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+
+    @include media-breakpoint-up(md) {
+        padding-inline: 15px; // Match the main content inset applied by Boost.
+    }
 }
 body#page-message-output-popup-notifications .minerva-notification-toolbar h2 {
     margin: 0 0 4px;
@@ -1602,12 +1606,12 @@ body#page-message-output-popup-notifications .notification-area {
     overflow: hidden;
     border: 1px solid var(--minerva-line);
     border-radius: var(--minerva-radius);
-    background: #fff;
+    background: var(--minerva-surface);
 }
 body#page-message-output-popup-notifications .notification-area .control-area {
     width: min(360px, 36%);
     border-right: 1px solid var(--minerva-line);
-    background: #fff;
+    background: var(--minerva-surface);
     scrollbar-color: #bbd0ef transparent;
     scrollbar-width: thin;
 }
@@ -1616,13 +1620,13 @@ body#page-message-output-popup-notifications .notification-area .content-area {
     width: max(64%, calc(100% - 360px));
     height: 100%;
     flex-direction: column;
-    background: #fff;
+    background: var(--minerva-surface);
 }
 body#page-message-output-popup-notifications .notification-area .content-item-container {
     border: 0;
     border-bottom: 1px solid var(--minerva-line);
     border-radius: 0;
-    background: #fff;
+    background: var(--minerva-surface);
 }
 body#page-message-output-popup-notifications .notification-area .content-item-container.unread {
     border-left: 3px solid var(--minerva-primary);
@@ -1654,7 +1658,7 @@ body#page-message-output-popup-notifications .notification-area .content-area > 
     min-height: 0;
     flex: 1 1 auto;
     padding: 26px;
-    background: #fff;
+    background: var(--minerva-surface);
 }
 body#page-message-output-popup-notifications .notification-area .content-area > .empty-text {
     max-width: 370px;
@@ -1846,6 +1850,10 @@ body.minerva-app #nav-notification-popover-container .popover-region-footer-cont
     line-height: 1;
 }
 
+body.minerva-app [data-region="right-hand-drawer"].drawer:has(> [data-region="message-drawer"]) {
+    z-index: 1026; // Above the course and block drawer toggles.
+}
+
 // The message drawer's close icon inherits a light colour from Moodle's
 // drawer header. Give it a dedicated, always-visible control.
 body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"] {
@@ -1871,11 +1879,11 @@ body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"] .
 }
 
 body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"]::before {
-    color: #0759d7;
-    content: "\00d7";
-    font-size: 1.45rem;
-    font-weight: 500;
-    line-height: 1;
+    content: "";
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    mask: url([[pix:moodle|i/window_close]]) center / contain no-repeat;
 }
 
 body.minerva-app [data-region="right-hand-drawer"] [data-action="closedrawer"]:hover,

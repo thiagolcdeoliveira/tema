@@ -325,6 +325,8 @@ if ($ismydashboard && isloggedin() && !isguestuser()) {
 if ($iscoursepage && isloggedin() && !isguestuser()) {
     $modinfo = get_fast_modinfo($COURSE);
     $sectionactivities = $modinfo->get_sections();
+    $completion = new completion_info($COURSE);
+    $forumtypes = $modinfo->get_instances_of('forum') ? $DB->get_records_menu('forum', ['course' => $COURSE->id], '', 'id, type') : [];
     $completionstates = $DB->get_records_sql_menu(
         'SELECT cmc.coursemoduleid, cmc.completionstate
            FROM {course_modules_completion} cmc
@@ -333,12 +335,14 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
         ['courseid' => $COURSE->id, 'userid' => $USER->id]
     );
     $activitycount = 0;
+    $trackedactivitycount = 0;
     $completedcount = 0;
     $continueurl = '';
+    $firstactivityurl = '';
     $currentsectionid = $PAGE->url->get_path() === '/course/section.php' ?
         (int)$PAGE->url->get_param('id') : 0;
     foreach ($modinfo->get_section_info_all() as $sectionnumber => $sectioninfo) {
-        if ($sectionnumber === 0 || !$sectioninfo->uservisible) {
+        if (!$sectioninfo->uservisible) {
             continue;
         }
         $sectionactivitycount = 0;
@@ -347,13 +351,27 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
             if (!$cm->uservisible) {
                 continue;
             }
-            $sectionactivitycount++;
-            $activitycount++;
-            $completed = !empty($completionstates[$cmid]);
-            if ($completed) {
-                $completedcount++;
-            } else if (!$continueurl && $cm->url) {
-                $continueurl = $cm->url->out(false);
+            $tracking = (int)$completion->is_enabled($cm);
+            if (!$cm->deletioninprogress && ($tracking === COMPLETION_TRACKING_MANUAL ||
+                    theme_minerva_activity_accepts_response($cm, $forumtypes[$cm->instance] ?? null))) {
+                $sectionactivitycount++;
+                $activitycount++;
+                if (!$firstactivityurl && $cm->url) {
+                    $firstactivityurl = $cm->url->out(false);
+                }
+
+                // Only tracked activities contribute to a completion percentage Moodle can confirm.
+                if ($tracking !== COMPLETION_TRACKING_NONE) {
+                    $trackedactivitycount++;
+                    if (!empty($completionstates[$cmid])) {
+                        $completedcount++;
+                    } else if (!$continueurl && $cm->url) {
+                        $continueurl = $cm->url->out(false);
+                    }
+                }
+            }
+            if ($sectionnumber === 0) {
+                continue;
             }
             if ($cm->url && count($coursematerials) < 5 &&
                     in_array($cm->modname, ['resource', 'page', 'url', 'book', 'folder'], true)) {
@@ -369,6 +387,9 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
                     'action' => get_string('courseopenforum', 'theme_minerva'),
                 ];
             }
+        }
+        if ($sectionnumber === 0) {
+            continue;
         }
         $isactivesection = $currentsectionid > 0 && $currentsectionid === (int)$sectioninfo->id;
         $sectionname = format_string(get_section_name($COURSE, $sectioninfo));
@@ -391,7 +412,7 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
             'action' => get_string('coursecontactsupport', 'theme_minerva'),
         ];
     }
-    $courseprogress = $activitycount ? (int)floor(100 * $completedcount / $activitycount) : 0;
+    $courseprogress = $trackedactivitycount ? (int)floor(100 * $completedcount / $trackedactivitycount) : 0;
     $coursehero = [
         'title' => format_string($COURSE->fullname),
         'description' => shorten_text(trim(strip_tags(format_text($COURSE->summary, $COURSE->summaryformat))), 190),
@@ -404,9 +425,9 @@ if ($iscoursepage && isloggedin() && !isguestuser()) {
         'activities' => $activitycount,
         'completedactivities' => $completedcount,
         'progressdetail' => get_string('coursecompletedof', 'theme_minerva',
-            (object)['completed' => $completedcount, 'total' => $activitycount]),
+            (object)['completed' => $completedcount, 'total' => $trackedactivitycount]),
         'modules' => count($coursemodules),
-        'continueurl' => $continueurl ?: ($coursematerials[0]['url'] ??
+        'continueurl' => $continueurl ?: $firstactivityurl ?: ($coursematerials[0]['url'] ??
             (new moodle_url('/course/view.php', ['id' => $COURSE->id]))->out(false)),
         'continueaction' => $courseprogress >= 100 ? get_string('reviewcourse', 'theme_minerva') :
             get_string('continuelearning', 'theme_minerva'),

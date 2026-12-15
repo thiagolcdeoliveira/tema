@@ -1872,6 +1872,25 @@ html[data-minerva-theme="dark"] {
             background-color: var(--minerva-surface);
         }
         :is(.dropdown-item, .popover-body, .modal-title) { color: var(--minerva-ink); }
+        .message-app .simplesearchform .btn-submit {
+            color: var(--minerva-ink);
+            border-color: var(--minerva-line);
+            background-color: #102a49;
+            box-shadow: none;
+
+            &:is(:hover, :focus-visible) { background-color: #17406c; }
+            &:focus-visible { outline: 2px solid var(--minerva-primary); outline-offset: -2px; }
+        }
+        [data-region="message-drawer"] [data-action="closedrawer"] {
+            color: var(--minerva-primary) !important;
+            border-color: var(--minerva-line);
+            background-color: #102a49 !important; // Overrides the light drawer control.
+
+            &:is(:hover, :focus-visible) {
+                border-color: var(--minerva-primary);
+                background-color: #17406c !important;
+            }
+        }
         .dropdown-item:is(:hover, :focus, .active) { color: #fff; background: #17406c; }
         .choicelist:has(:is([data-action="cmNoGroups"], [data-action="cmHide"])) > .selected {
             --bs-border-color: var(--minerva-primary);
@@ -2138,6 +2157,20 @@ html[data-minerva-theme="dark"] {
         .content-item-container.unread { background: #102a49; }
         .content-item-container:is(:hover, :focus, .selected) { color: #fff; background: #17406c; }
         .content-item-container .content-item-footer .timestamp { color: var(--minerva-muted); }
+    }
+    body#page-message-output-popup-notifications .notification-area {
+        .control-area { scrollbar-color: #507eaf transparent; }
+        .control-area > .empty-text { color: var(--minerva-muted); }
+
+        .content-item-container.unread { background-color: #102a49; }
+        .content-item-container:is(:hover, .selected, :focus-within) { background-color: #17406c; }
+        .content-item-container:hover .content-item-footer .timestamp { color: var(--minerva-muted); }
+
+        .content-area > :is(.header, .footer) { background-color: #102a49; }
+        .content-area > .footer a {
+            border-color: var(--minerva-line);
+            background-color: var(--minerva-surface);
+        }
     }
     body.minerva-app#page-calendar-view {
         .calendarwrapper .calendarmonth th {

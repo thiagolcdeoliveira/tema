@@ -88,3 +88,26 @@ function theme_minerva_get_page_area(string $path, string $layout): string {
     return ['admin' => 'management', 'report' => 'grades', 'mypublic' => 'account',
         'mycourses' => 'catalog'][$layout] ?? 'learning';
 }
+
+/**
+ * Check whether a module offers a learner submission or response.
+ *
+ * @param cm_info $cm The course module.
+ * @param string|null $forumtype The configured forum type, when applicable.
+ * @return bool Whether the module offers a submission or response.
+ */
+function theme_minerva_activity_accepts_response(cm_info $cm, ?string $forumtype = null): bool {
+    global $CFG;
+
+    if ($cm->modname === 'assign') {
+        require_once($CFG->dirroot . '/mod/assign/locallib.php');
+        $assignment = new assign($cm->context, $cm, $cm->get_course());
+        return $assignment->is_any_submission_plugin_enabled();
+    }
+
+    if ($cm->modname === 'forum') {
+        return $forumtype !== null && $forumtype !== 'news';
+    }
+
+    return in_array($cm->modname, ['choice', 'data', 'feedback', 'glossary', 'quiz', 'wiki', 'workshop'], true);
+}
