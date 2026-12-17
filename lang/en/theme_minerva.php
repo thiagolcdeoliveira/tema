@@ -135,3 +135,5 @@ $string['notificationpreferenceslink'] = 'Preferences';
 $string['apidoccount'] = 'Showing {$a->shown} of {$a->total} functions.';
 $string['coursecollapsealltitle'] = 'Collapse All';
 $string['courseexpandalltitle'] = 'Expand All';
+$string['availabilitywarninglabel'] = 'View restriction warning';
+$string['availabilitywarningmessage'] = 'Fill in or select the required information for this restriction.';

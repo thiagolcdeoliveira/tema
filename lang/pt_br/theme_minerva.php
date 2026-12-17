@@ -135,3 +135,5 @@ $string['notificationinboxhelp'] = 'Selecione um aviso para ler os detalhes e ac
 $string['notificationpreferenceslink'] = 'Preferências';
 $string['coursecollapsealltitle'] = 'Contrair Tudo';
 $string['courseexpandalltitle'] = 'Expandir Tudo';
+$string['availabilitywarninglabel'] = 'Ver aviso da restrição';
+$string['availabilitywarningmessage'] = 'Preencha ou selecione o que falta nesta restrição.';

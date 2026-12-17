@@ -109,8 +109,17 @@ $isforumsettings = $pagepath !== '/mod/forum/view.php' &&
 $isassignmentsettings = ($isactivitysettings && strpos($PAGE->pagetype, 'mod-assign-') === 0) ||
     in_array($pagepath, ['/mod/assign/overrides.php', '/mod/assign/overrideedit.php'], true);
 $iscertificatesettings = ($isactivitysettings && $PAGE->pagetype === 'mod-customcert-mod') ||
-    in_array($pagepath, ['/mod/customcert/edit.php', '/mod/customcert/edit_element.php', '/mod/customcert/verify_certificate.php'], true);
-if (($isactivitysettings || $iscertificatesettings) && $headercontent && empty($headercontent['completion']) &&
+    in_array($pagepath, [
+        '/mod/customcert/edit.php', '/mod/customcert/edit_element.php',
+        '/mod/customcert/load_template.php', '/mod/customcert/verify_certificate.php',
+    ], true);
+$isactivitymanagement = in_array($pagepath, [
+    '/mod/book/edit.php', '/mod/book/tool/importhtml/index.php', '/mod/book/view.php',
+    '/mod/data/field.php', '/mod/data/templates.php', '/mod/data/preset.php', '/mod/h5pactivity/report.php',
+    '/mod/workshop/allocation.php', '/mod/workshop/assessment.php', '/mod/workshop/editform.php',
+    '/mod/workshop/switchphase.php', '/mod/workshop/submission.php',
+], true);
+if (($isactivitysettings || $iscertificatesettings || $isactivitymanagement) && $headercontent && empty($headercontent['completion']) &&
         empty($headercontent['additional_items']) && empty($headercontent['description'])) {
     $headercontent['minervaempty'] = true;
 }

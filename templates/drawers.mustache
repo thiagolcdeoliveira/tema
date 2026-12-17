@@ -98,6 +98,9 @@ document.documentElement.dataset.minervaSidebarSection =
                         'html[data-minerva-editor-theme="dark"] td,html[data-minerva-editor-theme="dark"] th {border-color:#6581a5}' +
                         'html[data-minerva-editor-theme="light"],html[data-minerva-editor-theme="light"] body {background:#fff!important;color:#09254a!important;color-scheme:light}' +
                         'html[data-minerva-editor-theme="light"] a {color:#0863db!important}';
+                    if (frame.closest('#page-mod-data-templates #edittemplateform')) {
+                        style.textContent += 'html[data-minerva-editor-theme="dark"] {scrollbar-color:#507eaf #102a49}';
+                    }
                     doc.head.appendChild(style);
                 }
             } catch (e) { /* Embedded content on other origins keeps its own appearance. */ }
@@ -434,11 +437,53 @@ document.documentElement.dataset.minervaSidebarSection =
         {{> theme_boost/footer}}
     </div>
     {{{output.standard_after_main_region_html}}}
+    <template id="minerva-availability-warning">
+        <details class="minerva-availability-warning">
+            <summary aria-label="{{#str}}availabilitywarninglabel, theme_minerva{{/str}}">
+                <img src="{{config.wwwroot}}/pix/i/warning.svg" alt="" width="18" height="18">
+            </summary>
+            <div class="minerva-availability-warning-message">
+                {{#str}}availabilitywarningmessage, theme_minerva{{/str}}
+            </div>
+        </details>
+    </template>
     {{#sidebarcalendaractive}}<span id="minerva-calendar-text" hidden data-day-title="{{#str}}calendardayevents, theme_minerva{{/str}}" data-month-title="{{#str}}calendarmonthevents, theme_minerva{{/str}}" data-empty-day="{{#str}}calendaremptyday, theme_minerva{{/str}}" data-empty-month="{{#str}}calendaremptymonth, theme_minerva{{/str}}"></span>{{/sidebarcalendaractive}}
 </div>
 </body>
 </html>
 {{#js}}
+(function() {
+    var field = document.getElementById('fitem_id_availabilityconditionsjson');
+    var template = document.getElementById('minerva-availability-warning');
+    if (!field || !template) { return; }
+
+    function syncWarnings() {
+        field.querySelectorAll(':is(.availability-item, .availability-none) > .badge.bg-warning').forEach(function(marker) {
+            var warning = marker.nextElementSibling;
+            var message = marker.textContent.trim();
+            if (!warning?.matches('.minerva-availability-warning')) {
+                if (!message) { return; }
+                warning = template.content.firstElementChild.cloneNode(true);
+                marker.after(warning);
+            }
+            warning.hidden = !message || marker.parentElement.getAttribute('aria-hidden') === 'true';
+            if (warning.hidden) { warning.removeAttribute('open'); }
+        });
+    }
+
+    document.addEventListener('click', function(event) {
+        field.querySelectorAll('.minerva-availability-warning[open]').forEach(function(warning) {
+            if (!warning.contains(event.target)) { warning.removeAttribute('open'); }
+        });
+    });
+    syncWarnings();
+    new MutationObserver(syncWarnings).observe(field, {
+        childList: true,
+        subtree: true,
+        attributeFilter: ['aria-hidden']
+    });
+}());
+
 (function() {
     var sections = document.querySelector('.minerva-course-sections');
     if (!sections) { return; }
@@ -550,12 +595,15 @@ document.documentElement.dataset.minervaSidebarSection =
 // Let native actions escape their horizontally scrolling table without moving
 // them out of Moodle's DOM (which would break delegated menu handlers).
 (function() {
+    var isDataFields = document.body.classList.contains('path-mod-data-field');
     var list = document.getElementById('customfield_catlist') ||
         (document.body.id === 'page-grade-report-grader-index' && document.querySelector('.gradeparent')) ||
-        (document.body.classList.contains('minerva-default-dashboard') && document.getElementById('block-region-content'));
+        (document.body.classList.contains('minerva-default-dashboard') && document.getElementById('block-region-content')) ||
+        (isDataFields && document.getElementById('region-main'));
     if (!list) { return; }
+    var toggleSelector = isDataFields ? '.fields-actions [data-bs-toggle="dropdown"]' : '[data-bs-toggle="dropdown"]';
     function configureFieldMenus() {
-        list.querySelectorAll('[data-bs-toggle="dropdown"]').forEach(function(toggle) {
+        list.querySelectorAll(toggleSelector).forEach(function(toggle) {
             toggle.setAttribute('data-bs-config', JSON.stringify({popperConfig: {
                 strategy: 'fixed',
                 modifiers: [

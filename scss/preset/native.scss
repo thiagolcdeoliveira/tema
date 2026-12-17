@@ -884,7 +884,25 @@ body.minerva-app.minerva-native-page #page-header {
 body.minerva-app.minerva-native-page #page-header::before,
 body.minerva-app.minerva-native-page #page-header::after { display: none; }
 body.minerva-app.minerva-native-page #page-header .breadcrumb-item { color: var(--minerva-muted); }
-body.minerva-app.minerva-native-page #page-header .breadcrumb-item a { color: var(--minerva-primary); }
+body.minerva-app.minerva-native-page #page-header .breadcrumb-item a {
+    color: var(--minerva-primary);
+    text-decoration: none !important; // Override Boost's dark-mode link underlines.
+    transition: color 100ms ease-out;
+
+    &:focus {
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--minerva-primary);
+        outline-offset: -2px;
+    }
+
+    &:active { color: color-mix(in srgb, var(--minerva-primary) 85%, white) !important; }
+
+    @media (prefers-reduced-motion: reduce) { transition: none; }
+}
 body.minerva-app.minerva-native-page #page-header .page-header-headings {
     display: none;
 }
@@ -1177,7 +1195,8 @@ body.minerva-app .minerva-supported-activity:focus-within { outline: 2px solid v
 // Custom field menus must extend past their category card.
 body.minerva-app #customfield_catlist .categoryinstance { overflow: visible; }
 body.minerva-app #customfield_catlist .categoryinstance:has(.dropdown-menu.show) { z-index: 3; }
-body.minerva-app #customfield_catlist .dropdown-menu[popover] {
+body.minerva-app #customfield_catlist .dropdown-menu[popover],
+body.minerva-app.path-mod-data-field #region-main .fields-actions .dropdown-menu[popover] {
     inset: auto;
     margin: 0;
     max-width: calc(100vw - 24px);
@@ -1197,6 +1216,28 @@ body.minerva-app #customfield_catlist :is(.minerva-native-table-scroll, table.ge
 body.minerva-app #customfield_catlist table.generaltable tbody tr:last-child > td { border-bottom: 0; }
 body.minerva-app #customfield_catlist table.generaltable tbody tr:last-child > td:first-child { border-bottom-left-radius: calc(var(--minerva-radius) - 1px); }
 body.minerva-app #customfield_catlist table.generaltable tbody tr:last-child > td:last-child { border-bottom-right-radius: calc(var(--minerva-radius) - 1px); }
+
+body.minerva-app.path-mod-data-field #sortdefault :is(.form-select, .btn) {
+    min-height: 44px;
+}
+
+body.minerva-app#page-mod-data-templates #edittemplateform {
+    > .d-flex {
+        // Override the template's Bootstrap row and centering utilities.
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px;
+    }
+
+    #availabletags_wrapper {
+        max-width: none;
+    }
+
+    #availabletags {
+        max-block-size: 11rem;
+        padding-inline: 12px;
+    }
+}
 
 // Data deletion keeps its explanation, context filter and results in separate rows.
 body.minerva-app#page-admin-tool-dataprivacy-datadeletion #region-main h2 { margin: 0 0 20px; font-size: 1.25rem; }
@@ -2457,11 +2498,400 @@ body.minerva-app[id^="page-mod-forum-"] #region-main .forumpost {
 // Activity settings and forum content have their own panels.
 body.minerva-app.minerva-activity-settings #region-main,
 body.minerva-app.minerva-forum-settings #region-main,
+body.minerva-app.path-mod-data-field #region-main:has(.data-field-toolbar),
 body.minerva-app#page-mod-forum-view #region-main {
     padding: 0;
     border: 0;
     background: transparent;
     box-shadow: none;
+}
+body.minerva-app.path-mod-data-field #region-main > [role="main"]:has(.data-field-toolbar) {
+    padding-top: clamp(32px, 4vw, 54px);
+}
+body.minerva-app#page-mod-data-view #region-main > .activity-header {
+    max-width: none;
+    margin-bottom: 16px !important; // Boost sets the activity header margins with !important.
+
+    .activity-information {
+        // Preserve the content width of Boost's original header, minus its padding and border.
+        max-width: $course-content-maxwidth - 38px;
+        margin-inline: auto;
+    }
+}
+body.minerva-app#page-mod-data-view .datapreferences #options:not(:has(#advancedcheckbox:checked)) {
+    #advsearch-save-sec { margin-top: 1.5rem; }
+    > br { display: none; }
+}
+body.minerva-app#page-mod-choice-view #page-header {
+    .header-extra { margin: 0 !important; } // The header template applies Bootstrap's ms-2 utility.
+
+    .activity-dates {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 20px;
+        padding: 0;
+
+        .date-item { display: block; white-space: normal; }
+    }
+
+    &:has(.activity-dates) > .w-100 {
+        row-gap: 10px;
+
+        > .header-extras-container {
+            grid-column: 1;
+            grid-row: 2;
+            margin: 0 !important;
+        }
+
+        > .d-flex:nth-child(2):has(.completion-status) {
+            grid-row: 1 / 3;
+            justify-self: end;
+        }
+    }
+
+    .completion-status.text-success {
+        width: 56px;
+        height: 56px;
+        min-height: 0;
+        padding: 0;
+        border-radius: 50%;
+        background-color: #d9f2df;
+        color: #258147 !important;
+
+        > .fa-check { margin: 0; font-size: 26px; line-height: 1; }
+        > span { @include visually-hidden(); }
+
+        @media (max-width: 575.98px) {
+            width: 44px;
+            height: 44px;
+            > .fa-check { font-size: 22px; }
+        }
+    }
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-choice-view #page-header .completion-status.text-success {
+    background-color: #0b200c;
+    color: #82c58b !important;
+}
+body.minerva-app:is(#page-mod-choice-view, #page-mod-glossary-view, #page-mod-h5pactivity-view) #region-main {
+    > .activity-header {
+        max-width: none;
+        margin-bottom: 16px !important; // Boost resets activity header margins with !important.
+        padding: 16px clamp(18px, 3vw, 38px);
+        background-color: var(--minerva-surface);
+        box-shadow: none;
+
+        &:not(:has(.activity-details > *, > :not(.activity-information))) { display: none; }
+
+        .activity-details {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+        }
+
+        .activity-description {
+            padding-block: 0;
+            &:has(+ .completion-info) { padding-bottom: 12px; }
+            &.has-automatic-completion { border-color: var(--minerva-line); }
+            p:last-child { margin-bottom: 0; }
+        }
+
+        .automatic-completion-conditions {
+            align-items: baseline;
+            gap: 4px 16px;
+            padding-block: 12px 0;
+        }
+
+        .automatic-completion-title { padding: 0; }
+        .automatic-completion-list { margin: 0; padding-block: 0; }
+    }
+}
+
+body.minerva-app#page-mod-glossary-view #region-main .tertiary-navigation {
+    padding-inline: 0;
+
+    > .d-flex { flex-wrap: wrap; }
+    .navitem:has(.simplesearchform), .simplesearchform { max-width: 100%; }
+    form.simplesearchform > div:has(#fullsearch) {
+        margin-inline-start: 0 !important; // The shared search template applies Bootstrap's ms-2 utility.
+    }
+}
+
+body.minerva-app#page-mod-workshop-view #region-main > .activity-header {
+    &:not(:has(.activity-details > *, > :not(.activity-information))) { display: none; }
+}
+
+body.minerva-app#page-mod-workshop-view #region-main {
+    .collapsibleregion[id^="workshop-viewlet-"] {
+        margin-bottom: 12px;
+        border: 1px solid var(--minerva-line);
+        border-radius: 10px;
+
+        .collapsibleregioncaption {
+            padding: 12px 16px;
+            font-size: 1rem;
+
+            a { text-decoration: none !important; }
+        }
+
+        .collapsibleregioninner {
+            padding: 4px 16px 16px;
+
+            > .generalbox { max-width: none; }
+            .generalbox > .alert:last-child { margin-bottom: 0; }
+        }
+    }
+
+    .gradesreport {
+        .initialbar {
+            display: grid !important;
+            grid-template-columns: 6rem minmax(0, 1fr);
+            align-items: baseline;
+            gap: 6px 12px;
+            margin-bottom: 12px;
+
+            @media (max-width: 575.98px) { grid-template-columns: minmax(0, 1fr); }
+        }
+
+        .initialbargroups {
+            justify-content: flex-start !important;
+            row-gap: 4px;
+
+            .pagination { gap: 0; margin-bottom: 0; }
+            .initialbarall.active .page-link { color: #fff !important; }
+        }
+
+        .perpagewidget {
+            margin: 14px 0 0;
+            text-align: end;
+
+            form { justify-content: flex-end; }
+        }
+    }
+
+    .grading-report {
+        min-width: 36rem;
+        margin: 0;
+        border: 0;
+        font-size: .875rem;
+
+        &:has(thead th:nth-child(3)) { min-width: 54rem; }
+
+        :is(th, td) {
+            padding: 12px;
+            vertical-align: middle;
+            line-height: 1.4;
+        }
+
+        // The native slash between labels is replaced visually by the line break.
+        th:nth-child(-n + 2) { font-size: 0; line-height: 0; }
+
+        .minerva-workshop-sort {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: .8125rem;
+            line-height: 1.3;
+
+            & + & { margin-top: 4px; }
+            .sort {
+                display: inline-grid;
+                flex: none;
+                place-items: center;
+                min-width: 24px;
+                min-height: 24px;
+            }
+            .sort .icon { margin: 0; font-size: .875rem; }
+        }
+
+        :is(.minerva-workshop-participant, .assessmentdetails .user) {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-wrap: anywhere;
+
+            > :has(.userpicture), .userpicture { flex: none; }
+            .userpicture { margin: 0; }
+        }
+
+        .submission .lastmodified {
+            margin-top: 4px;
+            color: var(--minerva-muted);
+            font-size: .8125rem;
+        }
+
+        .assessmentdetails {
+            white-space: normal;
+
+            a.grade { margin-inline-end: 4px; }
+            .user { margin-top: 6px; }
+        }
+
+        :is(.submissiongrade, .gradinggrade).cell {
+            font-size: 1rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+
+            br { display: none; }
+            del { color: var(--minerva-muted); }
+            ins { margin-inline-start: 6px; color: inherit; text-decoration: none; }
+        }
+    }
+}
+
+body.minerva-app#page-mod-workshop-allocation #region-main {
+    .tertiary-navigation { padding-inline: 0; }
+
+    .manual-allocator .allocations {
+        min-width: 36rem;
+
+        :is(th, td) {
+            padding: 12px 16px;
+            text-align: start;
+            overflow-wrap: anywhere;
+        }
+
+        .peer .submission {
+            display: grid;
+            gap: 4px;
+            margin-top: 10px;
+        }
+
+        .peer .grade { color: var(--minerva-muted); }
+    }
+
+    .allocator-ui:has(.manual-allocator) .perpagewidget {
+        margin: 16px 0 0;
+        text-align: end;
+
+        .singleselect { max-width: 100%; }
+        form { justify-content: flex-end; }
+    }
+}
+
+body.minerva-app:is(#page-mod-workshop-submission, #page-mod-workshop-assessment) #region-main {
+    :is(#workshop-viewlet-instructauthors, #workshop-viewlet-instructreviewers) { margin-bottom: 20px; }
+
+    :is(.submission-full, .assessment-full) {
+        margin-bottom: 24px;
+        border-radius: 12px;
+
+        > .header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            min-height: 0;
+            padding: 16px 18px;
+            border-start-start-radius: 11px;
+            border-start-end-radius: 11px;
+
+            &:has(.picture) {
+                min-height: 96px;
+                padding-inline-start: 98px;
+            }
+
+            :is(.title, .author, .reviewer, .userdate, .grade, .weight) { margin: 0; }
+            .userdate { font-size: .75rem; }
+            .userdate.modified { padding: 0; border: 0; }
+
+            :is(.author, .reviewer) .picture {
+                inset-block-start: 50%;
+                left: auto;
+                inset-inline-start: 18px;
+                transform: translateY(-50%);
+            }
+        }
+
+        > .content, > .attachments { padding: 16px 18px; }
+        > .content .no-overflow > :last-child { margin-bottom: 0; }
+        > .attachments:empty { display: none; }
+        > .attachments:has(.files) { padding-top: 0; }
+
+        .attachments .files {
+            display: grid;
+            gap: 8px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            overflow-wrap: anywhere;
+
+            img.icon { margin-inline-end: 8px; }
+        }
+    }
+
+    .assessment-full {
+        > .header:has(.picture) {
+            min-height: 0;
+            padding-inline-start: 66px;
+        }
+
+        > .header .actions { position: static; text-align: start; }
+
+        :is(.assessment-form-wrapper, .overall-feedback-wrapper) {
+            margin-top: 0;
+            padding: 14px 18px;
+        }
+
+        .collapsibleregioncaption { margin-bottom: 10px; }
+        #fgroup_id_buttonar .d-flex { gap: 8px; }
+        #fgroup_id_buttonar .fitem { margin: 0 !important; }
+        #fgroup_id_buttonar .btn { max-width: 100%; white-space: normal; }
+    }
+
+    > [role="main"] > .box.inline:has(> .singlebutton) {
+        margin-inline-end: 10px !important;
+        margin-block-end: 8px;
+        padding-block: 0 !important;
+    }
+}
+
+body.minerva-app#page-mod-workshop-editform #region-main .mform {
+    :is(#fitem_id_noadddims, #fitem_id_adddims, #fgroup_id_buttonar) {
+        > .col-form-label { display: none !important; }
+        > .felement { width: 100%; }
+        .btn { max-width: 100%; white-space: normal; }
+    }
+
+    #fgroup_id_buttonar {
+        margin-inline: 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--minerva-line);
+
+        > .felement { padding-inline: 0; }
+        .d-flex { justify-content: flex-end; gap: 10px; }
+        .fitem { margin: 0 !important; }
+    }
+}
+
+body.minerva-app#page-mod-choice-view #region-main {
+    .choices {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        margin: 0 0 20px;
+        padding: 0;
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-inline-end: 0 !important; // The renderer sets Bootstrap's me-3 utility.
+        }
+
+        input {
+            flex: 0 0 auto;
+            margin-block-start: .3em;
+            margin-inline: 0 !important; // The renderer sets Bootstrap's mx-1 utility.
+        }
+
+        label { margin: 0; }
+        .clearfloat { display: none; }
+    }
+
+    .vertical .choices { flex-direction: column; }
+}
+html[data-minerva-theme="dark"] body.minerva-app#page-mod-choice-view #region-main .automatic-completion-list li:has(.automatic-completion-is-complete) {
+    color: #82c58b;
 }
 body.minerva-app#page-mod-resource-view #region-main > .activity-header {
     max-width: none;

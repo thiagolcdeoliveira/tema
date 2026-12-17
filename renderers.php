@@ -9,6 +9,20 @@ require_once($CFG->dirroot . '/webservice/renderer.php');
 require_once($CFG->dirroot . '/admin/tool/task/renderer.php');
 require_once($CFG->dirroot . '/grade/renderer.php');
 require_once($CFG->dirroot . '/tag/classes/renderer.php');
+require_once($CFG->dirroot . '/mod/workshop/renderer.php');
+
+/** Group Workshop report labels with their corresponding sort controls. */
+class theme_minerva_mod_workshop_renderer extends mod_workshop_renderer {
+    protected function helper_sortable_heading($text, $sortid = null, $sortby = null, $sorthow = null) {
+        return html_writer::span(parent::helper_sortable_heading($text, $sortid, $sortby, $sorthow),
+            'minerva-workshop-sort');
+    }
+
+    protected function helper_grading_report_participant(stdclass $participant, array $userinfo) {
+        return html_writer::div(parent::helper_grading_report_participant($participant, $userinfo),
+            'minerva-workshop-participant');
+    }
+}
 
 /** Place the native tag search and its actions on one content surface. */
 class theme_minerva_core_tag_renderer extends core_tag_renderer {
